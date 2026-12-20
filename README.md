@@ -8,7 +8,7 @@
 
 ## 공개 사이트 자동 배포
 
-GitHub의 `main`에서 `course.html`, `motion-scenes.mjs`, `site/style.css`, `site/course.js` 또는 이미지·PDF를 수정합니다. `main`에 푸시하면 GitHub Actions가 통합 `index.html`을 다시 생성하고 PDF가 원본과 일치하는지 검증한 뒤 `site-published` 브랜치에 올립니다. 공개 사이트는 이 브랜치의 HTML을 제공하며, GitHub 캐시가 갱신되는 데 몇 분 걸릴 수 있습니다.
+GitHub의 `main`에서 `course.html`, `motion-scenes.mjs`, `site/style.css`, `site/course.js` 또는 이미지·PDF를 수정합니다. `main`에 푸시하면 GitHub Actions가 통합 `index.html`을 다시 생성하고 PDF가 원본과 일치하는지 검증한 뒤 `site-published` 브랜치에 올립니다. 공개 사이트를 열면 브라우저가 이 브랜치의 HTML을 불러옵니다. GitHub 캐시가 갱신되는 데 몇 분 걸릴 수 있으며, GitHub에서 자료를 가져오지 못하면 공개 사이트에 저장된 교재를 엽니다.
 
 교육 내용은 `course.html`에서 수정하고, PDF 내용을 바꿀 때는 `site/downloads/intern-course-ko.pdf`도 함께 갱신합니다. 저장소 루트의 `index.html`은 통합 배포용 생성물입니다. 배포 상태는 GitHub의 **Actions → Publish education site**에서 볼 수 있습니다. [공개 교육 사이트](https://ku-lee-lab-intern-course.tomoarrow.chatgpt.site/) · [배포 워크플로](https://github.com/LDM-lab-KUmed/LDM_guide/actions/workflows/publish-site.yml)
 
