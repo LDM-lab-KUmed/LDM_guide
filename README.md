@@ -6,6 +6,12 @@
 
 `site/index.html`을 열면 **개요**에서 5주 커리큘럼을 볼 수 있습니다. 프라이머 설계 도식은 **프라이머 설계**, PCR 참고표는 **클로닝**, 주차별 조립 그림은 **실습** 메뉴에 있습니다. PDF는 상단의 **PDF 다운로드**로 받을 수 있습니다. 본문, 스타일, 그림, PDF는 모두 로컬 파일로 구성되어 있으며, 외부 논문과 라이선스 링크를 열 때 인터넷이 필요합니다.
 
+## 공개 사이트 자동 배포
+
+GitHub의 `main`에서 `course.html`, `motion-scenes.mjs`, `site/style.css`, `site/course.js` 또는 이미지·PDF를 수정합니다. `main`에 푸시하면 GitHub Actions가 통합 `index.html`을 다시 생성하고 PDF가 원본과 일치하는지 검증한 뒤 `site-published` 브랜치에 올립니다. 공개 사이트는 이 브랜치의 HTML을 제공하며, GitHub 캐시가 갱신되는 데 몇 분 걸릴 수 있습니다.
+
+교육 내용은 `course.html`에서 수정하고, PDF 내용을 바꿀 때는 `site/downloads/intern-course-ko.pdf`도 함께 갱신합니다. 저장소 루트의 `index.html`은 통합 배포용 생성물입니다. 배포 상태는 GitHub의 **Actions → Publish education site**에서 볼 수 있습니다. [공개 교육 사이트](https://ku-lee-lab-intern-course.tomoarrow.chatgpt.site/) · [배포 워크플로](https://github.com/LDM-lab-KUmed/LDM_guide/actions/workflows/publish-site.yml)
+
 ## 배포용 파일
 
 `intern-course-site.zip`을 풀어 모든 HTML 페이지, `style.css`, `course.js`, `figures/`, `downloads/`를 정적 웹 호스팅의 같은 폴더에 올리면 됩니다. 배포할 때 빌드는 필요하지 않습니다. 메뉴는 별개 페이지이며, 주요 연구 페이지에서 도식을 단계별로 재생할 수 있습니다.
