@@ -1,0 +1,11 @@
+{
+  "name": "ldm-lab-guide",
+  "private": true,
+  "scripts": {
+    "build:pdf": "node render-course-pdf.mjs",
+    "build:site": "node build-course.mjs --standalone"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
