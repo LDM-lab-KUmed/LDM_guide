@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="고려대학교 의과대학 이동민 교수님 연구실의 5주 인턴 교육 교재. 합성생물학, 광유전학, 클로닝, 세포실험, 프라이머 설계와 실습을 다룹니다.">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>실험 듀티 | 이동민 교수님 연구실 연구주제와 실험개요</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="course.js" defer></script>
+</head>
+<body>
+  <svg class="diagram-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="intern-brick" viewBox="0 0 40 38">
+        <path d="M3 12 31 12 37 6 10 6Z M31 12 37 6 37 25 31 31Z M3 12H31V31H3Z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+        <ellipse cx="13" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+        <ellipse cx="24" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+      </symbol>
+      <symbol id="intern-cell" viewBox="0 0 110 62">
+        <path class="outline" d="M17 35C16 17 34 12 55 13C76 12 96 21 94 37C92 49 74 54 54 52C35 54 20 48 17 35Z"/>
+        <ellipse class="surface" cx="62" cy="35" rx="15" ry="10"/>
+      </symbol>
+      <symbol id="intern-ray" viewBox="0 0 30 30">
+        <path d="M17 2 6 17h8l-1 11 11-16h-8z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-symbol" viewBox="412 42 264 244" aria-hidden="true">
+          <defs>
+            <path id="hoi-rang-face" d="M447 113C434 98 436 82 451 76C467 68 481 74 489 89C515 79 542 76 567 79C576 61 589 51 603 56C618 61 623 77 616 96C642 121 660 158 662 187C664 223 644 252 610 265C585 274 548 276 513 273C470 273 444 262 432 237C417 209 420 158 447 113Z"/>
+            <clipPath id="hoi-rang-face-outline"><use href="#hoi-rang-face"/></clipPath>
+            <clipPath id="hoi-rang-face-detail">
+              <path d="M412 42H676V165H650Q636 178 623 208Q611 232 588 260L579 273H412Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hoi-rang-face-outline)">
+            <use href="#hoi-rang-face" fill="#ffc500"/>
+            <path d="M460 269C469 224 511 198 565 198C611 197 643 213 647 242L650 286H460Z" fill="#fffefb"/>
+            <image href="figures/hoi-rang.png" width="800" height="535" clip-path="url(#hoi-rang-face-detail)"/>
+            <path d="M660 178Q650 182 635 185M660 197Q650 201 641 202" fill="none" stroke="#211810" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <use href="#hoi-rang-face" fill="none" stroke="#211810" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+        <span>이동민 교수님 연구실<small>고려대학교 의과대학</small></span>
+      </a>
+      <nav aria-label="교육 메뉴">
+        <a href="index.html">개요</a>
+        <a href="theory.html">기초 이론</a>
+        <a href="research.html">주요 연구</a>
+        <a href="cloning.html">클로닝</a>
+        <a href="cells.html">세포실험</a>
+        <a href="primers.html">프라이머 설계</a>
+        <a href="practice.html">실습</a>
+        <a href="duty.html" aria-current="page">실험 듀티</a>
+      </nav>
+      <a class="button download" href="downloads/intern-course-ko.pdf" download>PDF 다운로드 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="duty" class="wrap chapter">
+      <div class="section-heading">
+        <h2>실험 듀티</h2>
+        <p>시약 소분, 배지 준비, 공용 장비 점검과 청소를 담당할 때 보는 연구실 당번 안내입니다. 업무 이름 옆 링크로 해당 절차를 열 수 있습니다.</p>
+      </div>
+      <h3 class="subheading">듀티별 프로토콜</h3>
+      <div class="duty-grid">
+        <article class="lesson duty-card">
+          <h4>SEAP 분석용 시약</h4>
+          <ul>
+            <li><strong>MgCl₂</strong><span>시트에 제조 절차 없음</span></li>
+            <li><strong>L-Homoarginine</strong><a href="#duty-homoarginine">제조·소분 절차 ↓</a></li>
+            <li><strong>Diethlyamide (시트 표기)</strong><span>정확한 시약명과 제조 절차 확인 필요</span></li>
+          </ul>
+        </article>
+        <article class="lesson duty-card">
+          <h4>항생제·배양용 배지</h4>
+          <ul>
+            <li><strong>Ampicillin</strong><a href="#duty-ampicillin">제조·소분 절차 ↓</a></li>
+            <li><strong>Miniprep용 LB broth</strong><a href="#duty-mini-lb">배지 준비 절차 ↓</a></li>
+            <li><strong>Midiprep용 LB broth</strong><a href="#duty-midi-lb">배지 준비 절차 ↓</a></li>
+            <li><strong>배양용 agar plate</strong><a href="#duty-agar">플레이트 준비 절차 ↓</a></li>
+          </ul>
+        </article>
+        <article class="lesson duty-card">
+          <h4>공용 용액·멸균</h4>
+          <ul>
+            <li><strong>3차 증류수</strong><span>부족하면 보충</span></li>
+            <li><strong>70% 에탄올</strong><span>제조 후 보충</span></li>
+            <li><strong>TAE buffer</strong><span>부족하면 보충</span></li>
+            <li><strong>Autoclave 대상</strong><span>1.7 mL 튜브 · 증류수(DW) · 1× PBS</span></li>
+          </ul>
+        </article>
+        <article class="lesson duty-card">
+          <h4>장비·청소</h4>
+          <ul>
+            <li><strong>CO₂ 인큐베이터 물</strong><span>수시 확인 후 3차 증류수 보충</span></li>
+            <li><strong>CO₂ 가스통</strong><span>소진 시 교체하고 예비 가스통 주문</span></li>
+            <li><strong>액체질소 탱크</strong><span>잔량이 15 cm 이하이면 주문</span></li>
+            <li><strong>CO₂ 인큐베이터 청소</strong><span>3개월마다</span></li>
+            <li><strong>클린벤치 폐기물 통</strong><span>절반 이상 차면 비우기</span></li>
+            <li><strong>워터배스 청소</strong><span>2개월마다 세척 후 1차 증류수 보충</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="print-start">
+        <h3 class="subheading">시약 소분과 배지 준비</h3>
+        <div class="duty-flow" id="duty-aliquot-flow">
+          <h4>시약 소분</h4>
+          <ol class="duty-steps">
+            <li><strong>튜브 라벨링.</strong> 1.5 mL 튜브를 준비하고 라벨을 붙입니다.</li>
+            <li><strong>시약 녹이기.</strong> 아래 배합표에 맞춰 멸균 증류수에 분말을 넣고 vortex로 섞습니다.</li>
+            <li><strong>소분하기.</strong> 라벨을 붙인 튜브에 1 mL씩 나누어 담습니다.</li>
+          </ol>
+        </div>
+        <div class="duty-grid duty-recipes">
+          <article id="duty-homoarginine" class="lesson duty-card">
+            <h4>L-Homoarginine · 112 mg/mL</h4>
+            <p>멸균 증류수 40 mL + 분말 4.48 g · <a href="#duty-aliquot-flow">소분 순서 ↑</a></p>
+          </article>
+          <article id="duty-ampicillin" class="lesson duty-card">
+            <h4>Ampicillin · 50 mg/mL</h4>
+            <p>멸균 증류수 40 mL + 분말 2 g · <a href="#duty-aliquot-flow">소분 순서 ↑</a></p>
+          </article>
+        </div>
+        <div class="duty-flow" id="duty-lb-finish">
+          <h4>LB broth 제조</h4>
+          <ol class="duty-steps">
+            <li><strong>배지 섞기.</strong> 아래 배치 기준에 맞춰 1차 증류수와 LB broth 분말을 섞습니다.</li>
+            <li><strong>스티커 붙이고 멸균하기.</strong> 용기 입구를 호일 두 겹으로 덮습니다. 호일에 멸균 확인 스티커를 붙이고 날짜를 적은 뒤 멸균합니다.</li>
+            <li><strong>스티커 색 확인하기.</strong> 멸균 후 스티커가 지정된 색으로 바뀌었는지 확인합니다.</li>
+            <li><strong>식혀서 보관하기.</strong> 배지가 충분히 식으면 지정된 장소에 보관합니다.</li>
+          </ol>
+        </div>
+        <div class="duty-grid duty-recipes">
+          <article id="duty-mini-lb" class="lesson duty-card">
+            <h4>Miniprep용 LB broth · 40 mL 단위</h4>
+            <p>800 mL 배치 · 1차 증류수 800 mL + LB broth 분말 16 g · <a href="#duty-lb-finish">제조 순서 ↑</a></p>
+          </article>
+          <article id="duty-midi-lb" class="lesson duty-card">
+            <h4>Midiprep용 LB broth · 200 mL 기준</h4>
+            <p>200 mL 배치 · 1차 증류수 200 mL + LB broth 분말 4 g · <a href="#duty-lb-finish">제조 순서 ↑</a></p>
+          </article>
+        </div>
+        <div class="duty-flow" id="duty-agar">
+          <h4>Ampicillin agar plate</h4>
+          <ol class="duty-steps">
+            <li><strong>배지 섞기.</strong> 1차 증류수 200 mL와 배지 분말 6 g을 섞습니다.</li>
+            <li><strong>멸균하기.</strong> 멸균 확인 스티커를 붙이고 멸균한 뒤 스티커의 색 변화를 확인합니다.</li>
+            <li><strong>식힌 뒤 항생제 넣기.</strong> 배지를 식힌 뒤 ampicillin 원액 200 μL를 넣고 섞습니다.</li>
+            <li><strong>붓고 굳히기.</strong> 배지를 플레이트에 부어 굳힙니다. 다음 날 amp+와 제조일을 표시해 뒤집어 보관합니다.</li>
+          </ol>
+        </div>
+        <p class="source duty-source">자료 출처 · 연구실 스프레드시트 「LDM-LAB, 정보」의 Duty 및 aliquot 탭.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>이동민 교수님 연구실 · 고려대학교 의과대학</p><a href="#main">본문 맨 위로 ↑</a></div>
+  </footer>
+</body>
+</html>

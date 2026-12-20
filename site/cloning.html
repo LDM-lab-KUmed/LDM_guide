@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="고려대학교 의과대학 이동민 교수님 연구실의 5주 인턴 교육 교재. 합성생물학, 광유전학, 클로닝, 세포실험, 프라이머 설계와 실습을 다룹니다.">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>클로닝 | 이동민 교수님 연구실 연구주제와 실험개요</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="course.js" defer></script>
+</head>
+<body>
+  <svg class="diagram-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="intern-brick" viewBox="0 0 40 38">
+        <path d="M3 12 31 12 37 6 10 6Z M31 12 37 6 37 25 31 31Z M3 12H31V31H3Z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+        <ellipse cx="13" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+        <ellipse cx="24" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+      </symbol>
+      <symbol id="intern-cell" viewBox="0 0 110 62">
+        <path class="outline" d="M17 35C16 17 34 12 55 13C76 12 96 21 94 37C92 49 74 54 54 52C35 54 20 48 17 35Z"/>
+        <ellipse class="surface" cx="62" cy="35" rx="15" ry="10"/>
+      </symbol>
+      <symbol id="intern-ray" viewBox="0 0 30 30">
+        <path d="M17 2 6 17h8l-1 11 11-16h-8z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-symbol" viewBox="412 42 264 244" aria-hidden="true">
+          <defs>
+            <path id="hoi-rang-face" d="M447 113C434 98 436 82 451 76C467 68 481 74 489 89C515 79 542 76 567 79C576 61 589 51 603 56C618 61 623 77 616 96C642 121 660 158 662 187C664 223 644 252 610 265C585 274 548 276 513 273C470 273 444 262 432 237C417 209 420 158 447 113Z"/>
+            <clipPath id="hoi-rang-face-outline"><use href="#hoi-rang-face"/></clipPath>
+            <clipPath id="hoi-rang-face-detail">
+              <path d="M412 42H676V165H650Q636 178 623 208Q611 232 588 260L579 273H412Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hoi-rang-face-outline)">
+            <use href="#hoi-rang-face" fill="#ffc500"/>
+            <path d="M460 269C469 224 511 198 565 198C611 197 643 213 647 242L650 286H460Z" fill="#fffefb"/>
+            <image href="figures/hoi-rang.png" width="800" height="535" clip-path="url(#hoi-rang-face-detail)"/>
+            <path d="M660 178Q650 182 635 185M660 197Q650 201 641 202" fill="none" stroke="#211810" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <use href="#hoi-rang-face" fill="none" stroke="#211810" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+        <span>이동민 교수님 연구실<small>고려대학교 의과대학</small></span>
+      </a>
+      <nav aria-label="교육 메뉴">
+        <a href="index.html">개요</a>
+        <a href="theory.html">기초 이론</a>
+        <a href="research.html">주요 연구</a>
+        <a href="cloning.html" aria-current="page">클로닝</a>
+        <a href="cells.html">세포실험</a>
+        <a href="primers.html">프라이머 설계</a>
+        <a href="practice.html">실습</a>
+        <a href="duty.html">실험 듀티</a>
+      </nav>
+      <a class="button download" href="downloads/intern-course-ko.pdf" download>PDF 다운로드 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="cloning" class="wrap chapter">
+      <div class="section-heading">
+        <p class="eyebrow">클로닝</p>
+        <h2>DNA 조각을 맞춰 플라스미드 만들기</h2>
+        <p>목표 플라스미드를 설계하고 조립한 뒤, 세균에서 확보해 원하는 DNA가 맞는지 확인합니다.</p>
+      </div>
+      <nav class="chapter-jumps screen-only" aria-label="클로닝 목차">
+        <a href="#cloning-workflow">공통 흐름</a><a href="#cloning-mixes">T4·In-Fusion 조립 반응액</a><a href="#pcr-mix">PCR 반응액</a><a href="#pcr-cycler">PCR 온도·시간</a>
+      </nav>
+      <div class="cloning-workflow" id="cloning-workflow">
+        <h3>클로닝의 공통 흐름</h3>
+        <ol class="illustrated-steps clone-flow">
+          <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="outline" d="M36 9h33l9 9v34H36z"/><path class="line" d="M69 9v10h9"/><circle cx="57" cy="33" r="11" class="blue"/><path class="orange-line" d="M62 23a11 11 0 0 1 5 15" stroke-width="3"/></svg><strong>1. 설계</strong><p>완성 지도를 먼저 그려 insert 방향과 접합부를 정합니다.</p></li>
+          <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="blue-line" d="M51 17a19 19 0 1 0 0 28" stroke-width="4"/><path class="orange-line" d="M62 17a18 18 0 0 1 0 28" stroke-width="4"/><path class="line" d="M52 18h8m-8 26h8"/></svg><strong>2. 준비·조립</strong><p>벡터와 insert를 준비하고, 선택한 방법으로 조립합니다.</p></li>
+          <li><svg viewBox="0 0 110 62" aria-hidden="true"><rect x="47" y="16" width="41" height="29" rx="14" class="green"/><circle cx="27" cy="30" r="8" class="orange"/><path class="line" d="M37 30h22m-5-4 5 4-5 4"/><circle cx="69" cy="30" r="7" class="orange"/></svg><strong>3. 형질전환</strong><p>DNA를 세균에 넣어 콜로니를 얻습니다.</p></li>
+          <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="outline" d="M38 12h34l-4 37-13 8-13-8z"/><path class="surface" d="M35 10h40v6H35z"/><path class="green" d="M42 37h26l-2 11-11 7-11-7z"/><circle cx="55" cy="34" r="8" class="orange"/></svg><strong>4. 플라스미드 확보 <small>(Miniprep)</small></strong><p>고른 콜로니를 배양한 뒤 플라스미드 DNA를 추출·정제합니다.</p></li>
+          <li><svg viewBox="0 0 110 62" aria-hidden="true"><rect x="21" y="15" width="34" height="34" rx="4" class="blue"/><path class="blue-line" d="M27 22h9m5 0h8m-22 9h9m5 7h8m-22 4h9" stroke-width="2.6"/><rect x="61" y="15" width="29" height="34" rx="4" class="outline"/><path class="green-line" d="M66 31l6 6 12-13" stroke-width="3"/></svg><strong>5. 검증</strong><p>밴드 크기와 실제 서열을 목표 설계와 비교합니다.</p></li>
+        </ol>
+        <h4 class="verification-title">검증 방법마다 확인하는 것이 다릅니다</h4>
+        <div class="visual-grid clone-verify">
+          <article><svg class="teaching-svg" viewBox="0 0 110 48" aria-hidden="true"><circle cx="23" cy="24" r="12" class="blue"/><path class="line" d="m20 16 6 16m0-16-6 16m18-8h17m-4-4 4 4-4 4"/><path class="blue-line" d="M62 19h29" stroke-width="5"/><path class="orange-line" d="M64 32h16" stroke-width="5"/></svg><h4>제한효소 처리</h4><p>정제한 플라스미드를 잘라 예상한 크기의 DNA 조각이 나오는지 봅니다.</p></article>
+          <article><svg class="teaching-svg" viewBox="0 0 110 48" aria-hidden="true"><ellipse cx="23" cy="25" rx="15" ry="10" class="outline"/><circle cx="19" cy="25" r="2.5" class="orange"/><circle cx="28" cy="23" r="2.5" class="green"/><path class="line" d="M43 25h17m-4-4 4 4-4 4"/><rect x="66" y="10" width="27" height="31" rx="3" class="blue"/><path class="blue-line" d="M71 27h17" stroke-width="3"/></svg><h4>Colony PCR</h4><p>콜로니 일부를 주형으로 PCR해 insert나 접합부가 있는 후보를 고릅니다. Miniprep 전에 할 수 있습니다.</p></article>
+          <article><svg class="teaching-svg" viewBox="0 0 110 48" aria-hidden="true"><path class="line" d="M11 34h85"/><path class="green-line" d="M15 33q7 0 9-20 4 21 10 20m22 0q6-1 8-20 4 20 9 20" stroke-width="2"/><path class="blue-line" d="M30 33q6 0 10-23 3 23 10 23m21 0q5 0 11-22 2 22 9 22" stroke-width="2"/><path class="orange-line" d="M44 33q6 0 10-20 3 20 10 20" stroke-width="2"/></svg><h4>Sanger sequencing</h4><p>읽힌 염기서열을 설계와 비교해, 판독 범위 안에서 접합부·방향·의도한 변이를 확인합니다.</p></article>
+        </div>
+        <p class="source"><a href="https://www.addgene.org/protocols/diagnostic-digest/">제한효소 검증 · Addgene</a> · <a href="https://blog.addgene.org/plasmids-101-colony-pcr">Colony PCR과 Sanger 확인 · Addgene</a></p>
+      </div>
+      <figure class="diagram-wide cloning-principle">
+        <h3>클로닝의 기본 원리 그림</h3>
+        <svg class="teaching-svg" viewBox="0 0 360 82" role="img" aria-label="벡터와 넣을 DNA 조각을 이어 하나의 원형 플라스미드를 만드는 개념">
+          <path class="track input-stroke" d="M63 15a26 26 0 1 0 0 44"/><text x="48" y="41" text-anchor="middle">벡터</text><text x="98" y="39" text-anchor="middle">+</text>
+          <path class="track" stroke="#c78b4d" d="M126 28h57"/><text x="154" y="58" text-anchor="middle">insert</text><path class="fine" d="M211 36h34l-6-6m6 6-6 6"/>
+          <circle cx="303" cy="37" r="26" fill="none" stroke="#318092" stroke-width="8"/><path class="track" stroke="#c78b4d" d="M319 17a26 26 0 0 1 0 40"/>
+          <text x="303" y="42" text-anchor="middle">완성</text>
+        </svg>
+        <figcaption>삽입 클로닝의 예입니다. 벡터에 원하는 DNA 조각을 넣어 새 플라스미드를 만듭니다.</figcaption>
+      </figure>
+      <div class="print-start cloning-methods">
+        <h3 class="subheading">클로닝 종류 · 제한효소와 표적 편집</h3>
+        <article class="process-card" id="cloning-t4">
+          <h4>제한효소 + T4 DNA ligase</h4>
+          <p>입력은 벡터와 insert입니다. 제한효소가 끝을 만들고, 상보적인 끝끼리 먼저 짝을 지은 뒤 T4 ligase가 DNA 골격의 연결을 마무리합니다.</p>
+          <svg class="teaching-svg clone-detail-svg" viewBox="0 0 440 105" role="img" aria-label="벡터와 인서트에 서로 다른 A, B 말단을 만들고 각각 맞춰 방향을 고정해 원형 플라스미드를 조립합니다">
+            <g text-anchor="middle"><text x="69" y="18">① 말단 만들기</text><text x="220" y="18">② 짝 맞추기</text><text x="368" y="18">③ 연결</text></g>
+            <path class="track input-stroke" d="M79 39a26 26 0 1 0 0 43"/><path class="track output-stroke" d="M105 42q29 18 0 37"/>
+            <path class="fine" d="M135 60h22l-5-5m5 5-5 5m127-5h23l-5-5m5 5-5 5"/>
+            <path class="fine" d="M169 47h38v5h32m-71 15h48v-5h24M169 70h38v5h32m-71 15h48v-5h24"/>
+            <path class="track input-stroke" d="M324 65a32 32 0 1 0 58-18"/><path class="track output-stroke" d="M382 47q-35-36-58 18"/>
+            <circle cx="80" cy="40" r="6" class="violet"/><circle cx="106" cy="43" r="6" class="violet"/><circle cx="80" cy="82" r="6" class="orange"/><circle cx="106" cy="80" r="6" class="orange"/>
+            <circle cx="210" cy="49" r="6" class="violet"/><circle cx="210" cy="73" r="6" class="orange"/><circle cx="382" cy="47" r="6" class="violet"/><circle cx="324" cy="65" r="6" class="orange"/>
+          </svg>
+          <p><strong>T4-A와 T4-B는 insert 준비 경로를 구분한 실습 이름입니다.</strong> 둘 다 최종 연결에는 같은 T4 DNA ligase를 씁니다.</p>
+          <ul><li><strong>T4-A · 기존 DNA에서 잘라 꺼내기</strong> donor에 적합한 제한효소 자리가 이미 있습니다. donor와 받는 벡터를 각각 절단해 조립합니다.</li><li><strong>T4-B · PCR로 절단 자리 붙이기</strong> 필요한 제한효소 자리를 프라이머 5′에 달아 insert를 증폭합니다. PCR 산물과 받는 벡터를 각각 절단해 조립합니다.</li></ul>
+          <div class="end-fit" aria-label="정방향에서는 두 말단 모두 짝이 맞고, 역방향과 벡터 단독에서는 말단이 맞지 않습니다">
+            <div><strong>정방향 insert</strong><span class="junction-a">A ↔ A′</span><span class="junction-b">B′ ↔ B</span><b>양쪽이 맞음</b></div>
+            <div><strong>뒤집힌 insert</strong><span>A × B′</span><span>A′ × B</span><span>양쪽이 어긋남</span></div>
+            <div><strong>벡터만 닫힘</strong><span>A × B</span><span>벡터 양끝이 어긋남</span></div>
+          </div>
+          <p>그림에서 A와 B는 벡터 양끝에 남는 두 돌출 말단이고 A′와 B′는 insert의 짝입니다. 비호환 말단은 돌출된 염기들이 서로 상보적으로 맞물릴 수 없는 조합입니다. 그래서 올바른 방향의 insert는 양끝이 맞고, 뒤집힌 insert나 빈 벡터의 양끝은 쉽게 이어지지 않습니다.</p>
+          <p><strong>검증</strong> insert 내부 절단 자리, 실제 절단 위치, 두 접합부의 방향과 읽는 틀을 확인합니다.</p>
+          <p class="source"><a href="primers.html#primer-t4">T4-B 프라이머 도식</a> · <a href="https://www.neb.com/en-au/tools-and-resources/usage-guidelines/cloning-guide">제한효소 클로닝 참고 · NEB</a></p>
+        </article>
+        <article class="process-card" id="cloning-sdm">
+          <h4>지정 구간 바꾸기 · SDM</h4>
+          <p>원본 DNA의 목표 위치를 지정하고 치환·삽입·결실을 도입하는 방법입니다. 아래 변화는 각각 별도의 예시입니다.</p>
+          <svg class="teaching-svg clone-detail-svg" viewBox="0 0 440 112" role="img" aria-label="원본의 가운데 구간을 다른 구간으로 치환하거나 새 조각을 삽입하거나 삭제하여 양쪽 구간을 연결">
+            <text x="20" y="28">원본</text><path class="track input-stroke" d="M103 23h82m82 0h82"/><path class="track control-stroke" d="M190 23h72"/>
+            <text x="20" y="54">치환</text><path class="track input-stroke" d="M103 49h82m82 0h82"/><path class="track output-stroke" d="M190 49h72"/>
+            <text x="20" y="80">삽입</text><path class="track input-stroke" d="M103 75h82m149 0h82"/><path class="track control-stroke" d="M190 75h72"/><path class="track output-stroke" d="M267 75h62"/>
+            <text x="20" y="106">결실</text><path class="track input-stroke" d="M103 101h82m5 0h82"/><circle cx="187.5" cy="101" r="5" class="orange"/>
+          </svg>
+          <ol><li><strong>설계</strong> 목표 서열과 양옆의 바뀌지 않는 구간을 표시합니다. 연구실의 부분중첩 방식은 고유 3′ 결합부를 두고 5′ 쪽에 변경 정보와 중첩을 배치합니다.</li><li><strong>확보</strong> 계획한 전체 플라스미드 길이의 PCR 산물을 확인합니다. 메틸화된 원본 주형을 썼다면 제거 단계와 재원형화 경로를 확인합니다.</li><li><strong>검증</strong> 예상 밴드만으로 변이 도입을 판정하지 않습니다. 표적 위치와 인접 서열을 읽어 원본 잔존과 예상치 못한 변화를 확인합니다.</li></ol>
+          <p class="note"><strong>몇 bp까지?</strong> 랩의 부분중첩 SDM은 1 bp 치환부터 적용하며, 삽입·치환은 <strong>약 50 bp 이하</strong>를 우선 검토합니다. 결실은 지울 서열을 프라이머에 실을 필요가 없어 수십 bp부터 수 kb도 후보가 됩니다. 결실의 고정 상한은 없으며, 남는 플라스미드 길이와 양쪽 접합부를 기준으로 판단합니다. 약 50–120 bp 삽입·치환은 다른 조립법과 비교하고, 120 bp 초과 신규 DNA는 공여체 조각을 이용한 In-Fusion을 우선 검토합니다.</p>
+          <p class="source"><a href="primers.html#primer-sdm">부분중첩 프라이머 도식</a> · <a href="https://doi.org/10.1186/1472-6750-8-91">Liu–Naismith 방법 논문</a></p>
+        </article>
+      </div>
+      <div class="print-start cloning-methods">
+        <h3 class="subheading">클로닝 종류 · 상동 말단으로 조립</h3>
+        <article class="process-card" id="cloning-overlap">
+          <h4>겹치는 끝으로 조립 · In-Fusion</h4>
+          <p>이웃 조각의 말단에서만 짝을 이루는 상동 서열이 조립 방향을 정합니다. 벡터를 제한효소로 열거나 Inverse PCR로 열어도, 연결 단계가 In-Fusion이면 이 방식입니다.</p>
+          <svg class="teaching-svg clone-detail-svg" viewBox="0 0 440 112" role="img" aria-label="왼쪽과 오른쪽 벡터 말단의 A, B 상동 구간이 insert의 A, B 구간과 대응하며 아래에는 조립된 DNA가 표시됩니다">
+            <g text-anchor="middle"><text x="84" y="17">벡터 왼쪽 끝</text><text x="356" y="17">벡터 오른쪽 끝</text><text x="220" y="66">insert</text></g>
+            <path class="track input-stroke" d="M26 32h102m184 0h102M26 97h102m184 0h102"/><path class="track control-stroke" d="M130 32h33m-33 22h33m-33 43h33"/><path class="track output-stroke" d="M277 32h33m-33 22h33m-33 43h33"/><path class="track" stroke="#c78b4d" d="M166 54h108m-108 43h108"/>
+            <path class="dash" d="M147 38v11m146-11v11M147 64v23m146-23v23"/><g text-anchor="middle"><text x="147" y="83">A</text><text x="293" y="83">B</text></g>
+          </svg>
+          <ol><li><strong>설계</strong> 완성 원형 지도를 먼저 그립니다. insert 1개면 벡터를 포함해 2조각·접합부 2곳, insert 2개면 3조각·접합부 3곳입니다.</li><li><strong>조립</strong> insert PCR의 5′ 꼬리로 이웃 조각과의 상동성을 만들고, 3′ core로 donor를 증폭합니다. A는 A, B는 B와 연결되는지 점검합니다.</li><li><strong>검증</strong> 반복 구간에서 다른 조각으로 잘못 붙을 가능성, 방향, 누락, 읽는 틀을 확인합니다. 최종 원형의 모든 접합부를 검사합니다.</li></ol>
+          <p class="source"><a href="primers.html#primer-one">insert 1개 설계</a> · <a href="primers.html#primer-three">총 3·4조각 설계</a></p>
+        </article>
+        <h3 class="subheading">방법 고르기 · 무엇을 기준으로 연결할까?</h3>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">선택</th><th scope="col">이 방법을 쓰는 이유</th><th scope="col">벡터와 insert 준비</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">T4 ligation</th><td>쓸 수 있는 제한효소 자리가 있고, 절단해서 만든 호환 말단으로 연결할 때</td><td>벡터 절단 + 기존 donor 절단 또는 PCR로 제한효소 자리를 붙인 insert 절단</td></tr>
+              <tr><th scope="row">SDM</th><td>기존 플라스미드에서 정한 구간을 치환·삽입·결실할 때</td><td>원본을 주형으로 쓰고 변경 위치에 맞춘 프라이머로 편집</td></tr>
+              <tr><th scope="row">In-Fusion · 적절한 제한효소 자리 있음</th><td rowspan="2">제한효소 말단의 호환성과 관계없이, 서로 이웃한 조각의 <strong>상동 말단</strong>으로 조립할 때</td><td>제한효소로 벡터 선형화 + 벡터의 실제 절단 말단에 맞춘 overlap을 붙여 insert PCR</td></tr>
+              <tr><th scope="row">In-Fusion · 적절한 제한효소 자리 없음</th><td><a href="primers.html#primer-inverse">Inverse PCR</a>로 원하는 위치에서 벡터 선형화 + 그 끝에 맞춘 overlap을 붙여 insert PCR</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">Inverse PCR은 벡터를 여는 선택지입니다. 두 In-Fusion 경로의 최종 연결 기준은 상동 말단입니다. <a href="https://help.takarabio.com/36168/kb/article/109865/what-cloning-vectors-are-compatible-with-infusion-cloning">Takara Bio · 벡터 선형화 안내</a></p>
+        <p class="note"><strong>서열을 확인했다면</strong> 검증한 플라스미드를 세포에 도입해 회로가 작동하는지 비교합니다. <a href="cells.html">다음 · 세포실험</a></p>
+      </div>
+      <div class="print-start protocol-block" id="cloning-mixes">
+        <h3 class="subheading">조립 반응액 · T4 ligation과 In-Fusion</h3>
+        <p><strong>랩 기준</strong> 두 방법 모두 선형 벡터는 반응당 <strong>100 ng</strong>, 벡터:insert는 <strong>1:3 몰비</strong>로 계산합니다. 절단·정제 후 실제로 반응에 넣는 각 DNA 조각의 길이를 사용합니다.</p>
+        <p class="note"><strong>Insert 질량(ng) = 벡터 질량(ng) × [insert 길이(bp) ÷ 벡터 길이(bp)] × 3</strong><br>예를 들어 5 kb 벡터 100 ng에 1 kb insert를 넣으면 100 × (1,000 ÷ 5,000) × 3 = <strong>60 ng</strong>입니다. 넣을 부피(μL)는 DNA 질량(ng) ÷ 해당 DNA의 농도(ng/μL)입니다.</p>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">성분</th><th scope="col">T4 DNA ligation</th><th scope="col">In-Fusion overlap 조립</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">선형 벡터</th><td>100 ng</td><td>100 ng</td></tr>
+              <tr><th scope="row">Insert</th><td>절단·정제한 insert, 1:3 기준으로 계산</td><td>상동 말단을 가진 정제 insert, 1:3 기준으로 계산</td></tr>
+              <tr><th scope="row">버퍼·효소</th><td>10× T4 DNA Ligase Buffer 2 μL + T4 DNA Ligase 1 μL (NEB M0202, 400 U/μL 기준)</td><td>10× buffer 1 μL + Ligase (enzyme buffer) 1 μL <small>· 랩 기준</small></td></tr>
+              <tr><th scope="row">Nuclease-free water</th><td>20 μL에서 벡터·insert·버퍼·효소 부피를 뺀 양</td><td>8 μL에서 벡터와 insert 부피를 뺀 양</td></tr>
+              <tr><th scope="row">최종 부피</th><td><strong>20 μL</strong></td><td><strong>10 μL</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>공통 혼합액 만들기</strong> 반응마다 달라지는 DNA는 개별 튜브에 넣습니다. 물 부피가 같은 반응끼리는 물과 공통 시약을 섞어 분주할 수 있습니다. T4는 버퍼를 완전히 녹여 섞고 ligase를 마지막에 넣습니다. DNA와 시약만으로 최종 부피를 초과하면 DNA를 농축해 투입 부피를 줄입니다.</p>
+        <p><strong>다중 insert</strong> 랩의 1:3을 각 insert에 적용한다면 벡터 1몰당 각 insert가 3몰입니다. 각 insert의 길이와 농도로 질량·부피를 따로 계산합니다. Takara의 표준 조건은 벡터 1몰당 각 insert 2몰입니다.</p>
+        <p class="source"><a href="https://www.neb.com/en-us/protocols/0001/01/01/dna-ligation-with-t4-dna-ligase-m0202?pdf=true">NEB T4 DNA Ligase M0202</a> · <a href="https://catalog.takara-bio.co.jp/com/manual_info.php?unitid=U100009465">Takara In-Fusion Snap Assembly 매뉴얼</a></p>
+      </div>
+      <div class="print-start enzyme-panel protocol-block" id="pcr-mix">
+        <h3 class="subheading">PCR 준비 ① 효소를 고르고 반응액 만들기</h3>
+        <p class="protocol-label">효소 선택 · 제조사 2× Master Mix 문서 / 반응 조성 · 랩 기준</p>
+        <p><strong>산물 길이와 주형 종류부터 확인합니다.</strong> insert PCR은 꼬리를 포함한 예상 PCR 산물 길이, 전체 플라스미드를 복사하는 SDM은 예상 전장 산물 길이를 기준으로 봅니다.</p>
+        <div class="visual-grid enzyme-grid">
+          <article><h4>KOD Hot Start Master Mix · 71842</h4><p><strong>짧은 산물을 짧은 신장 시간으로 증폭하거나, 프라이머 쌍에 맞춰 결합 온도를 고를 때</strong> 후보로 봅니다. 제조사 표는 산물 길이에 따라 70°C에서 10–25초/kb를 제시하고, 제품 비교표는 gDNA 최대 12 kb, 플라스미드 최대 21 kb를 예로 듭니다.</p><p class="source"><a href="https://www.sigmaaldrich.com/US/en/product/mm/71842">KOD 제품</a> · <a href="https://www.sigmaaldrich.com/deepweb/assets/sigmaaldrich/product/documents/203/182/pr3366en-ms.pdf">공식 조건표</a> · <a href="https://www.sigmaaldrich.com/ES/en/technical-documents/technical-article/genomics/pcr/kod-one-pcr-master-mix">제품별 증폭 범위</a></p></article>
+          <article><h4>Platinum SuperFi II Master Mix · 12368010</h4><p><strong>서로 다른 프라이머 쌍을 한 프로그램에 돌리거나, 긴 주형이나 GC가 높은 주형을 증폭할 때</strong> 후보로 봅니다. 제조사는 대부분의 프라이머에 60°C 결합을 안내하고, 제품 사양에 20 kb 이하를 제시합니다. 공식 신장은 72°C, 15–30초/kb입니다.</p><p class="source"><a href="https://www.thermofisher.com/order/catalog/product/12368010">제품 사양</a> · <a href="https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0018860_Platinum_SuperFi_II_PCR_MM_UG.pdf">Thermo Fisher 공식 프로토콜</a></p></article>
+        </div>
+        <p class="diagram-caption">두 제품의 가능 범위가 겹칩니다. 예를 들어 9 kb 플라스미드 산물은 두 제품 모두 후보입니다. 같은 주형에서 검증한 조건, 결합 온도 선택, 산물 길이와 GC를 함께 보고 정합니다.</p>
+        <p class="note"><strong>우리 랩의 기본 선택</strong> SDM은 보통 <strong>KOD Hot Start</strong>를 사용합니다. Insert PCR 등 그 외 일반 PCR은 대부분 <strong>Platinum SuperFi II</strong>로 시작합니다.</p>
+        <h4>50 μL PCR · 검증된 2× Master Mix 기준</h4>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">성분</th><th scope="col">주형 1 μL</th><th scope="col">주형 2 μL</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2× Master Mix</th><td>25 μL</td><td>25 μL</td></tr>
+              <tr><th scope="row">F/R 프라이머 혼합액 (F와 R 각각 10 μM)</th><td>4 μL</td><td>4 μL</td></tr>
+              <tr><th scope="row">플라스미드 주형 (반응당 1–10 ng)</th><td>1 μL</td><td>2 μL</td></tr>
+              <tr><th scope="row">Nuclease-free water</th><td>20 μL</td><td>19 μL</td></tr>
+              <tr><th scope="row">합계</th><td><strong>50 μL</strong></td><td><strong>50 μL</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="bench-steps">
+          <li><strong>F/R 혼합액 만들기.</strong> 100 μM F 원액 2 μL, 100 μM R 원액 2 μL, nuclease-free water 16 μL를 섞어 총 20 μL를 만듭니다. 혼합액에서 F와 R은 각각 10 μM입니다.</li>
+          <li><strong>주형.</strong> 플라스미드 주형은 반응당 1–10 ng입니다. 목표량(ng)을 주형 농도(ng/μL)로 나눠 넣을 부피를 구하고 물을 조정해 총 50 μL를 맞춥니다.</li>
+          <li><strong>분주.</strong> 공통 반응액에 F/R 혼합액을 반응당 4 μL 넣습니다. 공통 반응액을 나누고 주형을 각 튜브에 넣습니다. 무주형 대조군에는 주형과 같은 부피의 물을 넣습니다.</li>
+        </ol>
+        <p class="note"><strong>랩 배합의 최종 농도는 F와 R 각각 0.8 μM</strong>입니다. 혼합액 4 μL에 F와 R이 모두 들어 있으므로 각각 10 μM × (4 μL ÷ 50 μL)로 계산합니다.</p>
+        <p class="source"><strong>제조사 조건과 비교</strong> SuperFi II는 각각 0.5 μM을 기본으로 제시하고 필요시 0.1–1.0 μM 범위에서 조정합니다. 5 kb를 초과하는 gDNA 표적과 multiplex에는 각각 0.2 μM을 권장합니다. KOD Hot Start Master Mix의 표준 배합은 각각 0.3 μM입니다. 랩의 0.8 μM은 두 제품의 기본값보다 높고 SuperFi II의 조정 범위에는 들어갑니다. <a href="https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0018860-PlatinumSuperFi-II-PCRMasterMix-UG.pdf">Thermo Fisher 공식 가이드</a> · <a href="https://www.merckmillipore.com/deepweb/assets/sigmaaldrich/product/documents/358/880/tb506.pdf">KOD Hot Start 공식 가이드</a></p>
+      </div>
+      <div class="print-start protocol-block cycling-panel" id="pcr-cycler">
+        <h3 class="subheading">PCR 준비 ② 온도와 시간 입력하기</h3>
+        <p class="protocol-label">연구실 실습 프로그램 · 제조사 조건과 구분</p>
+        <ol class="step-strip cycling-strip" aria-label="초기 변성, 세 단계 반복, 최종 신장 순서">
+          <li><strong>초기 변성</strong><span>한 번</span></li><li><strong>변성 → 결합 → 신장</strong><span>지정 횟수만큼 반복</span></li><li><strong>최종 신장</strong><span>한 번</span></li>
+        </ol>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">Thermocycler 단계</th><th scope="col">SuperFi II</th><th scope="col">KOD Hot Start</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">초기 변성</th><td>98°C · 30초</td><td>98°C · 2분</td></tr>
+              <tr><th scope="row">변성</th><td>98°C · 10초</td><td>98°C · 10초</td></tr>
+              <tr><th scope="row">결합(annealing)</th><td>60°C · 10초</td><td><strong>F/R 중 낮은 3′ core Tm − 3°C</strong><br>예시 · F 63°C, R 65°C → 60°C</td></tr>
+              <tr><th scope="row">신장 온도</th><td>72°C</td><td>68°C</td></tr>
+              <tr><th scope="row">사이클당 신장 시간</th><td colspan="2">일반·insert·Inverse PCR <strong>30초/kb</strong> · SDM <strong>60초/kb</strong></td></tr>
+              <tr><th scope="row">최종 신장</th><td>72°C · 5분</td><td>68°C · 5분</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cycling-count"><strong>반복 횟수</strong> 일반·insert PCR은 SuperFi II 34회 / KOD 25–30회, Inverse PCR은 25–30회에서 검토, 연구실의 부분중첩 SDM은 17회입니다. 제품·방법의 검증 기록을 우선합니다.</p>
+        <p><strong>신장 시간 계산</strong> 예상 PCR 산물 길이(kb)에 초/kb를 곱합니다. 3 kb insert는 90초, 3 kb 플라스미드 전장 SDM은 180초입니다.</p>
+        <p class="note"><strong>KOD 제조사 기준과 구분</strong> 71842 공식 조건표는 낮은 프라이머 Tm에서 10초 결합하고 70°C에서 신장합니다. 위 표의 Tm − 3°C, 68°C 신장 및 방법별 신장 시간은 랩 실습 기준입니다.</p>
+        <p class="source">PCR 뒤에는 크기 표지와 무주형 대조군을 함께 보고, 예상 밴드 크기를 확인한 후 다음 단계로 넘어갑니다. <a href="https://www.sigmaaldrich.com/deepweb/assets/sigmaaldrich/product/documents/203/182/pr3366en-ms.pdf">KOD 제조사 프로토콜</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>이동민 교수님 연구실 · 고려대학교 의과대학</p><a href="#main">본문 맨 위로 ↑</a></div>
+  </footer>
+</body>
+</html>

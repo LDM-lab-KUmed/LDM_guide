@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="고려대학교 의과대학 이동민 교수님 연구실의 5주 인턴 교육 교재. 합성생물학, 광유전학, 클로닝, 세포실험, 프라이머 설계와 실습을 다룹니다.">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>기초 이론 | 이동민 교수님 연구실 연구주제와 실험개요</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="course.js" defer></script>
+</head>
+<body>
+  <svg class="diagram-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="intern-brick" viewBox="0 0 40 38">
+        <path d="M3 12 31 12 37 6 10 6Z M31 12 37 6 37 25 31 31Z M3 12H31V31H3Z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+        <ellipse cx="13" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+        <ellipse cx="24" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+      </symbol>
+      <symbol id="intern-cell" viewBox="0 0 110 62">
+        <path class="outline" d="M17 35C16 17 34 12 55 13C76 12 96 21 94 37C92 49 74 54 54 52C35 54 20 48 17 35Z"/>
+        <ellipse class="surface" cx="62" cy="35" rx="15" ry="10"/>
+      </symbol>
+      <symbol id="intern-ray" viewBox="0 0 30 30">
+        <path d="M17 2 6 17h8l-1 11 11-16h-8z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-symbol" viewBox="412 42 264 244" aria-hidden="true">
+          <defs>
+            <path id="hoi-rang-face" d="M447 113C434 98 436 82 451 76C467 68 481 74 489 89C515 79 542 76 567 79C576 61 589 51 603 56C618 61 623 77 616 96C642 121 660 158 662 187C664 223 644 252 610 265C585 274 548 276 513 273C470 273 444 262 432 237C417 209 420 158 447 113Z"/>
+            <clipPath id="hoi-rang-face-outline"><use href="#hoi-rang-face"/></clipPath>
+            <clipPath id="hoi-rang-face-detail">
+              <path d="M412 42H676V165H650Q636 178 623 208Q611 232 588 260L579 273H412Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hoi-rang-face-outline)">
+            <use href="#hoi-rang-face" fill="#ffc500"/>
+            <path d="M460 269C469 224 511 198 565 198C611 197 643 213 647 242L650 286H460Z" fill="#fffefb"/>
+            <image href="figures/hoi-rang.png" width="800" height="535" clip-path="url(#hoi-rang-face-detail)"/>
+            <path d="M660 178Q650 182 635 185M660 197Q650 201 641 202" fill="none" stroke="#211810" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <use href="#hoi-rang-face" fill="none" stroke="#211810" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+        <span>이동민 교수님 연구실<small>고려대학교 의과대학</small></span>
+      </a>
+      <nav aria-label="교육 메뉴">
+        <a href="index.html">개요</a>
+        <a href="theory.html" aria-current="page">기초 이론</a>
+        <a href="research.html">주요 연구</a>
+        <a href="cloning.html">클로닝</a>
+        <a href="cells.html">세포실험</a>
+        <a href="primers.html">프라이머 설계</a>
+        <a href="practice.html">실습</a>
+        <a href="duty.html">실험 듀티</a>
+      </nav>
+      <a class="button download" href="downloads/intern-course-ko.pdf" download>PDF 다운로드 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="theory" class="wrap chapter">
+      <div class="section-heading">
+        <p class="eyebrow">기초 이론</p>
+        <h2>레고처럼 세포 회로 조립하기</h2>
+        <p>세포가 몸의 신호를 읽고 원하는 물질을 필요한 때에 분비하게 하려면 어떻게 해야 할까요? 외부 논문 사례에서 출발해 회로의 부품을 하나씩 살펴봅니다.</p>
+      </div>
+      <div class="toolkit-section" id="toolkit">
+        <h3 class="subheading">외부 논문 사례 · 생체리듬을 읽는 세포</h3>
+        <article class="process-card application-case" id="melatonin-case">
+          <h4>밤의 멜라토닌 신호로 GLP-1 분비 시점을 맞춘다</h4>
+          <ol class="illustrated-steps melatonin-flow">
+            <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="violet" d="M53 9a21 21 0 1 0 21 31A21 21 0 0 1 53 9Z"/><circle class="orange" cx="78" cy="21" r="5"/><circle class="orange" cx="92" cy="34" r="4"/></svg><strong>입력 · 멜라토닌</strong><p>밤에 높아지는 몸의 신호를 이용합니다.</p></li>
+            <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="line" d="M17 28h76m-76 12h76"/><path class="blue-line" d="M35 22v25q0 7 7 7t7-7V22q0-7 7-7t7 7v25q0 7 7 7t7-7V22" stroke-width="4"/><circle class="orange" cx="56" cy="8" r="5"/></svg><strong>센서 · MTNR1A</strong><p>멜라토닌 수용체가 입력을 감지하면 세포 안 신호가 발현 스위치를 켭니다.</p></li>
+            <li><svg viewBox="0 0 110 62" aria-hidden="true"><ellipse class="outline" cx="34" cy="32" rx="22" ry="15"/><path class="line" d="M48 32h21m-5-5 5 5-5 5"/><circle class="green" cx="79" cy="23" r="7"/><circle class="green" cx="92" cy="39" r="7"/></svg><strong>출력 · GLP-1 분비</strong><p>생쥐에 이식한 설계 세포에서 멜라토닌에 반응하는 분비를 확인했습니다.</p></li>
+          </ol>
+          <p><strong>왜 회로를 조립했을까요?</strong> 수용체를 몸의 시간 신호를 읽는 센서로 쓰고, 발현 스위치에 연결하면 치료 후보 물질의 <strong>생산·분비 시점</strong>을 조절할 수 있습니다. 이 회로는 생쥐에서 검증한 연구 단계입니다.</p>
+          <p class="source">Franko, Li, Galvan et al., <i>Nature Communications</i> 16, 9812 (2025). 위 그림은 논문을 바탕으로 새로 그린 교육 도식입니다. <a href="https://doi.org/10.1038/s41467-025-64761-9">논문 원문</a> · <a href="https://www.nature.com/articles/s41467-025-64761-9.pdf">공개 논문 PDF</a> · <a href="https://www.nature.com/articles/s41467-025-64761-9/figures/4">Fig. 4 · 생쥐 검증</a></p>
+        </article>
+      </div>
+      <div class="print-start theory-concepts">
+        <h3 class="subheading">세포 회로의 레고 부품 세 가지</h3>
+        <p>센서가 입력을 읽고, 스위치가 다음 반응을 제어하고, 리포터가 결과를 측정할 수 있게 합니다.</p>
+        <nav class="chapter-jumps screen-only" aria-label="레고 부품 바로가기">
+          <a href="#theory-sensor">센서</a><a href="#theory-switch">스위치</a><a href="#theory-reporter">리포터</a>
+        </nav>
+        <div class="theory-role" id="theory-sensor">
+          <h4 class="subheading">센서 · 입력을 감지</h4>
+          <div class="visual-grid parts">
+            <article><h4>GPCR · 세포막을 일곱 번 관통</h4>
+            <svg class="teaching-svg" viewBox="0 0 320 132" role="img" aria-label="GPCR의 일곱 막관통 구간과 세포 안팎">
+              <rect x="12" y="44" width="296" height="45" rx="8" class="canvas-band"/>
+              <path d="M44 27V98Q44 109 60 109T76 98V37Q76 26 92 26T108 37V98Q108 109 124 109T140 98V37Q140 26 156 26T172 37V98Q172 109 188 109T204 98V37Q204 26 220 26T236 37V106" class="track input-stroke"/>
+              <g text-anchor="middle"><text x="44" y="73">1</text><text x="76" y="73">2</text><text x="108" y="73">3</text><text x="140" y="73">4</text><text x="172" y="73">5</text><text x="204" y="73">6</text><text x="236" y="73">7</text></g>
+              <text x="254" y="23">세포 밖</text><text x="254" y="73">세포막</text><text x="254" y="113">세포 안</text>
+            </svg>
+            <p>GPCR은 세포막을 일곱 번 지나는 수용체입니다. 예를 들어 D2 수용체(DRD2)는 도파민을 감지합니다. iTango는 활성화된 수용체에 β-arrestin이 모이는 신호를 이용합니다.</p><p class="source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2583103/">β₂ 아드레날린 GPCR 구조 논문</a></p>
+          </article>
+          </div>
+        </div>
+        <div class="theory-role theory-switch" id="theory-switch">
+          <h4 class="subheading">스위치 · 반응을 제어</h4>
+          <div class="visual-grid parts">
+            <article><h4>빛 스위치 · 결합과 해리</h4>
+            <div class="molecule-strip" aria-label="iLID와 SspB가 빛을 받으면 결합"><i class="mol input"></i><i class="mol dot control"></i><span>빛 →</span><i class="mol input joined"></i><i class="mol dot control"></i></div>
+            <p><strong>iLID–SspB</strong> · 청색광에서 두 부품이 결합합니다. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4291625/">원 논문</a></p>
+            <div class="molecule-strip" aria-label="LOV2와 Zdk1이 빛을 받으면 해리"><i class="mol input joined"></i><i class="mol dot control"></i><span>빛 →</span><i class="mol input"></i><i class="mol dot control"></i></div>
+            <p><strong>LOV2–Zdk1</strong> · 청색광에서 복합체가 풀립니다. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5137947/">원 논문</a></p>
+          </article>
+            <article><h4>절단 스위치 · TEV protease와 TEVcs</h4>
+            <svg class="teaching-svg" viewBox="0 0 320 104" role="img" aria-label="Protease가 두 단백질 구간 사이의 표적 부위를 절단">
+              <path class="track control-stroke" d="M25 65H140M174 65H295"/><path d="M140 65H174" class="dash"/><path d="M150 40l19 37m-19 0 19-37" class="fine"/>
+              <text x="160" y="23" text-anchor="middle">Protease</text><text x="160" y="98" text-anchor="middle">인식·절단 부위</text>
+            </svg><p>TEV protease는 효소, TEVcs는 기질 쪽 인식 부위입니다. 절단이 일어나면 연결돼 있던 두 구간이 분리됩니다.</p>
+          </article>
+            <article><h4>전사 스위치 · tTA와 TRE</h4>
+            <svg class="teaching-svg" viewBox="0 0 320 112" role="img" aria-label="TRE 예시에서 tTA가 tetO에 결합하고 최소 CMV 프로모터에서 리포터 전사가 시작">
+              <text x="110" y="22" text-anchor="middle">tTA 결합 ↓</text><path class="fine" d="M16 71H306"/>
+              <path class="track control-stroke" d="M74 62H140"/><path class="track input-stroke" d="M153 62H207"/><path class="track output-stroke" d="M215 62H294"/>
+              <text x="107" y="95" text-anchor="middle">tetO 반복</text><text x="180" y="95" text-anchor="middle">최소 CMV</text><text x="255" y="95" text-anchor="middle">리포터</text><path class="fine" d="M180 55V39H219l-5-5m5 5-5 5"/>
+            </svg><p>TRE 예시에서 <strong>tetO</strong>는 조절 인자가 붙는 DNA이고, <strong>최소 CMV 프로모터</strong>는 전사 시작에 관여합니다. <a href="https://pubmed.ncbi.nlm.nih.gov/21106052/">TRE 연구</a></p>
+          </article>
+          </div>
+          <div class="motion" id="motion-light-pair" data-motion="light-pair" data-step="0">
+          <h4>청색광이 닿으면 결합면이 어떻게 달라질까?</h4>
+          <p class="diagram-caption">같은 청색광을 받아도 어느 부품이 결합하는지에 따라 결과가 달라집니다.</p>
+          <div class="motion-stage">
+            <svg class="motion-scene" viewBox="0 0 520 236" aria-hidden="true"><path class="scene-divider" d="M19 117H501"/><text x="27" y="36" class="scene-label scene-left">결합</text><text x="27" y="153" class="scene-label scene-left">해리</text><text x="168" y="99" class="scene-label ">iLID</text><text x="168" y="218" class="scene-label ">LOV2</text><g transform="translate(168 66)"><path class="scene-protein photo" d="M-20-3Q-22-13-10-17L5-17Q16-18 19-8L21 5Q18 16 6 16L-11 14Q-20 13-20-3Z"/><path class="scene-fold" d="M-12-6q5-7 10 0t11 0"/><text x="0" y="8" class="scene-label scene-on-protein"></text></g><g transform="translate(168 185)"><path class="scene-protein photo" d="M-20-3Q-22-13-10-17L5-17Q16-18 19-8L21 5Q18 16 6 16L-11 14Q-20 13-20-3Z"/><path class="scene-fold" d="M-12-6q5-7 10 0t11 0"/><text x="0" y="8" class="scene-label scene-on-protein"></text></g><g class="scene-moving" data-poses="179,59;179,59,1,-62;179,59" style="transform:translate(179px,59px) rotate(0deg);opacity:1"><path class="scene-helix" d="M0 0q3-5 6 0t6 0t6 0t6 0t6 0"/></g><g class="scene-moving" data-poses="179,178;179,178,1,-62;179,178" style="transform:translate(179px,178px) rotate(0deg);opacity:1"><path class="scene-helix" d="M0 0q3-5 6 0t6 0t6 0t6 0t6 0"/></g><g class="scene-moving" data-poses="333,66;208,66;333,66" style="transform:translate(333px,66px) rotate(0deg);opacity:1"><path class="scene-protein partner" d="M-20-3Q-22-13-10-17L5-17Q16-18 19-8L21 5Q18 16 6 16L-11 14Q-20 13-20-3Z"/><path class="scene-fold" d="M-12-6q5-7 10 0t11 0"/><text x="0" y="8" class="scene-label scene-on-protein">SspB</text></g><g class="scene-moving" data-poses="208,185;333,185;208,185" style="transform:translate(208px,185px) rotate(0deg);opacity:1"><path class="scene-protein partner" d="M-20-3Q-22-13-10-17L5-17Q16-18 19-8L21 5Q18 16 6 16L-11 14Q-20 13-20-3Z"/><path class="scene-fold" d="M-12-6q5-7 10 0t11 0"/><text x="0" y="8" class="scene-label scene-on-protein">Zdk1</text></g><g class="scene-moving" data-poses="0,0,0;0,0,1;0,0,0" style="transform:translate(0px,0px) rotate(0deg);opacity:0"><g transform="translate(435 64)"><path class="scene-photons" d="M-22-11-12-1m10-12 10 10m10-10 10 10M-25 8h51"/><text x="0" y="-19" class="scene-label scene-light-label">청색광</text></g><g transform="translate(435 182)"><path class="scene-photons" d="M-22-11-12-1m10-12 10 10m10-10 10 10M-25 8h51"/><text x="0" y="-19" class="scene-label scene-light-label">청색광</text></g><path class="scene-beam" d="M399 57 242 37M398 173 242 154"/><text x="268" y="26" class="scene-label ">Jα 나선 열림</text></g></svg>
+          </div>
+          <div class="motion-controls" hidden>
+            <button type="button" data-action="play">재생</button>
+            <button type="button" data-action="prev">이전</button>
+            <button type="button" data-action="next">다음 단계</button>
+            <button type="button" data-action="reset">처음으로</button>
+          </div>
+          <div class="motion-timeline" aria-label="단계 선택" role="group" hidden>
+            <button type="button" data-frame="0" aria-pressed="false">암조건</button><button type="button" data-frame="1" aria-pressed="false">빛 켜기</button><button type="button" data-frame="2" aria-pressed="false">빛 끄기</button>
+          </div>
+          <ol class="motion-frames" aria-live="polite"><li><strong>암조건</strong><span>iLID–SspB는 분리돼 있고, LOV2–Zdk1은 붙어 있습니다.</span></li><li><strong>빛 켜기</strong><span>빛을 받은 LOV 계열 도메인에서 Jα 나선이 풀립니다. iLID는 SspB가 인식할 부위를 드러내고, LOV2는 Zdk1을 놓아줍니다.</span></li><li><strong>빛 끄기</strong><span>암상태로 돌아가면 iLID–SspB의 결합이 약해지고, LOV2–Zdk1은 다시 결합할 수 있습니다. 전환 시간은 개념적으로 표현했습니다.</span></li></ol>
+        </div>
+        </div>
+        <div class="theory-role" id="theory-reporter">
+          <h4 class="subheading">리포터 · 결과를 측정</h4>
+          <div class="visual-grid parts">
+            <article><h4>형광 단백질과 분비 효소</h4>
+            <div class="readout-pair">
+              <figure><svg class="teaching-svg" viewBox="0 0 150 86" role="img" aria-label="형광 이미지의 세포에서 밝은 지점 관찰"><rect x="29" y="12" width="91" height="59" rx="8" class="dark-field"/><g class="fluorescence"><circle cx="53" cy="37" r="7"/><circle cx="90" cy="32" r="5"/><circle cx="75" cy="54" r="8"/></g></svg><figcaption>mCherry · 적색 형광</figcaption></figure>
+              <figure><svg class="teaching-svg" viewBox="0 0 150 86" role="img" aria-label="배양액을 분석하여 SEAP 신호 기록"><path class="fine" d="M17 16h28l-4 44H21zM54 40h20l-5-5m5 5-5 5M84 17v46h46"/><path class="track output-stroke" d="M24 50h14M96 57V46M109 57V33M122 57V24"/></svg><figcaption>SEAP · 배양액 효소 활성</figcaption></figure>
+            </div><p>EGFP와 mCherry는 어느 세포에서 발현이 일어났는지 형광으로 보여 줍니다. SEAP는 배양액에 분비된 효소의 활성을 수치로 읽습니다.</p>
+          </article>
+            <article><h4>발현 설계 · 시작·정지 코돈</h4>
+            <svg class="teaching-svg" viewBox="0 0 320 102" role="img" aria-label="mRNA에서 AUG 시작 코돈과 UAA 정지 코돈 사이를 리보솜이 읽음">
+              <path class="track input-stroke" d="M24 55H295"/><rect x="93" y="40" width="65" height="30" rx="15" class="canvas-band"/>
+              <path class="fine" d="M118 26h81l-6-6m6 6-6 6"/><text x="25" y="87">AUG · 시작</text><text x="192" y="87">UAA · 정지 예시</text>
+            </svg><p>리보솜은 mRNA를 세 염기씩 읽습니다. 두 단백질을 융합할 때는 읽는 틀과 중간 정지 코돈을 확인합니다.</p>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>이동민 교수님 연구실 · 고려대학교 의과대학</p><a href="#main">본문 맨 위로 ↑</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="고려대학교 의과대학 이동민 교수님 연구실의 5주 인턴 교육 교재. 합성생물학, 광유전학, 클로닝, 세포실험, 프라이머 설계와 실습을 다룹니다.">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>프라이머 설계 | 이동민 교수님 연구실 연구주제와 실험개요</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="course.js" defer></script>
+</head>
+<body>
+  <svg class="diagram-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="intern-brick" viewBox="0 0 40 38">
+        <path d="M3 12 31 12 37 6 10 6Z M31 12 37 6 37 25 31 31Z M3 12H31V31H3Z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+        <ellipse cx="13" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+        <ellipse cx="24" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+      </symbol>
+      <symbol id="intern-cell" viewBox="0 0 110 62">
+        <path class="outline" d="M17 35C16 17 34 12 55 13C76 12 96 21 94 37C92 49 74 54 54 52C35 54 20 48 17 35Z"/>
+        <ellipse class="surface" cx="62" cy="35" rx="15" ry="10"/>
+      </symbol>
+      <symbol id="intern-ray" viewBox="0 0 30 30">
+        <path d="M17 2 6 17h8l-1 11 11-16h-8z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-symbol" viewBox="412 42 264 244" aria-hidden="true">
+          <defs>
+            <path id="hoi-rang-face" d="M447 113C434 98 436 82 451 76C467 68 481 74 489 89C515 79 542 76 567 79C576 61 589 51 603 56C618 61 623 77 616 96C642 121 660 158 662 187C664 223 644 252 610 265C585 274 548 276 513 273C470 273 444 262 432 237C417 209 420 158 447 113Z"/>
+            <clipPath id="hoi-rang-face-outline"><use href="#hoi-rang-face"/></clipPath>
+            <clipPath id="hoi-rang-face-detail">
+              <path d="M412 42H676V165H650Q636 178 623 208Q611 232 588 260L579 273H412Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hoi-rang-face-outline)">
+            <use href="#hoi-rang-face" fill="#ffc500"/>
+            <path d="M460 269C469 224 511 198 565 198C611 197 643 213 647 242L650 286H460Z" fill="#fffefb"/>
+            <image href="figures/hoi-rang.png" width="800" height="535" clip-path="url(#hoi-rang-face-detail)"/>
+            <path d="M660 178Q650 182 635 185M660 197Q650 201 641 202" fill="none" stroke="#211810" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <use href="#hoi-rang-face" fill="none" stroke="#211810" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+        <span>이동민 교수님 연구실<small>고려대학교 의과대학</small></span>
+      </a>
+      <nav aria-label="교육 메뉴">
+        <a href="index.html">개요</a>
+        <a href="theory.html">기초 이론</a>
+        <a href="research.html">주요 연구</a>
+        <a href="cloning.html">클로닝</a>
+        <a href="cells.html">세포실험</a>
+        <a href="primers.html" aria-current="page">프라이머 설계</a>
+        <a href="practice.html">실습</a>
+        <a href="duty.html">실험 듀티</a>
+      </nav>
+      <a class="button download" href="downloads/intern-course-ko.pdf" download>PDF 다운로드 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="primers" class="wrap chapter">
+      <div class="section-heading">
+        <p class="eyebrow">프라이머 설계</p>
+        <h2>프라이머 설계 개요</h2>
+        <p>프라이머는 5′→3′ 방향으로 씁니다. PCR을 시작하는 3′ 결합부와, 필요에 따라 덧붙이는 5′ 꼬리를 나눠 설계합니다. 그림은 부품과 접합부의 관계를 보여주는 기호도입니다.</p>
+      </div>
+      <nav class="chapter-jumps screen-only" aria-label="프라이머 설계 목차">
+        <a href="#primer-criteria">설계 기준</a><a href="#primer-t4">제한효소·SDM</a><a href="#primer-clamp">제한효소별 clamp</a><a href="#primer-one">상동 말단 설계</a><a href="#primer-inverse">벡터 선형화</a><a href="#primer-examples">실습 서열 예시</a>
+      </nav>
+      <figure class="primer-figure diagram-wide">
+        <svg class="teaching-svg" viewBox="0 0 440 131" role="img" aria-label="위 주형 가닥은 왼쪽 5 프라임에서 오른쪽 3 프라임입니다. 위 가닥에 결합하는 Reverse는 3 프라임 끝이 왼쪽을 향합니다. 아래 가닥에 결합하는 Forward는 3 프라임 끝이 오른쪽을 향합니다.">
+          <text x="352" y="16" text-anchor="middle">Reverse</text><text x="92" y="125" text-anchor="middle">Forward</text>
+          <path class="track input-stroke" d="M277 34h102M61 102h102"/><path class="track control-stroke" d="M380 34h31M29 102h31"/>
+          <text x="259" y="39">3′</text><text x="418" y="39">5′</text><text x="8" y="107">5′</text><text x="171" y="107">3′</text>
+          <path class="fine" d="M251 34h-30l6-5m-6 5 6 5M192 102h30l-6-5m6 5-6 5"/>
+          <path class="fine" d="M61 56h318M61 80h318"/><text x="39" y="60">5′</text><text x="388" y="60">3′</text><text x="39" y="85">3′</text><text x="388" y="85">5′</text>
+          <text x="220" y="73" text-anchor="middle">두 주형 가닥</text>
+        </svg>
+        <figcaption><strong>Reverse는 위 가닥에, Forward는 아래 가닥에 붙습니다.</strong> 위 주형을 왼쪽 5′에서 오른쪽 3′로 그렸을 때의 배치입니다. 화살표는 3′ 끝이 늘어나는 방향입니다. 자주색 5′ 꼬리는 첫 사이클에 주형에 붙지 않습니다.</figcaption>
+      </figure>
+      <figure class="pcr-cycle" id="primer-cycle">
+        <h3>PCR에서 DNA가 늘어나는 과정</h3>
+        <ol class="illustrated-steps">
+          <li>
+            <svg class="teaching-svg" viewBox="0 0 220 90" role="img" aria-label="이중 가닥 DNA의 위 5 프라임에서 3 프라임 가닥과 아래 3 프라임에서 5 프라임 가닥이 서로 분리됩니다.">
+              <path class="fine" d="M26 31h47m-47 12h47M87 37h28l-5-4m5 4-5 4M140 20h57m-57 51h57"/>
+              <text x="2" y="35">5′</text><text x="2" y="48">3′</text>
+              <text x="119" y="25">5′</text><text x="202" y="25">3′</text><text x="119" y="76">3′</text><text x="202" y="76">5′</text>
+            </svg>
+            <strong>1. 변성</strong><p>가열하면 이중 가닥이 서로 떨어집니다.</p>
+          </li>
+          <li>
+            <svg class="teaching-svg" viewBox="0 0 220 90" role="img" aria-label="Reverse는 위 주형의 오른쪽에 3 프라임 끝이 왼쪽을 향하도록 붙고, Forward는 아래 주형의 왼쪽에 3 프라임 끝이 오른쪽을 향하도록 붙습니다.">
+              <path class="fine" d="M29 32h162M29 57h162"/>
+              <path class="track control-stroke" d="M139 17h47M34 73h47"/>
+              <text x="116" y="21">3′</text><text x="196" y="21">5′</text><text x="13" y="78">5′</text><text x="93" y="78">3′</text>
+              <text x="162" y="49" text-anchor="middle">R</text><text x="57" y="50" text-anchor="middle">F</text>
+            </svg>
+            <strong>2. 결합</strong><p>Reverse는 위 가닥에, Forward는 아래 가닥에 붙습니다.</p>
+          </li>
+          <li>
+            <svg class="teaching-svg" viewBox="0 0 220 90" role="img" aria-label="두 프라이머의 3 프라임 끝에서 각각 왼쪽과 오른쪽으로 합성이 진행되어 이중 가닥 DNA 두 분자가 됩니다.">
+              <path class="fine" d="M35 32h150M35 56h150"/>
+              <path class="track control-stroke" d="M145 19h40M35 69h40"/>
+              <path class="track output-stroke" d="M39 19h102M79 69h102"/>
+              <path class="fine" d="M48 14l-9 5 9 5M172 64l9 5-9 5"/>
+              <text x="12" y="24">3′</text><text x="195" y="24">5′</text><text x="12" y="74">5′</text><text x="195" y="74">3′</text>
+            </svg>
+            <strong>3. 신장</strong><p>중합효소가 3′ 끝부터 새 가닥을 만들어 이중 가닥 두 분자가 됩니다.</p>
+          </li>
+          <li>
+            <svg class="teaching-svg" viewBox="0 0 220 90" role="img" aria-label="새로 생긴 이중 가닥 DNA도 다음 사이클에서 주형이 되므로, 이상적인 예에서 DNA 분자 수가 하나에서 둘, 넷으로 늘어납니다.">
+              <path class="fine" d="M28 40h26m-26 6h26m46-18h26m-26 6h26m-26 22h26m-26 6h26m42-45h26m-26 6h26m-26 12h26m-26 6h26m-26 12h26m-26 6h26m-26 12h26m-26 6h26M66 43h20l-5-4m5 4-5 4M137 43h20l-5-4m5 4-5 4"/>
+              <text x="6" y="41">5′</text><text x="6" y="58">3′</text><text x="57" y="31">3′</text><text x="57" y="64">5′</text>
+            </svg>
+            <strong>4. 반복</strong><p>새 DNA도 다음 주형이 됩니다. 이상적인 분자 수는 1 → 2 → 4 → 8로 늘어납니다.</p>
+          </li>
+        </ol>
+        <figcaption>자주색은 프라이머, 초록색은 신장 단계에서 새로 합성한 DNA입니다.</figcaption>
+      </figure>
+      <p class="diagram-caption primer-check"><strong>역상보 읽는 법</strong> 위 가닥 오른쪽 끝을 읽은 짧은 예시가 <code>5′-AGTC-3′</code>라면 reverse의 대응 부분은 <code>5′-GACT-3′</code>입니다. 실제 프라이머는 더 길고 결합 위치가 고유해야 합니다. F/R의 Tm은 각각 3′ 결합부로 계산해 차이를 비교하고, hairpin과 dimer는 5′ 꼬리까지 포함해 검사합니다.</p>
+      <div class="protocol-block print-start" id="primer-criteria">
+        <h3 class="subheading">3′ 결합부와 5′ 꼬리를 따로 검토</h3>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">확인 항목</th><th scope="col">랩 가이드 우선값</th><th scope="col">판정 방법</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">3′ 결합부(core) 길이</th><td>18–22 nt</td><td>일반 PCR은 18–27 nt까지 탐색할 수 있습니다. 원본 DNA 양가닥에서 의도한 위치에 결합하는지 봅니다.</td></tr>
+              <tr><th scope="row">Core Tm·F/R 차이</th><td>각 60–65°C<br>차이 ≤ 5°C</td><td>5′ 꼬리를 빼고 같은 계산 환경에서 비교합니다.</td></tr>
+              <tr><th scope="row">GC·3′ 끝</th><td>GC 40–60%<br>3′ 쪽 G/C 1–2개 선호</td><td>GC%는 (G+C) ÷ 길이 × 100입니다. 3′ 반복이나 비특이 결합이면 위치를 바꿉니다.</td></tr>
+              <tr><th scope="row">2차 구조·길이</th><td>Hairpin Tm &lt; 35°C<br>전체 oligo ≤ 60 nt 우선</td><td>전체 oligo의 hairpin과 F/R 3′–3′ dimer를 따로 검사합니다. 5′ 꼬리가 길어지면 접합 위치나 조립 방식을 다시 검토합니다.</td></tr>
+              <tr><th scope="row">5′ 상동 구간</th><td>부분중첩 SDM 약 15 bp<br>In-Fusion 1 insert 약 15–20 bp, 다중 약 20 bp</td><td>이 길이는 core와 별개입니다. SDM은 F/R 사이의 부분중첩, In-Fusion은 인접 DNA 말단과의 상동성을 확인합니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><strong>우선 범위를 못 맞췄다면</strong> 결합 위치·길이를 먼저 다시 고릅니다. B 범위는 core 58–67°C·차이 ≤ 5°C입니다. C 범위인 55–70°C·차이 ≤ 8°C는 담당자 승인과 효소 조건 확인이 필요합니다. 범위 안에서도 잘못된 3′ 결합이나 오조립 위험이 있으면 재설계합니다.</p>
+        <p class="source">설계 범위는 제공된 랩 프라이머 가이드 v1.2 §4–5의 탐색 기준입니다.</p>
+      </div>
+      <div class="primer-grid print-start primer-continued">
+        <article id="primer-t4" class="lesson">
+          <p class="eyebrow">제한효소 + T4 ligase</p>
+          <h3>Insert PCR에 절단 자리 넣기</h3>
+          <svg class="teaching-svg" viewBox="0 0 360 115" role="img" aria-label="insert 양쪽 말단에 cap과 서로 다른 제한효소 자리가 붙은 PCR 산물">
+            <path class="fine" d="M25 48H335M25 72H335"/><path class="track control-stroke" d="M52 60h40m176 0h40"/><path class="track input-stroke" d="M94 60h172"/><path class="track output-stroke" d="M25 60h25m260 0h25"/><path class="dash" d="M78 34v44m204-44v44"/><g text-anchor="middle"><text x="37" y="27">cap</text><text x="78" y="27">RE-A</text><text x="180" y="95">insert</text><text x="282" y="27">RE-B</text><text x="326" y="27">cap</text><text x="11" y="52">5′</text><text x="349" y="52">3′</text><text x="11" y="76">3′</text><text x="349" y="76">5′</text></g>
+          </svg>
+          <p>벡터 양쪽 경계에 대응하는 제한효소를 선택하고 insert 내부에 같은 절단 자리가 있는지 확인합니다. 방향성 삽입에는 서로 호환되지 않는 두 말단을 고려합니다. 여유 염기는 해당 효소의 말단 절단 지침을 따릅니다.</p>
+          <ol class="bench-steps">
+            <li><strong>3′ 결합부를 18–22 nt로 시작합니다.</strong> F는 insert 왼쪽 끝 위 가닥, R은 오른쪽 끝 위 가닥의 역상보입니다. 필요하면 18–27 nt에서 조정하고 결합부만으로 Tm을 계산합니다. 랩 목표는 60–65°C, F/R 차이 5°C 이내입니다.</li>
+            <li><strong>벡터를 실제로 자를 제한효소 인식서열을 넣습니다.</strong> 새로 붙일 때는 F에 왼쪽 접합부 효소, R에 오른쪽 접합부 효소를 배치합니다. 벡터에서 각 효소가 의도한 위치를 자르는지, 보존할 insert 내부에 불필요한 절단 자리가 없는지 확인합니다. 증폭될 말단 근처에 원하는 인식서열이 이미 있으면 그 자리를 사용할 수 있습니다.</li>
+            <li><strong>인식서열 바깥쪽 5′ 끝에 clamp를 붙입니다.</strong> 전체 순서는 <strong>5′–clamp–효소 인식서열–insert 결합부–3′</strong>입니다. <a href="#primer-clamp">제한효소별 5′ clamp 표</a>에서 길이와 서열 후보를 고른 뒤, 완성한 프라이머 쌍의 구조를 확인합니다.</li>
+          </ol>
+          <p><strong>검증</strong> 첫 PCR 산물에는 cap과 인식자리가 들어갑니다. 예상 절단 위치를 다시 표시해 절단 뒤 남는 접합 서열과 최종 번역을 확인합니다.</p>
+          <p class="source"><a href="#primer-example-t4">실습 서열 예시</a> · <a href="https://www.neb.com/tools-and-resources/usage-guidelines/cleavage-close-to-the-end-of-dna-fragments">효소별 말단 절단 지침 · NEB</a></p>
+        </article>
+        <article id="primer-sdm" class="lesson">
+          <p class="eyebrow">SDM · 부분중첩 방식</p>
+          <h3>프라이머에 목표 변경 표시</h3>
+          <svg class="teaching-svg" viewBox="0 0 360 125" role="img" aria-label="부분중첩 SDM에서 두 프라이머의 5 프라임 쪽이 겹치고 각 3 프라임 결합부는 고유 구간에 위치">
+            <path class="fine" d="M30 56H330M30 69H330"/><path class="track control-stroke" d="M141 37h77m-77 51h77"/><path class="track input-stroke" d="M218 37h84M57 88h84"/><path class="fine" d="M306 37h18l-5-5m5 5-5 5M53 88H35l5-5m-5 5 5 5"/><path class="dash" d="M180 46v34"/><text x="180" y="20" text-anchor="middle">5′ 부분중첩</text><text x="180" y="116" text-anchor="middle">목표 변경 구간</text>
+            <text x="108" y="41">F 5′</text><text x="332" y="41">3′</text><text x="13" y="92">3′</text><text x="228" y="92">5′ R</text>
+            <g text-anchor="middle"><text x="14" y="59">5′</text><text x="346" y="59">3′</text><text x="14" y="75">3′</text><text x="346" y="75">5′</text></g>
+          </svg>
+          <p>원본과 목표 서열을 나란히 놓고 바꿀 위치를 표시합니다. 코딩 영역을 바꾼다면 전체 읽는 틀을 따라 번역해 목표 아미노산 변화와 주변 서열을 확인합니다.</p>
+          <p><strong>좌우 기준</strong> 플라스미드 위 가닥을 왼쪽에서 오른쪽으로 5′→3′로 놓습니다. 치환할 염기를 두 프라이머의 5′ 쪽 공유 구간에 두고, 양쪽의 고유 3′ 결합부를 먼저 확보합니다.</p>
+          <ul class="bench-steps">
+            <li><strong>F · 오른쪽이 길게</strong> 왼쪽 5–10 nt → 목표 변경 → 오른쪽의 긴 3′ 결합부 순서로 씁니다.</li>
+            <li><strong>R · 왼쪽이 길게</strong> 위 가닥에서 왼쪽의 긴 구간부터 변경 구간과 오른쪽 5–10 nt를 잡습니다. 전체를 역상보로 바꿔 주문하면 5′ 쪽에 오른쪽 짧은 구간, 3′ 쪽에 왼쪽 긴 결합부가 옵니다.</li>
+          </ul>
+          <p><strong>길이와 Tm</strong> 각 프라이머의 고유 3′ 결합부를 18–22 nt부터 검토합니다. 변경 양쪽의 5–10 nt는 이 배치에서 짧은 쪽의 시작값입니다. 두 프라이머가 공유하는 5′ 중첩은 전체 길이와 Tm을 따로 봅니다. Liu–Naismith 설계는 고유 3′ 구간 Tm이 프라이머 간 5′ 중첩 Tm보다 5–10°C 높도록 조정합니다. 전체 플라스미드에서 산물과 재원형화 경로를 확인합니다.</p>
+          <p class="source"><a href="#primer-example-sdm">실습 서열 예시</a> · <a href="https://doi.org/10.1186/1472-6750-8-91">Liu–Naismith 방법 논문</a></p>
+        </article>
+      </div>
+      <div class="protocol-block print-start primer-continued" id="primer-clamp">
+        <h3 class="subheading">제한효소별 5′ clamp 고르기</h3>
+        <p>여기서 clamp는 PCR 산물이 DNA 끝에 가까운 자리에서도 잘 잘리도록 <strong>제한효소 인식서열 앞에 붙이는 여유 염기</strong>입니다. PCR의 3′ GC clamp와 제한효소 절단 후 생기는 돌출 말단은 별개입니다.</p>
+        <p class="note"><strong>붙이는 자리</strong> <code>5′–[여유 염기]–[인식서열]–[insert 결합부]–3′</code><br>예를 들어 mCherry 실습의 HindIII Forward는 <code><span class="primer-tail">GACTGC</span> <span class="primer-site">AAGCTT</span></code> 다음에 insert 결합부가 이어집니다. <a href="#primer-example-t4">전체 실습 서열</a></p>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">제한효소</th><th scope="col">5′ 길이 선택</th><th scope="col">서열 후보와 적용 기준</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">BamHI, BglII, KpnI, NcoI, PstI, SalI, AgeI</th><td>기본 6 nt<br>짧게 설계할 때 3 nt 검토</td><td>사용 제품의 표에서 3 bp 조건이 충분할 때 <code>TTT</code>를 후보로 검토합니다. 그 외에는 <code>GGTGGT</code>처럼 A/T와 G/C가 섞인 6 nt 후보를 사용합니다.</td></tr>
+              <tr><th scope="row">EcoRI, XbaI</th><td>6 nt부터 검토</td><td>첨부 자료에는 짧은 후보도 있지만, NEB 표의 3 bp 항목은 두 효소 모두 최고 등급보다 낮습니다. 짧게 줄일 때는 사용 제품의 데이터를 확인합니다.</td></tr>
+              <tr><th scope="row">SpeI, SacI, EcoRV</th><td>4–6 nt 후보 · 기본 6 nt</td><td>제품별 데이터 차이가 있으므로 3 nt 후보는 해당 효소의 표를 보고 판단합니다.</td></tr>
+              <tr><th scope="row">HindIII, XhoI, PacI</th><td>4–6 nt 후보 · 기본 6 nt</td><td>자료의 여유 길이 제안입니다. 예를 들어 HindIII의 3 bp 항목은 NEB 시험에서 최고 등급이므로 제품의 시험 조건과 랩에서 채택한 길이를 구분합니다.</td></tr>
+              <tr><th scope="row">NdeI, NotI</th><td>6–8 nt 후보</td><td>첨부 자료가 제안하는 여유 범위입니다. 모든 제품의 최소 요구 길이로 해석하지 않습니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>길이를 정한 다음 서열을 고릅니다.</strong> <code>TTT</code>, <code>GGTGGT</code>, 실습의 <code>GACTGC</code>는 후보입니다. 전체 프라이머에서 hairpin, self-dimer, F/R 간 dimer, 의도하지 않은 제한효소 자리가 생기는지 확인합니다.</p>
+        <p><strong>이중 절단 예시 · HindIII + AgeI</strong> 두 인식서열을 모두 PCR로 붙이고 clamp 길이를 통일한다면, 더 긴 여유를 택한 쪽에 맞춰 양쪽 6 nt로 시작할 수 있습니다. 공여체 안에 AgeI 자리가 이미 있는 mCherry 실습에서는 AgeI 인식서열을 프라이머에 다시 붙이지 않습니다.</p>
+        <p class="source">정리 기준 · 첨부 「제한효소별 5′ Overhang 길이 및 추천 염기 정리」 1–2쪽. 길이는 설계 후보이며, 최종 선택은 제조사와 제품명(일반형/HF)을 맞춰 확인합니다. <a href="https://www.neb.com/tools-and-resources/usage-guidelines/cleavage-close-to-the-end-of-dna-fragments">NEB 말단 절단 비교표</a></p>
+      </div>
+      <div class="primer-grid print-start primer-continued">
+        <article id="primer-one" class="lesson">
+          <p class="eyebrow">Overlap · 단일 insert</p>
+          <h3>벡터 양끝에 맞는 꼬리 설계</h3>
+          <svg class="teaching-svg overlap-figure" viewBox="0 0 360 124" role="img" aria-label="위 가닥을 5 프라임에서 3 프라임으로 읽는 방향에서 벡터와 insert의 상동 구간 A와 B를 짝지은 그림">
+            <path class="overlap-guide" d="M105 22v70m150-70v70"/>
+            <path class="overlap-vector" d="M24 28h68m176 0h68M24 88h68m176 0h68"/><path class="overlap-insert" d="M118 58h124m-124 30h124"/>
+            <path class="overlap-a" d="M92 28h26m-26 30h26m-26 30h26"/><path class="overlap-b" d="M242 28h26m-26 30h26m-26 30h26"/>
+            <g text-anchor="middle"><text x="52" y="32">벡터</text><text x="310" y="32">벡터</text><text x="180" y="62">insert</text><text x="53" y="92">조립 후</text><text x="180" y="92">insert</text><text x="105" y="32">A</text><text x="105" y="62">A</text><text x="105" y="92">A</text><text x="255" y="32">B</text><text x="255" y="62">B</text><text x="255" y="92">B</text></g>
+            <text x="180" y="115" text-anchor="middle">위 가닥 방향 · 5′ → 3′</text>
+          </svg>
+          <p class="diagram-caption">벡터를 연 자리에 insert를 끼워 맞춥니다. 같은 색과 문자가 세로로 만나는 곳이 overlap입니다. 조립이 끝나면 A와 B 서열은 접합부마다 한 벌씩 남습니다.</p>
+          <p><strong>5′ 상동 꼬리 + 3′ 결합부</strong> 결합부는 insert 주형에서 18–22 nt부터 잡습니다. F의 5′ 꼬리는 최종 지도의 insert 왼쪽에 닿는 벡터 말단 서열을 쓰고, R은 오른쪽에 닿는 벡터 말단과 insert 오른쪽 결합부를 각각 역상보로 써서 이 순서로 붙입니다. 단일 insert는 접합부당 약 15 bp, 다중 insert는 약 20 bp를 시작점으로 삼습니다.</p>
+          <p>벡터가 제한효소로 잘렸다면 절단 뒤 실제로 남는 말단, Inverse PCR로 열렸다면 산물의 양끝을 기준으로 상동 꼬리를 정합니다.</p>
+          <p>융합 단백질이면 연속된 읽는 틀과 중간 정지 코돈을 확인합니다. 별도 발현 카세트라면 설계에 맞는 번역 개시 문맥(Kozak)·시작 코돈·정지 코돈을 확인합니다.</p>
+          <p class="source"><a href="#primer-example-single">실습 서열 예시</a> · <a href="https://help.takarabio.com/36168/kb/article/109895/what-are-pcr-primer-design-considerations-for-compatible-with-infusion-cloning">In-Fusion 프라이머 설계 지침 · Takara Bio</a></p>
+        </article>
+        <article id="primer-three" class="lesson">
+          <p class="eyebrow">Overlap · 다중 insert</p>
+          <h3>접합부마다 이웃 조각을 지정</h3>
+          <svg class="teaching-svg overlap-figure" viewBox="0 0 360 184" role="img" aria-label="위 가닥의 5 프라임에서 3 프라임 방향으로 총 4조각을 펼친 그림. 벡터는 A와 D, insert 1은 A와 B, insert 2는 B와 C, insert 3은 C와 D가 연결됩니다.">
+            <path class="overlap-guide" d="M88 30v127m62-100v100m62-72v72m62-127v127"/>
+            <path class="overlap-vector" d="M20 30h55m212 0h53M20 150h55m212 0h53"/>
+            <path class="overlap-insert" d="M101 58h36m26 28h36m26 28h36M101 150h36m26 0h36m26 0h36"/>
+            <path class="overlap-a" d="M75 30h26m-26 28h26m-26 92h26"/><path class="overlap-b" d="M137 58h26m-26 28h26m-26 64h26"/><path class="overlap-c" d="M199 86h26m-26 28h26m-26 36h26"/><path class="overlap-d" d="M261 30h26m-26 84h26m-26 36h26"/>
+            <path class="fine" d="M35 16v-6h74m133 0h74v6"/>
+            <g text-anchor="middle"><text x="175" y="14">같은 벡터의 두 끝</text><text x="46" y="34">벡터</text><text x="314" y="34">벡터</text><text x="44" y="62">insert 1</text><text x="44" y="90">insert 2</text><text x="44" y="118">insert 3</text><text x="47" y="154">조립 후</text><text x="88" y="34">A</text><text x="88" y="62">A</text><text x="88" y="154">A</text><text x="150" y="62">B</text><text x="150" y="90">B</text><text x="150" y="154">B</text><text x="212" y="90">C</text><text x="212" y="118">C</text><text x="212" y="154">C</text><text x="274" y="34">D</text><text x="274" y="118">D</text><text x="274" y="154">D</text></g>
+            <text x="180" y="177" text-anchor="middle">위 가닥 방향 · 5′ → 3′</text>
+          </svg>
+          <p class="diagram-caption">각 층은 DNA 조각 하나입니다. 같은 접합부를 완성 지도의 같은 가닥 방향으로 표시했습니다. A에서 시작해 B·C를 지나 D에서 같은 벡터로 돌아옵니다.</p>
+          <p>그림은 벡터 1개와 insert 3개를 잇는 경우입니다. insert가 2개라면 벡터까지 총 3조각이며, 세 접합부의 상동 서열을 정합니다.</p>
+          <p>완성 지도에서 이웃한 두 조각마다 약 20 bp의 상동 구간을 설계합니다. 내부 insert의 프라이머는 양옆 조각에 맞춰 F/R 꼬리를 각각 정하고, 그 insert 자체에 결합하는 3′ 구간은 18–22 nt부터 검토합니다. 다른 말단에도 같은 구간이 있는지 확인합니다.</p>
+          <p class="source"><a href="#primer-example-multi">실습 서열 예시</a></p>
+        </article>
+      </div>
+      <div class="primer-grid print-start primer-continued">
+        <article class="lesson inverse-lesson" id="primer-inverse">
+          <p class="eyebrow">벡터 준비 · Inverse PCR</p>
+          <h3>원형 주형을 필요한 구간에서 열기</h3>
+          <p>원형 벡터에서 교체할 구간을 표시한 뒤, <strong>원을 돌아 남길 부분만 복사</strong>합니다. 복사한 DNA는 양끝이 열린 직선 형태라 그 사이에 새 insert를 넣을 수 있습니다.</p>
+          <figure class="diagram-wide">
+            <svg class="teaching-svg" viewBox="0 0 435 152" role="img" aria-label="원형 벡터의 A와 B 사이에 뺄 구간이 있습니다. 왼쪽 경계 A의 R은 왼쪽으로, 오른쪽 경계 B의 F는 오른쪽으로 뻗어 남길 벡터를 복사합니다. 선형 산물은 B에서 시작해 A에서 끝납니다.">
+              <text x="110" y="19" text-anchor="middle">뺄 구간</text>
+              <path class="dash" d="M81 57q29-24 58 0"/>
+              <path class="track input-stroke" d="M81 57C48 68 48 98 75 111C95 124 126 124 145 111C173 98 173 68 139 57"/>
+              <circle class="blue" cx="81" cy="57" r="5"/><circle class="blue" cx="139" cy="57" r="5"/>
+              <g text-anchor="middle"><text x="80" y="38">A</text><text x="140" y="38">B</text><text x="54" y="54">5′ R</text><text x="165" y="54">F 5′</text><text x="30" y="85">3′</text><text x="190" y="85">3′</text><text x="110" y="92">남길 벡터</text></g>
+              <path class="fine" d="M70 59 46 77m0 0 3-8m-3 8 8-1M150 59l24 18m0 0-3-8m3 8-8-1M184 89h42m0 0-6-5m6 5-6 5"/>
+              <path class="track input-stroke" d="M249 89h155"/>
+              <circle class="blue" cx="249" cy="89" r="5"/><circle class="blue" cx="404" cy="89" r="5"/>
+              <g text-anchor="middle"><text x="249" y="74">5′ · B</text><text x="404" y="74">A · 3′</text><text x="326" y="115">선형 벡터 · 위 가닥</text></g>
+            </svg>
+            <figcaption>화살표는 DNA가 새로 늘어나는 방향입니다. R과 F는 뺄 구간에서 멀어지며, 남길 벡터를 따라 복사합니다.</figcaption>
+          </figure>
+          <ol class="bench-steps">
+            <li><strong>먼저 경계 A와 B를 표시합니다.</strong> 교체할 구간 양옆에서 남겨 둘 첫 염기를 고릅니다. 구간을 제거하지 않고 삽입만 한다면 벡터를 열 지점의 양옆이 경계입니다.</li>
+            <li><strong>화살표가 바깥을 향하도록 프라이머를 고릅니다.</strong> PCR은 프라이머의 3′ 끝에서 시작합니다. 그림에서 왼쪽 R의 3′ 끝은 왼쪽으로, 오른쪽 F의 3′ 끝은 오른쪽으로 향합니다. 원본 위 가닥을 5′→3′로 읽는 기준에서 R은 A 왼쪽 구간의 역상보, F는 B 오른쪽 구간의 서열입니다. 결합부는 각각 18–22 nt부터 검토합니다.</li>
+            <li><strong>벡터를 먼저 열고, insert 쪽에 맞춤 꼬리를 붙입니다.</strong> 랩 기본 설계에서는 벡터 프라이머의 5′ 끝을 경계에 맞춥니다. 별도 꼬리 없이 증폭하면 그 경계가 선형 벡터 양끝이 됩니다. Insert 프라이머에 각 벡터 끝과 짝이 되는 상동 꼬리를 붙여, 조립 때 insert 양끝이 벡터에 맞물리도록 설계합니다.</li>
+          </ol>
+          <p class="source"><a href="#primer-example-inverse">실습 서열 예시</a> · <a href="https://help.takarabio.com/36168/kb/article/109890/what-are-vector-linearization-and-purification-options-for-in-fusion">Inverse PCR로 벡터 선형화 · Takara Bio</a> · <a href="cloning.html#cloning-mixes">In-Fusion 조립 반응액</a></p>
+        </article>
+      </div>
+      <p id="primer-checklist" class="note"><strong>설계 확정 전 검토</strong> ① 두 프라이머의 3′ 결합 위치·방향·Tm과 2차 구조를 검사합니다. ② 예상 PCR 산물과 모든 접합부를 확인합니다. ③ 최종 ORF를 번역해 시작·정지 코돈, 읽는 틀, 계획한 태그의 경계를 확인합니다.</p>
+      <div class="print-start primer-continued" id="primer-examples">
+        <h3 class="subheading">실습 자료에서 가져온 프라이머 예시</h3>
+        <p>실습 PPT의 서열과 첨부 SnapGene 지도를 대조했습니다. 표기는 모두 <strong>5′→3′</strong>이고, 색 블록 사이의 공백은 구간을 나누기 위한 표시입니다.</p>
+        <div class="primer-grid">
+          <article class="lesson primer-example" id="primer-example-t4">
+            <h4>T4 insert PCR · mCherry</h4>
+            <dl class="primer-sequences">
+              <dt>Forward · fw-mcherry-t4-ins</dt>
+              <dd>5′ <code><span class="primer-tail">GACTGC</span><span class="primer-site">AAGCTT</span><span class="primer-core">GTGAGCAAGGGCGAGGAGG</span></code> 3′</dd>
+              <dt>Reverse · rv-mcherry-t4-ins</dt>
+              <dd>5′ <code><span class="primer-tail">GACTGC</span><span class="primer-core">CTTGTACAGCTCGTCCATGCCAC</span></code> 3′</dd>
+            </dl>
+            <p><strong>자주색</strong>은 6 nt clamp, <strong>주황색</strong>은 Forward에 추가한 HindIII 자리, <strong>파란색</strong>은 주형 결합부입니다. 결합부는 F 19 nt, R 23 nt입니다. AgeI 자리는 공여체의 증폭 구간 안에 이미 있습니다.</p>
+          </article>
+          <article class="lesson primer-example" id="primer-example-sdm">
+            <h4>SDM · ADRA2B-iTango 글리신 삽입</h4>
+            <p>기존 세린(S) 앞에 글리신(G) 코돈을 하나 넣는 3주차 실습입니다.</p>
+            <dl class="primer-sequences">
+              <dt>Forward · fw-gly-p1-mk</dt>
+              <dd>5′ <code>GTACTTCCAG<span class="primer-site">GGC</span><span class="primer-tail">TCT</span>AGATTAGATAAAAGTAAAG</code> 3′</dd>
+              <dt>Reverse · rv-gly-p1-mk</dt>
+              <dd>5′ <code>CTAATCT<span class="primer-tail">AGA</span><span class="primer-site">GCC</span>CTGGAAGTACAGGTTCTCAG</code> 3′</dd>
+            </dl>
+            <p>Forward에서 <code class="primer-site">GGC</code>는 새로 넣는 글리신 코돈이고, <code class="primer-tail">TCT</code>는 남겨 두는 세린 코돈입니다. Reverse를 5′→3′로 쓰면 역상보인 <code class="primer-tail">AGA</code>와 <code class="primer-site">GCC</code>가 이 순서로 나옵니다.</p>
+          </article>
+        </div>
+      </div>
+      <div class="print-start primer-continued">
+        <div class="primer-grid">
+          <article class="lesson primer-example" id="primer-example-single">
+            <h4>단일 insert overlap · CHRM4</h4>
+            <dl class="primer-sequences">
+              <dt>Forward · fw-HA-ClaI(OL)</dt>
+              <dd>5′ <code><span class="primer-overlap">ATGATGACGCCAGCATCG</span></code> 3′</dd>
+              <dt>Reverse · rv-ClaI-AgeI(OL)</dt>
+              <dd>5′ <code><span class="primer-overlap">GTGCGTCCACCGGTATCG</span></code> 3′</dd>
+            </dl>
+            <p>두 올리고 모두 18 nt 전체가 CHRM4-Tango 주형에 결합하는 동시에, ClaI로 연 벡터의 해당 말단과 겹칩니다. <strong>주형에 결합하는 서열 자체가 상동 구간</strong>인 예입니다.</p>
+          </article>
+          <article class="lesson primer-example" id="primer-example-inverse">
+            <h4>Inverse PCR · 5주차 선형 벡터</h4>
+            <dl class="primer-sequences">
+              <dt>Forward · P1_Vec_F (27 nt)</dt>
+              <dd>5′ <code><span class="primer-core">TAGGCTAGCCTCCCTATAGTGAGTCGT</span></code> 3′</dd>
+              <dt>Reverse · P2_Vec_R (31 nt)</dt>
+              <dd>5′ <code><span class="primer-core">GAATTCCTCGAGAGTAAGACGTTCAAGAGGA</span></code> 3′</dd>
+            </dl>
+            <p>두 올리고의 전체가 원형 주형에 결합합니다. 프라이머가 바깥으로 향해 원을 따라 복사하면 4,112 bp의 선형 벡터가 생기며, 벡터 양끝이 insert와의 접합에 쓰입니다.</p>
+          </article>
+        </div>
+        <article class="lesson primer-example primer-multi-example" id="primer-example-multi">
+          <h4>다중 insert overlap · 5주차 LRP6c–VVD</h4>
+          <p>완성 지도를 한 가닥 방향으로 펼치면 아래처럼 연결됩니다. 같은 접합 문자 A·B·C를 프라이머 표에서 찾아보세요.</p>
+          <div class="overlap-example-map" aria-label="벡터 끝, 접합 A, insert 1, 접합 B, insert 2, 접합 C, 같은 벡터의 시작 순서로 이어짐">
+            <span>벡터 끝</span><b class="overlap-key-a">A</b><span>Insert 1</span><b class="overlap-key-b">B</b><span>Insert 2</span><b class="overlap-key-c">C</b><span>벡터 시작</span>
+          </div>
+          <dl class="primer-sequences overlap-examples">
+            <dt>Insert 1 · Forward · P19_C6_A_F</dt>
+            <dd><div class="primer-overlap overlap-key-a"><strong>5′ · A 오버랩 · 20 nt</strong><code>GTCTTACTCTCGAGGAATTC</code></div><div class="primer-core"><strong>Insert 1 쪽 · 30 nt · 3′</strong><code>AGGATGTTGTGTCCACGTATGAAGGGAGAT</code></div></dd>
+            <dt>Insert 1 · Reverse · N_R1_short</dt>
+            <dd><div class="primer-overlap overlap-key-b"><strong>5′ · B 오버랩 · 20 nt</strong><code>TTCGGTTTCGCACTGGAATC</code></div><div class="primer-core"><strong>Insert 1 쪽 · 3 nt · 3′</strong><code>CCA</code></div></dd>
+            <dt>Insert 2 · Forward · N_F2_L0</dt>
+            <dd><div class="primer-overlap overlap-key-b"><strong>5′ · B 오버랩 · 20 nt</strong><code>GATTCCAGTGCGAAACCGAA</code></div><div class="primer-core"><strong>Insert 2 쪽 · 24 nt · 3′</strong><code>CACACTCTTTACGCCCCTGGAGGA</code></div></dd>
+            <dt>Insert 2 · Reverse · P6_LRP_R</dt>
+            <dd><div class="primer-overlap overlap-key-c"><strong>5′ · C 오버랩 · 20 nt</strong><code>ACTATAGGGAGGCTAGCCTA</code></div><div class="primer-core"><strong>Insert 2 쪽 · 25 nt · 3′</strong><code>GGAGGAGTCTGTACAGGGAGAGGGT</code></div></dd>
+          </dl>
+          <p><strong>A(초록)·B(보라)·C(주황)</strong>는 각각 옆 조각과 겹치는 20 nt입니다. <strong>파란색</strong>은 나머지 insert 쪽 서열입니다. 가운데 B에서 insert 1의 Reverse와 insert 2의 Forward가 만납니다. 두 프라이머를 모두 5′→3′로 쓰면 B는 서로 역상보로 보입니다.</p>
+          <p>Insert 2 Forward에서는 보라색 B가 새로 붙인 꼬리입니다. 나머지 세 프라이머는 오버랩도 주형에 결합합니다. 예를 들어 insert 1 Reverse는 파란색 3 nt와 보라색 20 nt를 합친 <strong>전체 23 nt</strong>가 주형에 붙습니다.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>이동민 교수님 연구실 · 고려대학교 의과대학</p><a href="#main">본문 맨 위로 ↑</a></div>
+  </footer>
+</body>
+</html>

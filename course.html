@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="고려대학교 의과대학 이동민 교수님 연구실의 5주 인턴 교육 교재. 합성생물학, 광유전학, 클로닝, 세포실험, 프라이머 설계와 실습을 다룹니다.">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>이동민 교수님 연구실 연구주제와 실험개요</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="course.js" defer></script>
+</head>
+<body>
+  <svg class="diagram-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="intern-brick" viewBox="0 0 40 38">
+        <path d="M3 12 31 12 37 6 10 6Z M31 12 37 6 37 25 31 31Z M3 12H31V31H3Z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+        <ellipse cx="13" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+        <ellipse cx="24" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+      </symbol>
+      <symbol id="intern-cell" viewBox="0 0 110 62">
+        <path class="outline" d="M17 35C16 17 34 12 55 13C76 12 96 21 94 37C92 49 74 54 54 52C35 54 20 48 17 35Z"/>
+        <ellipse class="surface" cx="62" cy="35" rx="15" ry="10"/>
+      </symbol>
+      <symbol id="intern-ray" viewBox="0 0 30 30">
+        <path d="M17 2 6 17h8l-1 11 11-16h-8z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home">
+        <svg class="brand-symbol" viewBox="412 42 264 244" aria-hidden="true">
+          <defs>
+            <path id="hoi-rang-face" d="M447 113C434 98 436 82 451 76C467 68 481 74 489 89C515 79 542 76 567 79C576 61 589 51 603 56C618 61 623 77 616 96C642 121 660 158 662 187C664 223 644 252 610 265C585 274 548 276 513 273C470 273 444 262 432 237C417 209 420 158 447 113Z"/>
+            <clipPath id="hoi-rang-face-outline"><use href="#hoi-rang-face"/></clipPath>
+            <clipPath id="hoi-rang-face-detail">
+              <path d="M412 42H676V165H650Q636 178 623 208Q611 232 588 260L579 273H412Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hoi-rang-face-outline)">
+            <use href="#hoi-rang-face" fill="#ffc500"/>
+            <path d="M460 269C469 224 511 198 565 198C611 197 643 213 647 242L650 286H460Z" fill="#fffefb"/>
+            <image href="figures/hoi-rang.png" width="800" height="535" clip-path="url(#hoi-rang-face-detail)"/>
+            <path d="M660 178Q650 182 635 185M660 197Q650 201 641 202" fill="none" stroke="#211810" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <use href="#hoi-rang-face" fill="none" stroke="#211810" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+        <span>이동민 교수님 연구실<small>고려대학교 의과대학</small></span>
+      </a>
+      <nav aria-label="교육 메뉴">
+        <a href="#home">개요</a>
+        <a href="#theory">기초 이론</a>
+        <a href="#research">주요 연구</a>
+        <a href="#cloning">클로닝</a>
+        <a href="#cells">세포실험</a>
+        <a href="#primers">프라이머 설계</a>
+        <a href="#practice">실습</a>
+        <a href="#duty">실험 듀티</a>
+      </nav>
+      <a class="button download" href="downloads/intern-course-ko.pdf" download>PDF 다운로드 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="home" class="wrap chapter">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">인턴 교육 · 5주 과정</p>
+          <h1><span>이동민 교수님 연구실</span> 연구주제와 실험개요</h1>
+          <p>이동민 교수님 연구실에서 진행하는 연구 주제와 실험에 대해 배웁니다.</p>
+          <a class="button primary" href="#curriculum">5주 일정 보기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="hero-art">
+          <svg viewBox="0 0 800 535" role="img" aria-label="고려대학교 의과대학 흰 가운을 입고 손을 흔드는 호의랑">
+            <defs><clipPath id="hoi-rang-hero"><rect x="209" y="0" width="410" height="535"/></clipPath></defs>
+            <g clip-path="url(#hoi-rang-hero)">
+              <image href="figures/hoi-rang.png" width="800" height="535" transform="translate(-243 -43) scale(1.12)"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+      <div id="curriculum" class="curriculum">
+        <div class="section-heading compact"><h2>5주 커리큘럼</h2><p>3주차에 세포실험 병행</p></div>
+        <ol class="week-list">
+          <li><span class="week-label">1주차</span><div><h3><a href="#practice-week-1">T4-A · NTOM20–EGFP–LNC1.0-iTango</a></h3><p>HRH1-iTango 벡터와 LNC182 공여체의 DNA를 HindIII와 AgeI로 잘라 조립합니다.</p></div></li>
+          <li><span class="week-label">2주차</span><div><h3><a href="#practice-week-2">T4-B · mCherry-iTango</a></h3><p>LNC351의 mCherry 구간을 PCR로 확보하고 HRH1-iTango 벡터에 조립합니다.</p></div></li>
+          <li><span class="week-label">3주차</span><div><h3><a href="#practice-week-3">SDM · TEV 절단점 뒤 글리신 삽입과 세포실험</a></h3><p>ADRA2B-iTango에서 기존 세린 앞에 글리신을 삽입하고, 같은 주에 원본과 삽입형의 SEAP를 비교합니다.</p></div></li>
+          <li><span class="week-label">4주차</span><div><h3><a href="#practice-week-4">In-Fusion · CHRM4-iTango(P1′G)</a></h3><p>ClaI로 연 벡터에 CHRM4-Tango에서 확보한 insert 한 개를 조립합니다.</p></div></li>
+          <li><span class="week-label">5주차</span><div><h3><a href="#practice-week-5">In-Fusion · LRP6c–VVD–VVD–LRP6c</a></h3><p>한 주형에서 벡터와 insert 두 개를 PCR로 확보해 총 세 조각을 조립합니다.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="theory" class="wrap chapter">
+      <div class="section-heading">
+        <p class="eyebrow">기초 이론</p>
+        <h2>레고처럼 세포 회로 조립하기</h2>
+        <p>세포가 몸의 신호를 읽고 원하는 물질을 필요한 때에 분비하게 하려면 어떻게 해야 할까요? 외부 논문 사례에서 출발해 회로의 부품을 하나씩 살펴봅니다.</p>
+      </div>
+      <div class="toolkit-section" id="toolkit">
+        <h3 class="subheading">외부 논문 사례 · 생체리듬을 읽는 세포</h3>
+        <article class="process-card application-case" id="melatonin-case">
+          <h4>밤의 멜라토닌 신호로 GLP-1 분비 시점을 맞춘다</h4>
+          <ol class="illustrated-steps melatonin-flow">
+            <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="violet" d="M53 9a21 21 0 1 0 21 31A21 21 0 0 1 53 9Z"/><circle class="orange" cx="78" cy="21" r="5"/><circle class="orange" cx="92" cy="34" r="4"/></svg><strong>입력 · 멜라토닌</strong><p>밤에 높아지는 몸의 신호를 이용합니다.</p></li>
+            <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="line" d="M17 28h76m-76 12h76"/><path class="blue-line" d="M35 22v25q0 7 7 7t7-7V22q0-7 7-7t7 7v25q0 7 7 7t7-7V22" stroke-width="4"/><circle class="orange" cx="56" cy="8" r="5"/></svg><strong>센서 · MTNR1A</strong><p>멜라토닌 수용체가 입력을 감지하면 세포 안 신호가 발현 스위치를 켭니다.</p></li>
+            <li><svg viewBox="0 0 110 62" aria-hidden="true"><ellipse class="outline" cx="34" cy="32" rx="22" ry="15"/><path class="line" d="M48 32h21m-5-5 5 5-5 5"/><circle class="green" cx="79" cy="23" r="7"/><circle class="green" cx="92" cy="39" r="7"/></svg><strong>출력 · GLP-1 분비</strong><p>생쥐에 이식한 설계 세포에서 멜라토닌에 반응하는 분비를 확인했습니다.</p></li>
+          </ol>
+          <p><strong>왜 회로를 조립했을까요?</strong> 수용체를 몸의 시간 신호를 읽는 센서로 쓰고, 발현 스위치에 연결하면 치료 후보 물질의 <strong>생산·분비 시점</strong>을 조절할 수 있습니다. 이 회로는 생쥐에서 검증한 연구 단계입니다.</p>
+          <p class="source">Franko, Li, Galvan et al., <i>Nature Communications</i> 16, 9812 (2025). 위 그림은 논문을 바탕으로 새로 그린 교육 도식입니다. <a href="https://doi.org/10.1038/s41467-025-64761-9">논문 원문</a> · <a href="https://www.nature.com/articles/s41467-025-64761-9.pdf">공개 논문 PDF</a> · <a href="https://www.nature.com/articles/s41467-025-64761-9/figures/4">Fig. 4 · 생쥐 검증</a></p>
+        </article>
+      </div>
+      <div class="print-start theory-concepts">
+        <h3 class="subheading">세포 회로의 레고 부품 세 가지</h3>
+        <p>센서가 입력을 읽고, 스위치가 다음 반응을 제어하고, 리포터가 결과를 측정할 수 있게 합니다.</p>
+        <nav class="chapter-jumps screen-only" aria-label="레고 부품 바로가기">
+          <a href="#theory-sensor">센서</a><a href="#theory-switch">스위치</a><a href="#theory-reporter">리포터</a>
+        </nav>
+        <div class="theory-role" id="theory-sensor">
+          <h4 class="subheading">센서 · 입력을 감지</h4>
+          <div class="visual-grid parts">
+            <article><h4>GPCR · 세포막을 일곱 번 관통</h4>
+            <svg class="teaching-svg" viewBox="0 0 320 132" role="img" aria-label="GPCR의 일곱 막관통 구간과 세포 안팎">
+              <rect x="12" y="44" width="296" height="45" rx="8" class="canvas-band"/>
+              <path d="M44 27V98Q44 109 60 109T76 98V37Q76 26 92 26T108 37V98Q108 109 124 109T140 98V37Q140 26 156 26T172 37V98Q172 109 188 109T204 98V37Q204 26 220 26T236 37V106" class="track input-stroke"/>
+              <g text-anchor="middle"><text x="44" y="73">1</text><text x="76" y="73">2</text><text x="108" y="73">3</text><text x="140" y="73">4</text><text x="172" y="73">5</text><text x="204" y="73">6</text><text x="236" y="73">7</text></g>
+              <text x="254" y="23">세포 밖</text><text x="254" y="73">세포막</text><text x="254" y="113">세포 안</text>
+            </svg>
+            <p>GPCR은 세포막을 일곱 번 지나는 수용체입니다. 예를 들어 D2 수용체(DRD2)는 도파민을 감지합니다. iTango는 활성화된 수용체에 β-arrestin이 모이는 신호를 이용합니다.</p><p class="source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2583103/">β₂ 아드레날린 GPCR 구조 논문</a></p>
+          </article>
+          </div>
+        </div>
+        <div class="theory-role theory-switch" id="theory-switch">
+          <h4 class="subheading">스위치 · 반응을 제어</h4>
+          <div class="visual-grid parts">
+            <article><h4>빛 스위치 · 결합과 해리</h4>
+            <div class="molecule-strip" aria-label="iLID와 SspB가 빛을 받으면 결합"><i class="mol input"></i><i class="mol dot control"></i><span>빛 →</span><i class="mol input joined"></i><i class="mol dot control"></i></div>
+            <p><strong>iLID–SspB</strong> · 청색광에서 두 부품이 결합합니다. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4291625/">원 논문</a></p>
+            <div class="molecule-strip" aria-label="LOV2와 Zdk1이 빛을 받으면 해리"><i class="mol input joined"></i><i class="mol dot control"></i><span>빛 →</span><i class="mol input"></i><i class="mol dot control"></i></div>
+            <p><strong>LOV2–Zdk1</strong> · 청색광에서 복합체가 풀립니다. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5137947/">원 논문</a></p>
+          </article>
+            <article><h4>절단 스위치 · TEV protease와 TEVcs</h4>
+            <svg class="teaching-svg" viewBox="0 0 320 104" role="img" aria-label="Protease가 두 단백질 구간 사이의 표적 부위를 절단">
+              <path class="track control-stroke" d="M25 65H140M174 65H295"/><path d="M140 65H174" class="dash"/><path d="M150 40l19 37m-19 0 19-37" class="fine"/>
+              <text x="160" y="23" text-anchor="middle">Protease</text><text x="160" y="98" text-anchor="middle">인식·절단 부위</text>
+            </svg><p>TEV protease는 효소, TEVcs는 기질 쪽 인식 부위입니다. 절단이 일어나면 연결돼 있던 두 구간이 분리됩니다.</p>
+          </article>
+            <article><h4>전사 스위치 · tTA와 TRE</h4>
+            <svg class="teaching-svg" viewBox="0 0 320 112" role="img" aria-label="TRE 예시에서 tTA가 tetO에 결합하고 최소 CMV 프로모터에서 리포터 전사가 시작">
+              <text x="110" y="22" text-anchor="middle">tTA 결합 ↓</text><path class="fine" d="M16 71H306"/>
+              <path class="track control-stroke" d="M74 62H140"/><path class="track input-stroke" d="M153 62H207"/><path class="track output-stroke" d="M215 62H294"/>
+              <text x="107" y="95" text-anchor="middle">tetO 반복</text><text x="180" y="95" text-anchor="middle">최소 CMV</text><text x="255" y="95" text-anchor="middle">리포터</text><path class="fine" d="M180 55V39H219l-5-5m5 5-5 5"/>
+            </svg><p>TRE 예시에서 <strong>tetO</strong>는 조절 인자가 붙는 DNA이고, <strong>최소 CMV 프로모터</strong>는 전사 시작에 관여합니다. <a href="https://pubmed.ncbi.nlm.nih.gov/21106052/">TRE 연구</a></p>
+          </article>
+          </div>
+          <div data-motion-scene="light-pair"></div>
+        </div>
+        <div class="theory-role" id="theory-reporter">
+          <h4 class="subheading">리포터 · 결과를 측정</h4>
+          <div class="visual-grid parts">
+            <article><h4>형광 단백질과 분비 효소</h4>
+            <div class="readout-pair">
+              <figure><svg class="teaching-svg" viewBox="0 0 150 86" role="img" aria-label="형광 이미지의 세포에서 밝은 지점 관찰"><rect x="29" y="12" width="91" height="59" rx="8" class="dark-field"/><g class="fluorescence"><circle cx="53" cy="37" r="7"/><circle cx="90" cy="32" r="5"/><circle cx="75" cy="54" r="8"/></g></svg><figcaption>mCherry · 적색 형광</figcaption></figure>
+              <figure><svg class="teaching-svg" viewBox="0 0 150 86" role="img" aria-label="배양액을 분석하여 SEAP 신호 기록"><path class="fine" d="M17 16h28l-4 44H21zM54 40h20l-5-5m5 5-5 5M84 17v46h46"/><path class="track output-stroke" d="M24 50h14M96 57V46M109 57V33M122 57V24"/></svg><figcaption>SEAP · 배양액 효소 활성</figcaption></figure>
+            </div><p>EGFP와 mCherry는 어느 세포에서 발현이 일어났는지 형광으로 보여 줍니다. SEAP는 배양액에 분비된 효소의 활성을 수치로 읽습니다.</p>
+          </article>
+            <article><h4>발현 설계 · 시작·정지 코돈</h4>
+            <svg class="teaching-svg" viewBox="0 0 320 102" role="img" aria-label="mRNA에서 AUG 시작 코돈과 UAA 정지 코돈 사이를 리보솜이 읽음">
+              <path class="track input-stroke" d="M24 55H295"/><rect x="93" y="40" width="65" height="30" rx="15" class="canvas-band"/>
+              <path class="fine" d="M118 26h81l-6-6m6 6-6 6"/><text x="25" y="87">AUG · 시작</text><text x="192" y="87">UAA · 정지 예시</text>
+            </svg><p>리보솜은 mRNA를 세 염기씩 읽습니다. 두 단백질을 융합할 때는 읽는 틀과 중간 정지 코돈을 확인합니다.</p>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="wrap chapter">
+      <div class="section-heading">
+        <p class="eyebrow">연구실 주요 연구</p>
+        <h2>과학자가 쓰는 세포 회로 도구</h2>
+        <p>우리 연구실의 세 연구를 두 가지 역할로 나눠 봅니다. 무엇을 입력으로 넣고, 어떤 결과를 읽거나 제어하는지 먼저 비교합니다.</p>
+      </div>
+      <div class="visual-grid toolkit-grid research-start">
+        <article><h3>리간드·빛 AND 게이트</h3><svg class="teaching-svg" viewBox="0 0 220 64" role="img" aria-label="리간드 또는 화학물질과 빛을 두 입력으로 받아 AND 게이트가 출력을 제어"><text x="8" y="19">화학 입력</text><text x="31" y="51">빛</text><path class="fine" d="M84 15h29v8m-29 23h29v-9m52-7h17l-4-4m4 4-4 4"/><path class="violet" d="M113 10h24q25 0 25 20t-25 20h-24Z"/><text x="137" y="35" text-anchor="middle">AND</text><text x="188" y="35">출력</text></svg><p>두 열쇠를 함께 써야 열리는 문과 같습니다.</p><p><strong>iTango</strong>는 GPCR 리간드와 빛이 겹칠 때 리포터 발현을 유도합니다. <strong>optochemoWnt</strong>는 라파마이신과 빛으로 Wnt 신호를 켭니다. 라파마이신은 이 회로에서 단백질을 이어 주는 화학 입력입니다.</p></article>
+        <article><h3>BLAST · 분비 조절 밸브</h3><svg class="teaching-svg" viewBox="0 0 100 54" aria-hidden="true"><path class="fine" d="M14 18h67m-67 18h67m-29-18V9"/><path d="M43 20 61 34V20L43 34Z" class="violet"/><circle cx="25" cy="27" r="4" class="green"/><circle cx="72" cy="27" r="4" class="green"/><circle cx="86" cy="27" r="4" class="green"/></svg><p>밸브를 열듯, 빛으로 세포 안에 머물던 단백질이 분비 경로로 나가는 시점을 조절합니다. a-BLAST는 결합, d-BLAST는 해리로 소포체 체류 상태를 바꿉니다.</p></article>
+      </div>
+      <p class="source screen-only">아래 논문 그림을 누르면 원본 크기로 볼 수 있습니다.</p>
+      <article class="research-card">
+        <div class="research-copy">
+          <p class="eyebrow">GPCR-iTango-LNC</p>
+          <h3>리간드와 빛으로 리포터 발현 조절</h3>
+          <div class="primer-diagram circuit" aria-label="리간드와 빛, 절단, 리포터 발현"><b>리간드 + 빛</b><span aria-hidden="true">→</span><b>절단</b><span aria-hidden="true">→</span><b>리포터 발현</b></div>
+          <p>공개된 DRD2-iTango2에서는 활성화된 수용체로 β-arrestin이 모이고, 빛으로 절단 부위 접근성이 높아집니다. 절단으로 풀린 전사인자 tTA는 TRE를 통해 리포터 발현을 유도합니다.</p>
+          <p><strong>그림 4a</strong>에서 미토콘드리아에 고정된 LAUNCHER가 빛에 반응해 β-arrestin 쪽 부품을 먼저 풀어주는 단계와, 수용체 쪽에서 전사인자가 풀리는 단계를 따라가 보세요.</p>
+          <p class="note">GPCR-iTango-LNC는 교육 주제명입니다. 그림은 공개된 LAUNCHER–DRD2-iTango2 사례이며, 교육용 ADRA2B 구조체의 지도와 세부 구성은 연구실 확인 항목입니다.</p>
+          <p class="research-use"><strong>어디에 쓰나 · 신경회로 연구</strong> 선택한 시간에 수용체 신호를 받은 세포를 표지해, 행동이나 약물에 대한 반응과 연결해 조사할 수 있습니다. 공개 iTango 사례는 동물 신경회로 연구입니다.</p>
+          <p class="source">관련 문헌 <a href="https://doi.org/10.1038/nmeth.4234">iTango 원 논문</a> · <a href="https://doi.org/10.1038/s41589-023-01480-6">LAUNCHER 출판 논문 Fig. 5</a></p>
+        </div>
+        <figure class="paper-figure">
+          <a href="figures/launcher-fig4a.png" data-print-source="https://doi.org/10.21203/rs.3.rs-1628455/v1"><img src="figures/launcher-fig4a.png" width="857" height="388" alt="LAUNCHER–DRD2-iTango2에서 빛으로 첫 절단이 일어나고 수용체 활성과 빛으로 두 번째 절단이 일어나 SEAP 발현으로 이어지는 도식"></a>
+          <figcaption>Cui et al., Research Square (2022), Fig. 4a. © 저자. a 패널 발췌. <a href="https://doi.org/10.21203/rs.3.rs-1628455/v1">프리프린트 원문</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+        </figure>
+        <div data-motion-scene="tango"></div>
+      </article>
+      <article class="research-card page-figure">
+        <div class="research-copy">
+          <p class="eyebrow">optochemoWnt</p>
+          <h3>빛과 화학 신호로 Wnt 경로 켜기</h3>
+          <div class="primer-diagram circuit" aria-label="빛과 라파마이신, LRP6c 군집화, Wnt 신호"><b>빛 + 라파마이신</b><span aria-hidden="true">→</span><b>LRP6c 군집화</b><span aria-hidden="true">→</span><b>Wnt 신호</b></div>
+          <p>청색광으로 CRY2 계열이 모이고 라파마이신으로 FKBP와 FRB가 결합합니다. 두 작용이 만나 LRP6c의 군집화를 유도하고, 정형 Wnt 경로의 리포터 출력으로 이어집니다.</p>
+          <p><strong>그림 1</strong>의 A에서 두 입력을, D에서 4일 실험 일정을, E에서 암조건과 청색광 조건을 찾아보세요. E 오른쪽은 막에 고정한 설계의 결과입니다.</p>
+          <p class="research-use"><strong>어디에 쓰나 · 발달생물학·조직공학</strong> 같은 배양 조건에서 Wnt를 켜는 위치나 시간만 바꿔, 세포의 분화와 조직 패턴에 언제 Wnt가 필요한지 물어볼 수 있습니다. 논문은 세포 실험에서 신호 제어를 검증했습니다.</p>
+        </div>
+        <figure class="paper-figure">
+          <a href="figures/optochemownt-fig1.jpg" data-print-source="https://pmc.ncbi.nlm.nih.gov/articles/PMC10006827/figure/fig1/"><img src="figures/optochemownt-fig1.jpg" width="2818" height="4122" alt="optochemoWnt의 AND 게이트 원리, 두 가지 초기 설계, 4일 세포실험 일정과 Wnt 리포터 측정 결과"></a>
+          <figcaption>Lee et al., <i>iScience</i> (2023), Fig. 1. © 저자. 원본. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10006827/figure/fig1/">그림 원문</a> · <a href="https://doi.org/10.1016/j.isci.2023.106233">논문 DOI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+        </figure>
+        <div data-motion-scene="wnt"></div>
+      </article>
+      <article class="research-card blast-card page-figure">
+        <div class="research-copy">
+          <p class="eyebrow">a-BLAST · d-BLAST</p>
+          <h3>빛으로 단백질의 분비 시점 조절</h3>
+          <div class="primer-diagram circuit" aria-label="청색광, 결합 또는 해리, 단백질 분비"><b>청색광</b><span aria-hidden="true">→</span><b>결합(a) · 해리(d)</b><span aria-hidden="true">→</span><b>단백질 분비</b></div>
+          <p>a-BLAST는 빛으로 sLID와 SspB가 결합하면서 소포체(ER) 체류 신호에 대한 접근을 줄입니다. d-BLAST는 빛으로 LOV2와 Zdk1이 해리되면서 화물에서 체류 신호가 떨어집니다. 두 방식 모두 단백질이 분비 경로를 따라 이동하게 합니다.</p>
+          <p><strong>각 그림의 a 패널</strong>에서 빛을 켰을 때 결합하는 쌍과 떨어지는 쌍에 표시해 보세요.</p>
+          <p class="research-use"><strong>어디에 쓰나 · 세포 간 신호·분비 연구</strong> 단백질의 분비 시점과 주변 세포의 반응을 연결해 조사할 수 있습니다. 논문의 배양세포 단백질 분비 실증은 제어형 세포치료를 연구할 출발점을 제공합니다. 환자 치료 효과는 이 연구에서 검증한 범위 밖입니다.</p>
+        </div>
+        <div class="figure-pair">
+          <figure class="paper-figure">
+            <a href="figures/blast-fig2.png" data-print-source="https://doi.org/10.1186/s13036-026-00797-9"><img src="figures/blast-fig2.png" width="1985" height="2481" alt="a-BLAST에서 빛에 의한 결합과 단백질 분비를 보여주는 모식도 및 SEAP 결과"></a>
+            <figcaption>Shen et al., <i>J. Biol. Eng.</i> (2026), Fig. 2. © 저자. 원본.</figcaption>
+          </figure>
+          <figure class="paper-figure">
+            <a href="figures/blast-fig3.png" data-print-source="https://doi.org/10.1186/s13036-026-00797-9"><img src="figures/blast-fig3.png" width="1546" height="2540" alt="d-BLAST에서 빛에 의한 해리와 단백질 분비를 보여주는 모식도 및 SEAP 결과"></a>
+            <figcaption>Shen et al., <i>J. Biol. Eng.</i> (2026), Fig. 3. © 저자. 원본.</figcaption>
+          </figure>
+        </div>
+        <p class="source">출판사 선공개본(Article in Press) 그림을 비상업적 교육용으로 수록했습니다. <a href="https://doi.org/10.1186/s13036-026-00797-9">논문 DOI</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p>
+        <div data-motion-scene="blast-a"></div>
+        <div data-motion-scene="blast-d"></div>
+      </article>
+    </section>
+
+    <section id="cloning" class="wrap chapter">
+      <div class="section-heading">
+        <p class="eyebrow">클로닝</p>
+        <h2>DNA 조각을 맞춰 플라스미드 만들기</h2>
+        <p>목표 플라스미드를 설계하고 조립한 뒤, 세균에서 확보해 원하는 DNA가 맞는지 확인합니다.</p>
+      </div>
+      <nav class="chapter-jumps screen-only" aria-label="클로닝 목차">
+        <a href="#cloning-workflow">공통 흐름</a><a href="#cloning-mixes">T4·In-Fusion 조립 반응액</a><a href="#pcr-mix">PCR 반응액</a><a href="#pcr-cycler">PCR 온도·시간</a>
+      </nav>
+      <div class="cloning-workflow" id="cloning-workflow">
+        <h3>클로닝의 공통 흐름</h3>
+        <ol class="illustrated-steps clone-flow">
+          <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="outline" d="M36 9h33l9 9v34H36z"/><path class="line" d="M69 9v10h9"/><circle cx="57" cy="33" r="11" class="blue"/><path class="orange-line" d="M62 23a11 11 0 0 1 5 15" stroke-width="3"/></svg><strong>1. 설계</strong><p>완성 지도를 먼저 그려 insert 방향과 접합부를 정합니다.</p></li>
+          <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="blue-line" d="M51 17a19 19 0 1 0 0 28" stroke-width="4"/><path class="orange-line" d="M62 17a18 18 0 0 1 0 28" stroke-width="4"/><path class="line" d="M52 18h8m-8 26h8"/></svg><strong>2. 준비·조립</strong><p>벡터와 insert를 준비하고, 선택한 방법으로 조립합니다.</p></li>
+          <li><svg viewBox="0 0 110 62" aria-hidden="true"><rect x="47" y="16" width="41" height="29" rx="14" class="green"/><circle cx="27" cy="30" r="8" class="orange"/><path class="line" d="M37 30h22m-5-4 5 4-5 4"/><circle cx="69" cy="30" r="7" class="orange"/></svg><strong>3. 형질전환</strong><p>DNA를 세균에 넣어 콜로니를 얻습니다.</p></li>
+          <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="outline" d="M38 12h34l-4 37-13 8-13-8z"/><path class="surface" d="M35 10h40v6H35z"/><path class="green" d="M42 37h26l-2 11-11 7-11-7z"/><circle cx="55" cy="34" r="8" class="orange"/></svg><strong>4. 플라스미드 확보 <small>(Miniprep)</small></strong><p>고른 콜로니를 배양한 뒤 플라스미드 DNA를 추출·정제합니다.</p></li>
+          <li><svg viewBox="0 0 110 62" aria-hidden="true"><rect x="21" y="15" width="34" height="34" rx="4" class="blue"/><path class="blue-line" d="M27 22h9m5 0h8m-22 9h9m5 7h8m-22 4h9" stroke-width="2.6"/><rect x="61" y="15" width="29" height="34" rx="4" class="outline"/><path class="green-line" d="M66 31l6 6 12-13" stroke-width="3"/></svg><strong>5. 검증</strong><p>밴드 크기와 실제 서열을 목표 설계와 비교합니다.</p></li>
+        </ol>
+        <h4 class="verification-title">검증 방법마다 확인하는 것이 다릅니다</h4>
+        <div class="visual-grid clone-verify">
+          <article><svg class="teaching-svg" viewBox="0 0 110 48" aria-hidden="true"><circle cx="23" cy="24" r="12" class="blue"/><path class="line" d="m20 16 6 16m0-16-6 16m18-8h17m-4-4 4 4-4 4"/><path class="blue-line" d="M62 19h29" stroke-width="5"/><path class="orange-line" d="M64 32h16" stroke-width="5"/></svg><h4>제한효소 처리</h4><p>정제한 플라스미드를 잘라 예상한 크기의 DNA 조각이 나오는지 봅니다.</p></article>
+          <article><svg class="teaching-svg" viewBox="0 0 110 48" aria-hidden="true"><ellipse cx="23" cy="25" rx="15" ry="10" class="outline"/><circle cx="19" cy="25" r="2.5" class="orange"/><circle cx="28" cy="23" r="2.5" class="green"/><path class="line" d="M43 25h17m-4-4 4 4-4 4"/><rect x="66" y="10" width="27" height="31" rx="3" class="blue"/><path class="blue-line" d="M71 27h17" stroke-width="3"/></svg><h4>Colony PCR</h4><p>콜로니 일부를 주형으로 PCR해 insert나 접합부가 있는 후보를 고릅니다. Miniprep 전에 할 수 있습니다.</p></article>
+          <article><svg class="teaching-svg" viewBox="0 0 110 48" aria-hidden="true"><path class="line" d="M11 34h85"/><path class="green-line" d="M15 33q7 0 9-20 4 21 10 20m22 0q6-1 8-20 4 20 9 20" stroke-width="2"/><path class="blue-line" d="M30 33q6 0 10-23 3 23 10 23m21 0q5 0 11-22 2 22 9 22" stroke-width="2"/><path class="orange-line" d="M44 33q6 0 10-20 3 20 10 20" stroke-width="2"/></svg><h4>Sanger sequencing</h4><p>읽힌 염기서열을 설계와 비교해, 판독 범위 안에서 접합부·방향·의도한 변이를 확인합니다.</p></article>
+        </div>
+        <p class="source"><a href="https://www.addgene.org/protocols/diagnostic-digest/">제한효소 검증 · Addgene</a> · <a href="https://blog.addgene.org/plasmids-101-colony-pcr">Colony PCR과 Sanger 확인 · Addgene</a></p>
+      </div>
+      <figure class="diagram-wide cloning-principle">
+        <h3>클로닝의 기본 원리 그림</h3>
+        <svg class="teaching-svg" viewBox="0 0 360 82" role="img" aria-label="벡터와 넣을 DNA 조각을 이어 하나의 원형 플라스미드를 만드는 개념">
+          <path class="track input-stroke" d="M63 15a26 26 0 1 0 0 44"/><text x="48" y="41" text-anchor="middle">벡터</text><text x="98" y="39" text-anchor="middle">+</text>
+          <path class="track" stroke="#c78b4d" d="M126 28h57"/><text x="154" y="58" text-anchor="middle">insert</text><path class="fine" d="M211 36h34l-6-6m6 6-6 6"/>
+          <circle cx="303" cy="37" r="26" fill="none" stroke="#318092" stroke-width="8"/><path class="track" stroke="#c78b4d" d="M319 17a26 26 0 0 1 0 40"/>
+          <text x="303" y="42" text-anchor="middle">완성</text>
+        </svg>
+        <figcaption>삽입 클로닝의 예입니다. 벡터에 원하는 DNA 조각을 넣어 새 플라스미드를 만듭니다.</figcaption>
+      </figure>
+      <div class="print-start cloning-methods">
+        <h3 class="subheading">클로닝 종류 · 제한효소와 표적 편집</h3>
+        <article class="process-card" id="cloning-t4">
+          <h4>제한효소 + T4 DNA ligase</h4>
+          <p>입력은 벡터와 insert입니다. 제한효소가 끝을 만들고, 상보적인 끝끼리 먼저 짝을 지은 뒤 T4 ligase가 DNA 골격의 연결을 마무리합니다.</p>
+          <svg class="teaching-svg clone-detail-svg" viewBox="0 0 440 105" role="img" aria-label="벡터와 인서트에 서로 다른 A, B 말단을 만들고 각각 맞춰 방향을 고정해 원형 플라스미드를 조립합니다">
+            <g text-anchor="middle"><text x="69" y="18">① 말단 만들기</text><text x="220" y="18">② 짝 맞추기</text><text x="368" y="18">③ 연결</text></g>
+            <path class="track input-stroke" d="M79 39a26 26 0 1 0 0 43"/><path class="track output-stroke" d="M105 42q29 18 0 37"/>
+            <path class="fine" d="M135 60h22l-5-5m5 5-5 5m127-5h23l-5-5m5 5-5 5"/>
+            <path class="fine" d="M169 47h38v5h32m-71 15h48v-5h24M169 70h38v5h32m-71 15h48v-5h24"/>
+            <path class="track input-stroke" d="M324 65a32 32 0 1 0 58-18"/><path class="track output-stroke" d="M382 47q-35-36-58 18"/>
+            <circle cx="80" cy="40" r="6" class="violet"/><circle cx="106" cy="43" r="6" class="violet"/><circle cx="80" cy="82" r="6" class="orange"/><circle cx="106" cy="80" r="6" class="orange"/>
+            <circle cx="210" cy="49" r="6" class="violet"/><circle cx="210" cy="73" r="6" class="orange"/><circle cx="382" cy="47" r="6" class="violet"/><circle cx="324" cy="65" r="6" class="orange"/>
+          </svg>
+          <p><strong>T4-A와 T4-B는 insert 준비 경로를 구분한 실습 이름입니다.</strong> 둘 다 최종 연결에는 같은 T4 DNA ligase를 씁니다.</p>
+          <ul><li><strong>T4-A · 기존 DNA에서 잘라 꺼내기</strong> donor에 적합한 제한효소 자리가 이미 있습니다. donor와 받는 벡터를 각각 절단해 조립합니다.</li><li><strong>T4-B · PCR로 절단 자리 붙이기</strong> 필요한 제한효소 자리를 프라이머 5′에 달아 insert를 증폭합니다. PCR 산물과 받는 벡터를 각각 절단해 조립합니다.</li></ul>
+          <div class="end-fit" aria-label="정방향에서는 두 말단 모두 짝이 맞고, 역방향과 벡터 단독에서는 말단이 맞지 않습니다">
+            <div><strong>정방향 insert</strong><span class="junction-a">A ↔ A′</span><span class="junction-b">B′ ↔ B</span><b>양쪽이 맞음</b></div>
+            <div><strong>뒤집힌 insert</strong><span>A × B′</span><span>A′ × B</span><span>양쪽이 어긋남</span></div>
+            <div><strong>벡터만 닫힘</strong><span>A × B</span><span>벡터 양끝이 어긋남</span></div>
+          </div>
+          <p>그림에서 A와 B는 벡터 양끝에 남는 두 돌출 말단이고 A′와 B′는 insert의 짝입니다. 비호환 말단은 돌출된 염기들이 서로 상보적으로 맞물릴 수 없는 조합입니다. 그래서 올바른 방향의 insert는 양끝이 맞고, 뒤집힌 insert나 빈 벡터의 양끝은 쉽게 이어지지 않습니다.</p>
+          <p><strong>검증</strong> insert 내부 절단 자리, 실제 절단 위치, 두 접합부의 방향과 읽는 틀을 확인합니다.</p>
+          <p class="source"><a href="#primer-t4">T4-B 프라이머 도식</a> · <a href="https://www.neb.com/en-au/tools-and-resources/usage-guidelines/cloning-guide">제한효소 클로닝 참고 · NEB</a></p>
+        </article>
+        <article class="process-card" id="cloning-sdm">
+          <h4>지정 구간 바꾸기 · SDM</h4>
+          <p>원본 DNA의 목표 위치를 지정하고 치환·삽입·결실을 도입하는 방법입니다. 아래 변화는 각각 별도의 예시입니다.</p>
+          <svg class="teaching-svg clone-detail-svg" viewBox="0 0 440 112" role="img" aria-label="원본의 가운데 구간을 다른 구간으로 치환하거나 새 조각을 삽입하거나 삭제하여 양쪽 구간을 연결">
+            <text x="20" y="28">원본</text><path class="track input-stroke" d="M103 23h82m82 0h82"/><path class="track control-stroke" d="M190 23h72"/>
+            <text x="20" y="54">치환</text><path class="track input-stroke" d="M103 49h82m82 0h82"/><path class="track output-stroke" d="M190 49h72"/>
+            <text x="20" y="80">삽입</text><path class="track input-stroke" d="M103 75h82m149 0h82"/><path class="track control-stroke" d="M190 75h72"/><path class="track output-stroke" d="M267 75h62"/>
+            <text x="20" y="106">결실</text><path class="track input-stroke" d="M103 101h82m5 0h82"/><circle cx="187.5" cy="101" r="5" class="orange"/>
+          </svg>
+          <ol><li><strong>설계</strong> 목표 서열과 양옆의 바뀌지 않는 구간을 표시합니다. 연구실의 부분중첩 방식은 고유 3′ 결합부를 두고 5′ 쪽에 변경 정보와 중첩을 배치합니다.</li><li><strong>확보</strong> 계획한 전체 플라스미드 길이의 PCR 산물을 확인합니다. 메틸화된 원본 주형을 썼다면 제거 단계와 재원형화 경로를 확인합니다.</li><li><strong>검증</strong> 예상 밴드만으로 변이 도입을 판정하지 않습니다. 표적 위치와 인접 서열을 읽어 원본 잔존과 예상치 못한 변화를 확인합니다.</li></ol>
+          <p class="note"><strong>몇 bp까지?</strong> 랩의 부분중첩 SDM은 1 bp 치환부터 적용하며, 삽입·치환은 <strong>약 50 bp 이하</strong>를 우선 검토합니다. 결실은 지울 서열을 프라이머에 실을 필요가 없어 수십 bp부터 수 kb도 후보가 됩니다. 결실의 고정 상한은 없으며, 남는 플라스미드 길이와 양쪽 접합부를 기준으로 판단합니다. 약 50–120 bp 삽입·치환은 다른 조립법과 비교하고, 120 bp 초과 신규 DNA는 공여체 조각을 이용한 In-Fusion을 우선 검토합니다.</p>
+          <p class="source"><a href="#primer-sdm">부분중첩 프라이머 도식</a> · <a href="https://doi.org/10.1186/1472-6750-8-91">Liu–Naismith 방법 논문</a></p>
+        </article>
+      </div>
+      <div class="print-start cloning-methods">
+        <h3 class="subheading">클로닝 종류 · 상동 말단으로 조립</h3>
+        <article class="process-card" id="cloning-overlap">
+          <h4>겹치는 끝으로 조립 · In-Fusion</h4>
+          <p>이웃 조각의 말단에서만 짝을 이루는 상동 서열이 조립 방향을 정합니다. 벡터를 제한효소로 열거나 Inverse PCR로 열어도, 연결 단계가 In-Fusion이면 이 방식입니다.</p>
+          <svg class="teaching-svg clone-detail-svg" viewBox="0 0 440 112" role="img" aria-label="왼쪽과 오른쪽 벡터 말단의 A, B 상동 구간이 insert의 A, B 구간과 대응하며 아래에는 조립된 DNA가 표시됩니다">
+            <g text-anchor="middle"><text x="84" y="17">벡터 왼쪽 끝</text><text x="356" y="17">벡터 오른쪽 끝</text><text x="220" y="66">insert</text></g>
+            <path class="track input-stroke" d="M26 32h102m184 0h102M26 97h102m184 0h102"/><path class="track control-stroke" d="M130 32h33m-33 22h33m-33 43h33"/><path class="track output-stroke" d="M277 32h33m-33 22h33m-33 43h33"/><path class="track" stroke="#c78b4d" d="M166 54h108m-108 43h108"/>
+            <path class="dash" d="M147 38v11m146-11v11M147 64v23m146-23v23"/><g text-anchor="middle"><text x="147" y="83">A</text><text x="293" y="83">B</text></g>
+          </svg>
+          <ol><li><strong>설계</strong> 완성 원형 지도를 먼저 그립니다. insert 1개면 벡터를 포함해 2조각·접합부 2곳, insert 2개면 3조각·접합부 3곳입니다.</li><li><strong>조립</strong> insert PCR의 5′ 꼬리로 이웃 조각과의 상동성을 만들고, 3′ core로 donor를 증폭합니다. A는 A, B는 B와 연결되는지 점검합니다.</li><li><strong>검증</strong> 반복 구간에서 다른 조각으로 잘못 붙을 가능성, 방향, 누락, 읽는 틀을 확인합니다. 최종 원형의 모든 접합부를 검사합니다.</li></ol>
+          <p class="source"><a href="#primer-one">insert 1개 설계</a> · <a href="#primer-three">총 3·4조각 설계</a></p>
+        </article>
+        <h3 class="subheading">방법 고르기 · 무엇을 기준으로 연결할까?</h3>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">선택</th><th scope="col">이 방법을 쓰는 이유</th><th scope="col">벡터와 insert 준비</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">T4 ligation</th><td>쓸 수 있는 제한효소 자리가 있고, 절단해서 만든 호환 말단으로 연결할 때</td><td>벡터 절단 + 기존 donor 절단 또는 PCR로 제한효소 자리를 붙인 insert 절단</td></tr>
+              <tr><th scope="row">SDM</th><td>기존 플라스미드에서 정한 구간을 치환·삽입·결실할 때</td><td>원본을 주형으로 쓰고 변경 위치에 맞춘 프라이머로 편집</td></tr>
+              <tr><th scope="row">In-Fusion · 적절한 제한효소 자리 있음</th><td rowspan="2">제한효소 말단의 호환성과 관계없이, 서로 이웃한 조각의 <strong>상동 말단</strong>으로 조립할 때</td><td>제한효소로 벡터 선형화 + 벡터의 실제 절단 말단에 맞춘 overlap을 붙여 insert PCR</td></tr>
+              <tr><th scope="row">In-Fusion · 적절한 제한효소 자리 없음</th><td><a href="#primer-inverse">Inverse PCR</a>로 원하는 위치에서 벡터 선형화 + 그 끝에 맞춘 overlap을 붙여 insert PCR</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">Inverse PCR은 벡터를 여는 선택지입니다. 두 In-Fusion 경로의 최종 연결 기준은 상동 말단입니다. <a href="https://help.takarabio.com/36168/kb/article/109865/what-cloning-vectors-are-compatible-with-infusion-cloning">Takara Bio · 벡터 선형화 안내</a></p>
+        <p class="note"><strong>서열을 확인했다면</strong> 검증한 플라스미드를 세포에 도입해 회로가 작동하는지 비교합니다. <a href="#cells">다음 · 세포실험</a></p>
+      </div>
+      <div class="print-start protocol-block" id="cloning-mixes">
+        <h3 class="subheading">조립 반응액 · T4 ligation과 In-Fusion</h3>
+        <p><strong>랩 기준</strong> 두 방법 모두 선형 벡터는 반응당 <strong>100 ng</strong>, 벡터:insert는 <strong>1:3 몰비</strong>로 계산합니다. 절단·정제 후 실제로 반응에 넣는 각 DNA 조각의 길이를 사용합니다.</p>
+        <p class="note"><strong>Insert 질량(ng) = 벡터 질량(ng) × [insert 길이(bp) ÷ 벡터 길이(bp)] × 3</strong><br>예를 들어 5 kb 벡터 100 ng에 1 kb insert를 넣으면 100 × (1,000 ÷ 5,000) × 3 = <strong>60 ng</strong>입니다. 넣을 부피(μL)는 DNA 질량(ng) ÷ 해당 DNA의 농도(ng/μL)입니다.</p>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">성분</th><th scope="col">T4 DNA ligation</th><th scope="col">In-Fusion overlap 조립</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">선형 벡터</th><td>100 ng</td><td>100 ng</td></tr>
+              <tr><th scope="row">Insert</th><td>절단·정제한 insert, 1:3 기준으로 계산</td><td>상동 말단을 가진 정제 insert, 1:3 기준으로 계산</td></tr>
+              <tr><th scope="row">버퍼·효소</th><td>10× T4 DNA Ligase Buffer 2 μL + T4 DNA Ligase 1 μL (NEB M0202, 400 U/μL 기준)</td><td>10× buffer 1 μL + Ligase (enzyme buffer) 1 μL <small>· 랩 기준</small></td></tr>
+              <tr><th scope="row">Nuclease-free water</th><td>20 μL에서 벡터·insert·버퍼·효소 부피를 뺀 양</td><td>8 μL에서 벡터와 insert 부피를 뺀 양</td></tr>
+              <tr><th scope="row">최종 부피</th><td><strong>20 μL</strong></td><td><strong>10 μL</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>공통 혼합액 만들기</strong> 반응마다 달라지는 DNA는 개별 튜브에 넣습니다. 물 부피가 같은 반응끼리는 물과 공통 시약을 섞어 분주할 수 있습니다. T4는 버퍼를 완전히 녹여 섞고 ligase를 마지막에 넣습니다. DNA와 시약만으로 최종 부피를 초과하면 DNA를 농축해 투입 부피를 줄입니다.</p>
+        <p><strong>다중 insert</strong> 랩의 1:3을 각 insert에 적용한다면 벡터 1몰당 각 insert가 3몰입니다. 각 insert의 길이와 농도로 질량·부피를 따로 계산합니다. Takara의 표준 조건은 벡터 1몰당 각 insert 2몰입니다.</p>
+        <p class="source"><a href="https://www.neb.com/en-us/protocols/0001/01/01/dna-ligation-with-t4-dna-ligase-m0202?pdf=true">NEB T4 DNA Ligase M0202</a> · <a href="https://catalog.takara-bio.co.jp/com/manual_info.php?unitid=U100009465">Takara In-Fusion Snap Assembly 매뉴얼</a></p>
+      </div>
+      <div class="print-start enzyme-panel protocol-block" id="pcr-mix">
+        <h3 class="subheading">PCR 준비 ① 효소를 고르고 반응액 만들기</h3>
+        <p class="protocol-label">효소 선택 · 제조사 2× Master Mix 문서 / 반응 조성 · 랩 기준</p>
+        <p><strong>산물 길이와 주형 종류부터 확인합니다.</strong> insert PCR은 꼬리를 포함한 예상 PCR 산물 길이, 전체 플라스미드를 복사하는 SDM은 예상 전장 산물 길이를 기준으로 봅니다.</p>
+        <div class="visual-grid enzyme-grid">
+          <article><h4>KOD Hot Start Master Mix · 71842</h4><p><strong>짧은 산물을 짧은 신장 시간으로 증폭하거나, 프라이머 쌍에 맞춰 결합 온도를 고를 때</strong> 후보로 봅니다. 제조사 표는 산물 길이에 따라 70°C에서 10–25초/kb를 제시하고, 제품 비교표는 gDNA 최대 12 kb, 플라스미드 최대 21 kb를 예로 듭니다.</p><p class="source"><a href="https://www.sigmaaldrich.com/US/en/product/mm/71842">KOD 제품</a> · <a href="https://www.sigmaaldrich.com/deepweb/assets/sigmaaldrich/product/documents/203/182/pr3366en-ms.pdf">공식 조건표</a> · <a href="https://www.sigmaaldrich.com/ES/en/technical-documents/technical-article/genomics/pcr/kod-one-pcr-master-mix">제품별 증폭 범위</a></p></article>
+          <article><h4>Platinum SuperFi II Master Mix · 12368010</h4><p><strong>서로 다른 프라이머 쌍을 한 프로그램에 돌리거나, 긴 주형이나 GC가 높은 주형을 증폭할 때</strong> 후보로 봅니다. 제조사는 대부분의 프라이머에 60°C 결합을 안내하고, 제품 사양에 20 kb 이하를 제시합니다. 공식 신장은 72°C, 15–30초/kb입니다.</p><p class="source"><a href="https://www.thermofisher.com/order/catalog/product/12368010">제품 사양</a> · <a href="https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0018860_Platinum_SuperFi_II_PCR_MM_UG.pdf">Thermo Fisher 공식 프로토콜</a></p></article>
+        </div>
+        <p class="diagram-caption">두 제품의 가능 범위가 겹칩니다. 예를 들어 9 kb 플라스미드 산물은 두 제품 모두 후보입니다. 같은 주형에서 검증한 조건, 결합 온도 선택, 산물 길이와 GC를 함께 보고 정합니다.</p>
+        <p class="note"><strong>우리 랩의 기본 선택</strong> SDM은 보통 <strong>KOD Hot Start</strong>를 사용합니다. Insert PCR 등 그 외 일반 PCR은 대부분 <strong>Platinum SuperFi II</strong>로 시작합니다.</p>
+        <h4>50 μL PCR · 검증된 2× Master Mix 기준</h4>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">성분</th><th scope="col">주형 1 μL</th><th scope="col">주형 2 μL</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2× Master Mix</th><td>25 μL</td><td>25 μL</td></tr>
+              <tr><th scope="row">F/R 프라이머 혼합액 (F와 R 각각 10 μM)</th><td>4 μL</td><td>4 μL</td></tr>
+              <tr><th scope="row">플라스미드 주형 (반응당 1–10 ng)</th><td>1 μL</td><td>2 μL</td></tr>
+              <tr><th scope="row">Nuclease-free water</th><td>20 μL</td><td>19 μL</td></tr>
+              <tr><th scope="row">합계</th><td><strong>50 μL</strong></td><td><strong>50 μL</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="bench-steps">
+          <li><strong>F/R 혼합액 만들기.</strong> 100 μM F 원액 2 μL, 100 μM R 원액 2 μL, nuclease-free water 16 μL를 섞어 총 20 μL를 만듭니다. 혼합액에서 F와 R은 각각 10 μM입니다.</li>
+          <li><strong>주형.</strong> 플라스미드 주형은 반응당 1–10 ng입니다. 목표량(ng)을 주형 농도(ng/μL)로 나눠 넣을 부피를 구하고 물을 조정해 총 50 μL를 맞춥니다.</li>
+          <li><strong>분주.</strong> 공통 반응액에 F/R 혼합액을 반응당 4 μL 넣습니다. 공통 반응액을 나누고 주형을 각 튜브에 넣습니다. 무주형 대조군에는 주형과 같은 부피의 물을 넣습니다.</li>
+        </ol>
+        <p class="note"><strong>랩 배합의 최종 농도는 F와 R 각각 0.8 μM</strong>입니다. 혼합액 4 μL에 F와 R이 모두 들어 있으므로 각각 10 μM × (4 μL ÷ 50 μL)로 계산합니다.</p>
+        <p class="source"><strong>제조사 조건과 비교</strong> SuperFi II는 각각 0.5 μM을 기본으로 제시하고 필요시 0.1–1.0 μM 범위에서 조정합니다. 5 kb를 초과하는 gDNA 표적과 multiplex에는 각각 0.2 μM을 권장합니다. KOD Hot Start Master Mix의 표준 배합은 각각 0.3 μM입니다. 랩의 0.8 μM은 두 제품의 기본값보다 높고 SuperFi II의 조정 범위에는 들어갑니다. <a href="https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0018860-PlatinumSuperFi-II-PCRMasterMix-UG.pdf">Thermo Fisher 공식 가이드</a> · <a href="https://www.merckmillipore.com/deepweb/assets/sigmaaldrich/product/documents/358/880/tb506.pdf">KOD Hot Start 공식 가이드</a></p>
+      </div>
+      <div class="print-start protocol-block cycling-panel" id="pcr-cycler">
+        <h3 class="subheading">PCR 준비 ② 온도와 시간 입력하기</h3>
+        <p class="protocol-label">연구실 실습 프로그램 · 제조사 조건과 구분</p>
+        <ol class="step-strip cycling-strip" aria-label="초기 변성, 세 단계 반복, 최종 신장 순서">
+          <li><strong>초기 변성</strong><span>한 번</span></li><li><strong>변성 → 결합 → 신장</strong><span>지정 횟수만큼 반복</span></li><li><strong>최종 신장</strong><span>한 번</span></li>
+        </ol>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">Thermocycler 단계</th><th scope="col">SuperFi II</th><th scope="col">KOD Hot Start</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">초기 변성</th><td>98°C · 30초</td><td>98°C · 2분</td></tr>
+              <tr><th scope="row">변성</th><td>98°C · 10초</td><td>98°C · 10초</td></tr>
+              <tr><th scope="row">결합(annealing)</th><td>60°C · 10초</td><td><strong>F/R 중 낮은 3′ core Tm − 3°C</strong><br>예시 · F 63°C, R 65°C → 60°C</td></tr>
+              <tr><th scope="row">신장 온도</th><td>72°C</td><td>68°C</td></tr>
+              <tr><th scope="row">사이클당 신장 시간</th><td colspan="2">일반·insert·Inverse PCR <strong>30초/kb</strong> · SDM <strong>60초/kb</strong></td></tr>
+              <tr><th scope="row">최종 신장</th><td>72°C · 5분</td><td>68°C · 5분</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cycling-count"><strong>반복 횟수</strong> 일반·insert PCR은 SuperFi II 34회 / KOD 25–30회, Inverse PCR은 25–30회에서 검토, 연구실의 부분중첩 SDM은 17회입니다. 제품·방법의 검증 기록을 우선합니다.</p>
+        <p><strong>신장 시간 계산</strong> 예상 PCR 산물 길이(kb)에 초/kb를 곱합니다. 3 kb insert는 90초, 3 kb 플라스미드 전장 SDM은 180초입니다.</p>
+        <p class="note"><strong>KOD 제조사 기준과 구분</strong> 71842 공식 조건표는 낮은 프라이머 Tm에서 10초 결합하고 70°C에서 신장합니다. 위 표의 Tm − 3°C, 68°C 신장 및 방법별 신장 시간은 랩 실습 기준입니다.</p>
+        <p class="source">PCR 뒤에는 크기 표지와 무주형 대조군을 함께 보고, 예상 밴드 크기를 확인한 후 다음 단계로 넘어갑니다. <a href="https://www.sigmaaldrich.com/deepweb/assets/sigmaaldrich/product/documents/203/182/pr3366en-ms.pdf">KOD 제조사 프로토콜</a></p>
+      </div>
+    </section>
+
+    <section id="primers" class="wrap chapter">
+      <div class="section-heading">
+        <p class="eyebrow">프라이머 설계</p>
+        <h2>프라이머 설계 개요</h2>
+        <p>프라이머는 5′→3′ 방향으로 씁니다. PCR을 시작하는 3′ 결합부와, 필요에 따라 덧붙이는 5′ 꼬리를 나눠 설계합니다. 그림은 부품과 접합부의 관계를 보여주는 기호도입니다.</p>
+      </div>
+      <nav class="chapter-jumps screen-only" aria-label="프라이머 설계 목차">
+        <a href="#primer-criteria">설계 기준</a><a href="#primer-t4">제한효소·SDM</a><a href="#primer-clamp">제한효소별 clamp</a><a href="#primer-one">상동 말단 설계</a><a href="#primer-inverse">벡터 선형화</a><a href="#primer-examples">실습 서열 예시</a>
+      </nav>
+      <figure class="primer-figure diagram-wide">
+        <svg class="teaching-svg" viewBox="0 0 440 131" role="img" aria-label="위 주형 가닥은 왼쪽 5 프라임에서 오른쪽 3 프라임입니다. 위 가닥에 결합하는 Reverse는 3 프라임 끝이 왼쪽을 향합니다. 아래 가닥에 결합하는 Forward는 3 프라임 끝이 오른쪽을 향합니다.">
+          <text x="352" y="16" text-anchor="middle">Reverse</text><text x="92" y="125" text-anchor="middle">Forward</text>
+          <path class="track input-stroke" d="M277 34h102M61 102h102"/><path class="track control-stroke" d="M380 34h31M29 102h31"/>
+          <text x="259" y="39">3′</text><text x="418" y="39">5′</text><text x="8" y="107">5′</text><text x="171" y="107">3′</text>
+          <path class="fine" d="M251 34h-30l6-5m-6 5 6 5M192 102h30l-6-5m6 5-6 5"/>
+          <path class="fine" d="M61 56h318M61 80h318"/><text x="39" y="60">5′</text><text x="388" y="60">3′</text><text x="39" y="85">3′</text><text x="388" y="85">5′</text>
+          <text x="220" y="73" text-anchor="middle">두 주형 가닥</text>
+        </svg>
+        <figcaption><strong>Reverse는 위 가닥에, Forward는 아래 가닥에 붙습니다.</strong> 위 주형을 왼쪽 5′에서 오른쪽 3′로 그렸을 때의 배치입니다. 화살표는 3′ 끝이 늘어나는 방향입니다. 자주색 5′ 꼬리는 첫 사이클에 주형에 붙지 않습니다.</figcaption>
+      </figure>
+      <figure class="pcr-cycle" id="primer-cycle">
+        <h3>PCR에서 DNA가 늘어나는 과정</h3>
+        <ol class="illustrated-steps">
+          <li>
+            <svg class="teaching-svg" viewBox="0 0 220 90" role="img" aria-label="이중 가닥 DNA의 위 5 프라임에서 3 프라임 가닥과 아래 3 프라임에서 5 프라임 가닥이 서로 분리됩니다.">
+              <path class="fine" d="M26 31h47m-47 12h47M87 37h28l-5-4m5 4-5 4M140 20h57m-57 51h57"/>
+              <text x="2" y="35">5′</text><text x="2" y="48">3′</text>
+              <text x="119" y="25">5′</text><text x="202" y="25">3′</text><text x="119" y="76">3′</text><text x="202" y="76">5′</text>
+            </svg>
+            <strong>1. 변성</strong><p>가열하면 이중 가닥이 서로 떨어집니다.</p>
+          </li>
+          <li>
+            <svg class="teaching-svg" viewBox="0 0 220 90" role="img" aria-label="Reverse는 위 주형의 오른쪽에 3 프라임 끝이 왼쪽을 향하도록 붙고, Forward는 아래 주형의 왼쪽에 3 프라임 끝이 오른쪽을 향하도록 붙습니다.">
+              <path class="fine" d="M29 32h162M29 57h162"/>
+              <path class="track control-stroke" d="M139 17h47M34 73h47"/>
+              <text x="116" y="21">3′</text><text x="196" y="21">5′</text><text x="13" y="78">5′</text><text x="93" y="78">3′</text>
+              <text x="162" y="49" text-anchor="middle">R</text><text x="57" y="50" text-anchor="middle">F</text>
+            </svg>
+            <strong>2. 결합</strong><p>Reverse는 위 가닥에, Forward는 아래 가닥에 붙습니다.</p>
+          </li>
+          <li>
+            <svg class="teaching-svg" viewBox="0 0 220 90" role="img" aria-label="두 프라이머의 3 프라임 끝에서 각각 왼쪽과 오른쪽으로 합성이 진행되어 이중 가닥 DNA 두 분자가 됩니다.">
+              <path class="fine" d="M35 32h150M35 56h150"/>
+              <path class="track control-stroke" d="M145 19h40M35 69h40"/>
+              <path class="track output-stroke" d="M39 19h102M79 69h102"/>
+              <path class="fine" d="M48 14l-9 5 9 5M172 64l9 5-9 5"/>
+              <text x="12" y="24">3′</text><text x="195" y="24">5′</text><text x="12" y="74">5′</text><text x="195" y="74">3′</text>
+            </svg>
+            <strong>3. 신장</strong><p>중합효소가 3′ 끝부터 새 가닥을 만들어 이중 가닥 두 분자가 됩니다.</p>
+          </li>
+          <li>
+            <svg class="teaching-svg" viewBox="0 0 220 90" role="img" aria-label="새로 생긴 이중 가닥 DNA도 다음 사이클에서 주형이 되므로, 이상적인 예에서 DNA 분자 수가 하나에서 둘, 넷으로 늘어납니다.">
+              <path class="fine" d="M28 40h26m-26 6h26m46-18h26m-26 6h26m-26 22h26m-26 6h26m42-45h26m-26 6h26m-26 12h26m-26 6h26m-26 12h26m-26 6h26m-26 12h26m-26 6h26M66 43h20l-5-4m5 4-5 4M137 43h20l-5-4m5 4-5 4"/>
+              <text x="6" y="41">5′</text><text x="6" y="58">3′</text><text x="57" y="31">3′</text><text x="57" y="64">5′</text>
+            </svg>
+            <strong>4. 반복</strong><p>새 DNA도 다음 주형이 됩니다. 이상적인 분자 수는 1 → 2 → 4 → 8로 늘어납니다.</p>
+          </li>
+        </ol>
+        <figcaption>자주색은 프라이머, 초록색은 신장 단계에서 새로 합성한 DNA입니다.</figcaption>
+      </figure>
+      <p class="diagram-caption primer-check"><strong>역상보 읽는 법</strong> 위 가닥 오른쪽 끝을 읽은 짧은 예시가 <code>5′-AGTC-3′</code>라면 reverse의 대응 부분은 <code>5′-GACT-3′</code>입니다. 실제 프라이머는 더 길고 결합 위치가 고유해야 합니다. F/R의 Tm은 각각 3′ 결합부로 계산해 차이를 비교하고, hairpin과 dimer는 5′ 꼬리까지 포함해 검사합니다.</p>
+      <div class="protocol-block print-start" id="primer-criteria">
+        <h3 class="subheading">3′ 결합부와 5′ 꼬리를 따로 검토</h3>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">확인 항목</th><th scope="col">랩 가이드 우선값</th><th scope="col">판정 방법</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">3′ 결합부(core) 길이</th><td>18–22 nt</td><td>일반 PCR은 18–27 nt까지 탐색할 수 있습니다. 원본 DNA 양가닥에서 의도한 위치에 결합하는지 봅니다.</td></tr>
+              <tr><th scope="row">Core Tm·F/R 차이</th><td>각 60–65°C<br>차이 ≤ 5°C</td><td>5′ 꼬리를 빼고 같은 계산 환경에서 비교합니다.</td></tr>
+              <tr><th scope="row">GC·3′ 끝</th><td>GC 40–60%<br>3′ 쪽 G/C 1–2개 선호</td><td>GC%는 (G+C) ÷ 길이 × 100입니다. 3′ 반복이나 비특이 결합이면 위치를 바꿉니다.</td></tr>
+              <tr><th scope="row">2차 구조·길이</th><td>Hairpin Tm &lt; 35°C<br>전체 oligo ≤ 60 nt 우선</td><td>전체 oligo의 hairpin과 F/R 3′–3′ dimer를 따로 검사합니다. 5′ 꼬리가 길어지면 접합 위치나 조립 방식을 다시 검토합니다.</td></tr>
+              <tr><th scope="row">5′ 상동 구간</th><td>부분중첩 SDM 약 15 bp<br>In-Fusion 1 insert 약 15–20 bp, 다중 약 20 bp</td><td>이 길이는 core와 별개입니다. SDM은 F/R 사이의 부분중첩, In-Fusion은 인접 DNA 말단과의 상동성을 확인합니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><strong>우선 범위를 못 맞췄다면</strong> 결합 위치·길이를 먼저 다시 고릅니다. B 범위는 core 58–67°C·차이 ≤ 5°C입니다. C 범위인 55–70°C·차이 ≤ 8°C는 담당자 승인과 효소 조건 확인이 필요합니다. 범위 안에서도 잘못된 3′ 결합이나 오조립 위험이 있으면 재설계합니다.</p>
+        <p class="source">설계 범위는 제공된 랩 프라이머 가이드 v1.2 §4–5의 탐색 기준입니다.</p>
+      </div>
+      <div class="primer-grid print-start primer-continued">
+        <article id="primer-t4" class="lesson">
+          <p class="eyebrow">제한효소 + T4 ligase</p>
+          <h3>Insert PCR에 절단 자리 넣기</h3>
+          <svg class="teaching-svg" viewBox="0 0 360 115" role="img" aria-label="insert 양쪽 말단에 cap과 서로 다른 제한효소 자리가 붙은 PCR 산물">
+            <path class="fine" d="M25 48H335M25 72H335"/><path class="track control-stroke" d="M52 60h40m176 0h40"/><path class="track input-stroke" d="M94 60h172"/><path class="track output-stroke" d="M25 60h25m260 0h25"/><path class="dash" d="M78 34v44m204-44v44"/><g text-anchor="middle"><text x="37" y="27">cap</text><text x="78" y="27">RE-A</text><text x="180" y="95">insert</text><text x="282" y="27">RE-B</text><text x="326" y="27">cap</text><text x="11" y="52">5′</text><text x="349" y="52">3′</text><text x="11" y="76">3′</text><text x="349" y="76">5′</text></g>
+          </svg>
+          <p>벡터 양쪽 경계에 대응하는 제한효소를 선택하고 insert 내부에 같은 절단 자리가 있는지 확인합니다. 방향성 삽입에는 서로 호환되지 않는 두 말단을 고려합니다. 여유 염기는 해당 효소의 말단 절단 지침을 따릅니다.</p>
+          <ol class="bench-steps">
+            <li><strong>3′ 결합부를 18–22 nt로 시작합니다.</strong> F는 insert 왼쪽 끝 위 가닥, R은 오른쪽 끝 위 가닥의 역상보입니다. 필요하면 18–27 nt에서 조정하고 결합부만으로 Tm을 계산합니다. 랩 목표는 60–65°C, F/R 차이 5°C 이내입니다.</li>
+            <li><strong>벡터를 실제로 자를 제한효소 인식서열을 넣습니다.</strong> 새로 붙일 때는 F에 왼쪽 접합부 효소, R에 오른쪽 접합부 효소를 배치합니다. 벡터에서 각 효소가 의도한 위치를 자르는지, 보존할 insert 내부에 불필요한 절단 자리가 없는지 확인합니다. 증폭될 말단 근처에 원하는 인식서열이 이미 있으면 그 자리를 사용할 수 있습니다.</li>
+            <li><strong>인식서열 바깥쪽 5′ 끝에 clamp를 붙입니다.</strong> 전체 순서는 <strong>5′–clamp–효소 인식서열–insert 결합부–3′</strong>입니다. <a href="#primer-clamp">제한효소별 5′ clamp 표</a>에서 길이와 서열 후보를 고른 뒤, 완성한 프라이머 쌍의 구조를 확인합니다.</li>
+          </ol>
+          <p><strong>검증</strong> 첫 PCR 산물에는 cap과 인식자리가 들어갑니다. 예상 절단 위치를 다시 표시해 절단 뒤 남는 접합 서열과 최종 번역을 확인합니다.</p>
+          <p class="source"><a href="#primer-example-t4">실습 서열 예시</a> · <a href="https://www.neb.com/tools-and-resources/usage-guidelines/cleavage-close-to-the-end-of-dna-fragments">효소별 말단 절단 지침 · NEB</a></p>
+        </article>
+        <article id="primer-sdm" class="lesson">
+          <p class="eyebrow">SDM · 부분중첩 방식</p>
+          <h3>프라이머에 목표 변경 표시</h3>
+          <svg class="teaching-svg" viewBox="0 0 360 125" role="img" aria-label="부분중첩 SDM에서 두 프라이머의 5 프라임 쪽이 겹치고 각 3 프라임 결합부는 고유 구간에 위치">
+            <path class="fine" d="M30 56H330M30 69H330"/><path class="track control-stroke" d="M141 37h77m-77 51h77"/><path class="track input-stroke" d="M218 37h84M57 88h84"/><path class="fine" d="M306 37h18l-5-5m5 5-5 5M53 88H35l5-5m-5 5 5 5"/><path class="dash" d="M180 46v34"/><text x="180" y="20" text-anchor="middle">5′ 부분중첩</text><text x="180" y="116" text-anchor="middle">목표 변경 구간</text>
+            <text x="108" y="41">F 5′</text><text x="332" y="41">3′</text><text x="13" y="92">3′</text><text x="228" y="92">5′ R</text>
+            <g text-anchor="middle"><text x="14" y="59">5′</text><text x="346" y="59">3′</text><text x="14" y="75">3′</text><text x="346" y="75">5′</text></g>
+          </svg>
+          <p>원본과 목표 서열을 나란히 놓고 바꿀 위치를 표시합니다. 코딩 영역을 바꾼다면 전체 읽는 틀을 따라 번역해 목표 아미노산 변화와 주변 서열을 확인합니다.</p>
+          <p><strong>좌우 기준</strong> 플라스미드 위 가닥을 왼쪽에서 오른쪽으로 5′→3′로 놓습니다. 치환할 염기를 두 프라이머의 5′ 쪽 공유 구간에 두고, 양쪽의 고유 3′ 결합부를 먼저 확보합니다.</p>
+          <ul class="bench-steps">
+            <li><strong>F · 오른쪽이 길게</strong> 왼쪽 5–10 nt → 목표 변경 → 오른쪽의 긴 3′ 결합부 순서로 씁니다.</li>
+            <li><strong>R · 왼쪽이 길게</strong> 위 가닥에서 왼쪽의 긴 구간부터 변경 구간과 오른쪽 5–10 nt를 잡습니다. 전체를 역상보로 바꿔 주문하면 5′ 쪽에 오른쪽 짧은 구간, 3′ 쪽에 왼쪽 긴 결합부가 옵니다.</li>
+          </ul>
+          <p><strong>길이와 Tm</strong> 각 프라이머의 고유 3′ 결합부를 18–22 nt부터 검토합니다. 변경 양쪽의 5–10 nt는 이 배치에서 짧은 쪽의 시작값입니다. 두 프라이머가 공유하는 5′ 중첩은 전체 길이와 Tm을 따로 봅니다. Liu–Naismith 설계는 고유 3′ 구간 Tm이 프라이머 간 5′ 중첩 Tm보다 5–10°C 높도록 조정합니다. 전체 플라스미드에서 산물과 재원형화 경로를 확인합니다.</p>
+          <p class="source"><a href="#primer-example-sdm">실습 서열 예시</a> · <a href="https://doi.org/10.1186/1472-6750-8-91">Liu–Naismith 방법 논문</a></p>
+        </article>
+      </div>
+      <div class="protocol-block print-start primer-continued" id="primer-clamp">
+        <h3 class="subheading">제한효소별 5′ clamp 고르기</h3>
+        <p>여기서 clamp는 PCR 산물이 DNA 끝에 가까운 자리에서도 잘 잘리도록 <strong>제한효소 인식서열 앞에 붙이는 여유 염기</strong>입니다. PCR의 3′ GC clamp와 제한효소 절단 후 생기는 돌출 말단은 별개입니다.</p>
+        <p class="note"><strong>붙이는 자리</strong> <code>5′–[여유 염기]–[인식서열]–[insert 결합부]–3′</code><br>예를 들어 mCherry 실습의 HindIII Forward는 <code><span class="primer-tail">GACTGC</span> <span class="primer-site">AAGCTT</span></code> 다음에 insert 결합부가 이어집니다. <a href="#primer-example-t4">전체 실습 서열</a></p>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">제한효소</th><th scope="col">5′ 길이 선택</th><th scope="col">서열 후보와 적용 기준</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">BamHI, BglII, KpnI, NcoI, PstI, SalI, AgeI</th><td>기본 6 nt<br>짧게 설계할 때 3 nt 검토</td><td>사용 제품의 표에서 3 bp 조건이 충분할 때 <code>TTT</code>를 후보로 검토합니다. 그 외에는 <code>GGTGGT</code>처럼 A/T와 G/C가 섞인 6 nt 후보를 사용합니다.</td></tr>
+              <tr><th scope="row">EcoRI, XbaI</th><td>6 nt부터 검토</td><td>첨부 자료에는 짧은 후보도 있지만, NEB 표의 3 bp 항목은 두 효소 모두 최고 등급보다 낮습니다. 짧게 줄일 때는 사용 제품의 데이터를 확인합니다.</td></tr>
+              <tr><th scope="row">SpeI, SacI, EcoRV</th><td>4–6 nt 후보 · 기본 6 nt</td><td>제품별 데이터 차이가 있으므로 3 nt 후보는 해당 효소의 표를 보고 판단합니다.</td></tr>
+              <tr><th scope="row">HindIII, XhoI, PacI</th><td>4–6 nt 후보 · 기본 6 nt</td><td>자료의 여유 길이 제안입니다. 예를 들어 HindIII의 3 bp 항목은 NEB 시험에서 최고 등급이므로 제품의 시험 조건과 랩에서 채택한 길이를 구분합니다.</td></tr>
+              <tr><th scope="row">NdeI, NotI</th><td>6–8 nt 후보</td><td>첨부 자료가 제안하는 여유 범위입니다. 모든 제품의 최소 요구 길이로 해석하지 않습니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>길이를 정한 다음 서열을 고릅니다.</strong> <code>TTT</code>, <code>GGTGGT</code>, 실습의 <code>GACTGC</code>는 후보입니다. 전체 프라이머에서 hairpin, self-dimer, F/R 간 dimer, 의도하지 않은 제한효소 자리가 생기는지 확인합니다.</p>
+        <p><strong>이중 절단 예시 · HindIII + AgeI</strong> 두 인식서열을 모두 PCR로 붙이고 clamp 길이를 통일한다면, 더 긴 여유를 택한 쪽에 맞춰 양쪽 6 nt로 시작할 수 있습니다. 공여체 안에 AgeI 자리가 이미 있는 mCherry 실습에서는 AgeI 인식서열을 프라이머에 다시 붙이지 않습니다.</p>
+        <p class="source">정리 기준 · 첨부 「제한효소별 5′ Overhang 길이 및 추천 염기 정리」 1–2쪽. 길이는 설계 후보이며, 최종 선택은 제조사와 제품명(일반형/HF)을 맞춰 확인합니다. <a href="https://www.neb.com/tools-and-resources/usage-guidelines/cleavage-close-to-the-end-of-dna-fragments">NEB 말단 절단 비교표</a></p>
+      </div>
+      <div class="primer-grid print-start primer-continued">
+        <article id="primer-one" class="lesson">
+          <p class="eyebrow">Overlap · 단일 insert</p>
+          <h3>벡터 양끝에 맞는 꼬리 설계</h3>
+          <svg class="teaching-svg overlap-figure" viewBox="0 0 360 124" role="img" aria-label="위 가닥을 5 프라임에서 3 프라임으로 읽는 방향에서 벡터와 insert의 상동 구간 A와 B를 짝지은 그림">
+            <path class="overlap-guide" d="M105 22v70m150-70v70"/>
+            <path class="overlap-vector" d="M24 28h68m176 0h68M24 88h68m176 0h68"/><path class="overlap-insert" d="M118 58h124m-124 30h124"/>
+            <path class="overlap-a" d="M92 28h26m-26 30h26m-26 30h26"/><path class="overlap-b" d="M242 28h26m-26 30h26m-26 30h26"/>
+            <g text-anchor="middle"><text x="52" y="32">벡터</text><text x="310" y="32">벡터</text><text x="180" y="62">insert</text><text x="53" y="92">조립 후</text><text x="180" y="92">insert</text><text x="105" y="32">A</text><text x="105" y="62">A</text><text x="105" y="92">A</text><text x="255" y="32">B</text><text x="255" y="62">B</text><text x="255" y="92">B</text></g>
+            <text x="180" y="115" text-anchor="middle">위 가닥 방향 · 5′ → 3′</text>
+          </svg>
+          <p class="diagram-caption">벡터를 연 자리에 insert를 끼워 맞춥니다. 같은 색과 문자가 세로로 만나는 곳이 overlap입니다. 조립이 끝나면 A와 B 서열은 접합부마다 한 벌씩 남습니다.</p>
+          <p><strong>5′ 상동 꼬리 + 3′ 결합부</strong> 결합부는 insert 주형에서 18–22 nt부터 잡습니다. F의 5′ 꼬리는 최종 지도의 insert 왼쪽에 닿는 벡터 말단 서열을 쓰고, R은 오른쪽에 닿는 벡터 말단과 insert 오른쪽 결합부를 각각 역상보로 써서 이 순서로 붙입니다. 단일 insert는 접합부당 약 15 bp, 다중 insert는 약 20 bp를 시작점으로 삼습니다.</p>
+          <p>벡터가 제한효소로 잘렸다면 절단 뒤 실제로 남는 말단, Inverse PCR로 열렸다면 산물의 양끝을 기준으로 상동 꼬리를 정합니다.</p>
+          <p>융합 단백질이면 연속된 읽는 틀과 중간 정지 코돈을 확인합니다. 별도 발현 카세트라면 설계에 맞는 번역 개시 문맥(Kozak)·시작 코돈·정지 코돈을 확인합니다.</p>
+          <p class="source"><a href="#primer-example-single">실습 서열 예시</a> · <a href="https://help.takarabio.com/36168/kb/article/109895/what-are-pcr-primer-design-considerations-for-compatible-with-infusion-cloning">In-Fusion 프라이머 설계 지침 · Takara Bio</a></p>
+        </article>
+        <article id="primer-three" class="lesson">
+          <p class="eyebrow">Overlap · 다중 insert</p>
+          <h3>접합부마다 이웃 조각을 지정</h3>
+          <svg class="teaching-svg overlap-figure" viewBox="0 0 360 184" role="img" aria-label="위 가닥의 5 프라임에서 3 프라임 방향으로 총 4조각을 펼친 그림. 벡터는 A와 D, insert 1은 A와 B, insert 2는 B와 C, insert 3은 C와 D가 연결됩니다.">
+            <path class="overlap-guide" d="M88 30v127m62-100v100m62-72v72m62-127v127"/>
+            <path class="overlap-vector" d="M20 30h55m212 0h53M20 150h55m212 0h53"/>
+            <path class="overlap-insert" d="M101 58h36m26 28h36m26 28h36M101 150h36m26 0h36m26 0h36"/>
+            <path class="overlap-a" d="M75 30h26m-26 28h26m-26 92h26"/><path class="overlap-b" d="M137 58h26m-26 28h26m-26 64h26"/><path class="overlap-c" d="M199 86h26m-26 28h26m-26 36h26"/><path class="overlap-d" d="M261 30h26m-26 84h26m-26 36h26"/>
+            <path class="fine" d="M35 16v-6h74m133 0h74v6"/>
+            <g text-anchor="middle"><text x="175" y="14">같은 벡터의 두 끝</text><text x="46" y="34">벡터</text><text x="314" y="34">벡터</text><text x="44" y="62">insert 1</text><text x="44" y="90">insert 2</text><text x="44" y="118">insert 3</text><text x="47" y="154">조립 후</text><text x="88" y="34">A</text><text x="88" y="62">A</text><text x="88" y="154">A</text><text x="150" y="62">B</text><text x="150" y="90">B</text><text x="150" y="154">B</text><text x="212" y="90">C</text><text x="212" y="118">C</text><text x="212" y="154">C</text><text x="274" y="34">D</text><text x="274" y="118">D</text><text x="274" y="154">D</text></g>
+            <text x="180" y="177" text-anchor="middle">위 가닥 방향 · 5′ → 3′</text>
+          </svg>
+          <p class="diagram-caption">각 층은 DNA 조각 하나입니다. 같은 접합부를 완성 지도의 같은 가닥 방향으로 표시했습니다. A에서 시작해 B·C를 지나 D에서 같은 벡터로 돌아옵니다.</p>
+          <p>그림은 벡터 1개와 insert 3개를 잇는 경우입니다. insert가 2개라면 벡터까지 총 3조각이며, 세 접합부의 상동 서열을 정합니다.</p>
+          <p>완성 지도에서 이웃한 두 조각마다 약 20 bp의 상동 구간을 설계합니다. 내부 insert의 프라이머는 양옆 조각에 맞춰 F/R 꼬리를 각각 정하고, 그 insert 자체에 결합하는 3′ 구간은 18–22 nt부터 검토합니다. 다른 말단에도 같은 구간이 있는지 확인합니다.</p>
+          <p class="source"><a href="#primer-example-multi">실습 서열 예시</a></p>
+        </article>
+      </div>
+      <div class="primer-grid print-start primer-continued">
+        <article class="lesson inverse-lesson" id="primer-inverse">
+          <p class="eyebrow">벡터 준비 · Inverse PCR</p>
+          <h3>원형 주형을 필요한 구간에서 열기</h3>
+          <p>원형 벡터에서 교체할 구간을 표시한 뒤, <strong>원을 돌아 남길 부분만 복사</strong>합니다. 복사한 DNA는 양끝이 열린 직선 형태라 그 사이에 새 insert를 넣을 수 있습니다.</p>
+          <figure class="diagram-wide">
+            <svg class="teaching-svg" viewBox="0 0 435 152" role="img" aria-label="원형 벡터의 A와 B 사이에 뺄 구간이 있습니다. 왼쪽 경계 A의 R은 왼쪽으로, 오른쪽 경계 B의 F는 오른쪽으로 뻗어 남길 벡터를 복사합니다. 선형 산물은 B에서 시작해 A에서 끝납니다.">
+              <text x="110" y="19" text-anchor="middle">뺄 구간</text>
+              <path class="dash" d="M81 57q29-24 58 0"/>
+              <path class="track input-stroke" d="M81 57C48 68 48 98 75 111C95 124 126 124 145 111C173 98 173 68 139 57"/>
+              <circle class="blue" cx="81" cy="57" r="5"/><circle class="blue" cx="139" cy="57" r="5"/>
+              <g text-anchor="middle"><text x="80" y="38">A</text><text x="140" y="38">B</text><text x="54" y="54">5′ R</text><text x="165" y="54">F 5′</text><text x="30" y="85">3′</text><text x="190" y="85">3′</text><text x="110" y="92">남길 벡터</text></g>
+              <path class="fine" d="M70 59 46 77m0 0 3-8m-3 8 8-1M150 59l24 18m0 0-3-8m3 8-8-1M184 89h42m0 0-6-5m6 5-6 5"/>
+              <path class="track input-stroke" d="M249 89h155"/>
+              <circle class="blue" cx="249" cy="89" r="5"/><circle class="blue" cx="404" cy="89" r="5"/>
+              <g text-anchor="middle"><text x="249" y="74">5′ · B</text><text x="404" y="74">A · 3′</text><text x="326" y="115">선형 벡터 · 위 가닥</text></g>
+            </svg>
+            <figcaption>화살표는 DNA가 새로 늘어나는 방향입니다. R과 F는 뺄 구간에서 멀어지며, 남길 벡터를 따라 복사합니다.</figcaption>
+          </figure>
+          <ol class="bench-steps">
+            <li><strong>먼저 경계 A와 B를 표시합니다.</strong> 교체할 구간 양옆에서 남겨 둘 첫 염기를 고릅니다. 구간을 제거하지 않고 삽입만 한다면 벡터를 열 지점의 양옆이 경계입니다.</li>
+            <li><strong>화살표가 바깥을 향하도록 프라이머를 고릅니다.</strong> PCR은 프라이머의 3′ 끝에서 시작합니다. 그림에서 왼쪽 R의 3′ 끝은 왼쪽으로, 오른쪽 F의 3′ 끝은 오른쪽으로 향합니다. 원본 위 가닥을 5′→3′로 읽는 기준에서 R은 A 왼쪽 구간의 역상보, F는 B 오른쪽 구간의 서열입니다. 결합부는 각각 18–22 nt부터 검토합니다.</li>
+            <li><strong>벡터를 먼저 열고, insert 쪽에 맞춤 꼬리를 붙입니다.</strong> 랩 기본 설계에서는 벡터 프라이머의 5′ 끝을 경계에 맞춥니다. 별도 꼬리 없이 증폭하면 그 경계가 선형 벡터 양끝이 됩니다. Insert 프라이머에 각 벡터 끝과 짝이 되는 상동 꼬리를 붙여, 조립 때 insert 양끝이 벡터에 맞물리도록 설계합니다.</li>
+          </ol>
+          <p class="source"><a href="#primer-example-inverse">실습 서열 예시</a> · <a href="https://help.takarabio.com/36168/kb/article/109890/what-are-vector-linearization-and-purification-options-for-in-fusion">Inverse PCR로 벡터 선형화 · Takara Bio</a> · <a href="#cloning-mixes">In-Fusion 조립 반응액</a></p>
+        </article>
+      </div>
+      <p id="primer-checklist" class="note"><strong>설계 확정 전 검토</strong> ① 두 프라이머의 3′ 결합 위치·방향·Tm과 2차 구조를 검사합니다. ② 예상 PCR 산물과 모든 접합부를 확인합니다. ③ 최종 ORF를 번역해 시작·정지 코돈, 읽는 틀, 계획한 태그의 경계를 확인합니다.</p>
+      <div class="print-start primer-continued" id="primer-examples">
+        <h3 class="subheading">실습 자료에서 가져온 프라이머 예시</h3>
+        <p>실습 PPT의 서열과 첨부 SnapGene 지도를 대조했습니다. 표기는 모두 <strong>5′→3′</strong>이고, 색 블록 사이의 공백은 구간을 나누기 위한 표시입니다.</p>
+        <div class="primer-grid">
+          <article class="lesson primer-example" id="primer-example-t4">
+            <h4>T4 insert PCR · mCherry</h4>
+            <dl class="primer-sequences">
+              <dt>Forward · fw-mcherry-t4-ins</dt>
+              <dd>5′ <code><span class="primer-tail">GACTGC</span><span class="primer-site">AAGCTT</span><span class="primer-core">GTGAGCAAGGGCGAGGAGG</span></code> 3′</dd>
+              <dt>Reverse · rv-mcherry-t4-ins</dt>
+              <dd>5′ <code><span class="primer-tail">GACTGC</span><span class="primer-core">CTTGTACAGCTCGTCCATGCCAC</span></code> 3′</dd>
+            </dl>
+            <p><strong>자주색</strong>은 6 nt clamp, <strong>주황색</strong>은 Forward에 추가한 HindIII 자리, <strong>파란색</strong>은 주형 결합부입니다. 결합부는 F 19 nt, R 23 nt입니다. AgeI 자리는 공여체의 증폭 구간 안에 이미 있습니다.</p>
+          </article>
+          <article class="lesson primer-example" id="primer-example-sdm">
+            <h4>SDM · ADRA2B-iTango 글리신 삽입</h4>
+            <p>기존 세린(S) 앞에 글리신(G) 코돈을 하나 넣는 3주차 실습입니다.</p>
+            <dl class="primer-sequences">
+              <dt>Forward · fw-gly-p1-mk</dt>
+              <dd>5′ <code>GTACTTCCAG<span class="primer-site">GGC</span><span class="primer-tail">TCT</span>AGATTAGATAAAAGTAAAG</code> 3′</dd>
+              <dt>Reverse · rv-gly-p1-mk</dt>
+              <dd>5′ <code>CTAATCT<span class="primer-tail">AGA</span><span class="primer-site">GCC</span>CTGGAAGTACAGGTTCTCAG</code> 3′</dd>
+            </dl>
+            <p>Forward에서 <code class="primer-site">GGC</code>는 새로 넣는 글리신 코돈이고, <code class="primer-tail">TCT</code>는 남겨 두는 세린 코돈입니다. Reverse를 5′→3′로 쓰면 역상보인 <code class="primer-tail">AGA</code>와 <code class="primer-site">GCC</code>가 이 순서로 나옵니다.</p>
+          </article>
+        </div>
+      </div>
+      <div class="print-start primer-continued">
+        <div class="primer-grid">
+          <article class="lesson primer-example" id="primer-example-single">
+            <h4>단일 insert overlap · CHRM4</h4>
+            <dl class="primer-sequences">
+              <dt>Forward · fw-HA-ClaI(OL)</dt>
+              <dd>5′ <code><span class="primer-overlap">ATGATGACGCCAGCATCG</span></code> 3′</dd>
+              <dt>Reverse · rv-ClaI-AgeI(OL)</dt>
+              <dd>5′ <code><span class="primer-overlap">GTGCGTCCACCGGTATCG</span></code> 3′</dd>
+            </dl>
+            <p>두 올리고 모두 18 nt 전체가 CHRM4-Tango 주형에 결합하는 동시에, ClaI로 연 벡터의 해당 말단과 겹칩니다. <strong>주형에 결합하는 서열 자체가 상동 구간</strong>인 예입니다.</p>
+          </article>
+          <article class="lesson primer-example" id="primer-example-inverse">
+            <h4>Inverse PCR · 5주차 선형 벡터</h4>
+            <dl class="primer-sequences">
+              <dt>Forward · P1_Vec_F (27 nt)</dt>
+              <dd>5′ <code><span class="primer-core">TAGGCTAGCCTCCCTATAGTGAGTCGT</span></code> 3′</dd>
+              <dt>Reverse · P2_Vec_R (31 nt)</dt>
+              <dd>5′ <code><span class="primer-core">GAATTCCTCGAGAGTAAGACGTTCAAGAGGA</span></code> 3′</dd>
+            </dl>
+            <p>두 올리고의 전체가 원형 주형에 결합합니다. 프라이머가 바깥으로 향해 원을 따라 복사하면 4,112 bp의 선형 벡터가 생기며, 벡터 양끝이 insert와의 접합에 쓰입니다.</p>
+          </article>
+        </div>
+        <article class="lesson primer-example primer-multi-example" id="primer-example-multi">
+          <h4>다중 insert overlap · 5주차 LRP6c–VVD</h4>
+          <p>완성 지도를 한 가닥 방향으로 펼치면 아래처럼 연결됩니다. 같은 접합 문자 A·B·C를 프라이머 표에서 찾아보세요.</p>
+          <div class="overlap-example-map" aria-label="벡터 끝, 접합 A, insert 1, 접합 B, insert 2, 접합 C, 같은 벡터의 시작 순서로 이어짐">
+            <span>벡터 끝</span><b class="overlap-key-a">A</b><span>Insert 1</span><b class="overlap-key-b">B</b><span>Insert 2</span><b class="overlap-key-c">C</b><span>벡터 시작</span>
+          </div>
+          <dl class="primer-sequences overlap-examples">
+            <dt>Insert 1 · Forward · P19_C6_A_F</dt>
+            <dd><div class="primer-overlap overlap-key-a"><strong>5′ · A 오버랩 · 20 nt</strong><code>GTCTTACTCTCGAGGAATTC</code></div><div class="primer-core"><strong>Insert 1 쪽 · 30 nt · 3′</strong><code>AGGATGTTGTGTCCACGTATGAAGGGAGAT</code></div></dd>
+            <dt>Insert 1 · Reverse · N_R1_short</dt>
+            <dd><div class="primer-overlap overlap-key-b"><strong>5′ · B 오버랩 · 20 nt</strong><code>TTCGGTTTCGCACTGGAATC</code></div><div class="primer-core"><strong>Insert 1 쪽 · 3 nt · 3′</strong><code>CCA</code></div></dd>
+            <dt>Insert 2 · Forward · N_F2_L0</dt>
+            <dd><div class="primer-overlap overlap-key-b"><strong>5′ · B 오버랩 · 20 nt</strong><code>GATTCCAGTGCGAAACCGAA</code></div><div class="primer-core"><strong>Insert 2 쪽 · 24 nt · 3′</strong><code>CACACTCTTTACGCCCCTGGAGGA</code></div></dd>
+            <dt>Insert 2 · Reverse · P6_LRP_R</dt>
+            <dd><div class="primer-overlap overlap-key-c"><strong>5′ · C 오버랩 · 20 nt</strong><code>ACTATAGGGAGGCTAGCCTA</code></div><div class="primer-core"><strong>Insert 2 쪽 · 25 nt · 3′</strong><code>GGAGGAGTCTGTACAGGGAGAGGGT</code></div></dd>
+          </dl>
+          <p><strong>A(초록)·B(보라)·C(주황)</strong>는 각각 옆 조각과 겹치는 20 nt입니다. <strong>파란색</strong>은 나머지 insert 쪽 서열입니다. 가운데 B에서 insert 1의 Reverse와 insert 2의 Forward가 만납니다. 두 프라이머를 모두 5′→3′로 쓰면 B는 서로 역상보로 보입니다.</p>
+          <p>Insert 2 Forward에서는 보라색 B가 새로 붙인 꼬리입니다. 나머지 세 프라이머는 오버랩도 주형에 결합합니다. 예를 들어 insert 1 Reverse는 파란색 3 nt와 보라색 20 nt를 합친 <strong>전체 23 nt</strong>가 주형에 붙습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cells" class="wrap chapter">
+      <div class="section-heading">
+        <p class="eyebrow">세포실험 전체 과정</p>
+        <h2>검증한 플라스미드로 신호 읽기</h2>
+        <p><a href="#cloning">클로닝</a>으로 만든 DNA의 서열을 확인한 뒤 세포에서 회로가 작동하는지 봅니다. 인턴 과정의 <a href="#practice-week-3">3주차 세포실험</a>에서는 ADRA2B-iTango 원본과 TEV 절단점 뒤에 글리신을 넣은 삽입형을 비교합니다. 공개된 optochemoWnt Fig. 1D에서도 4일 흐름을 볼 수 있으며, 적용 조건은 대상 회로와 연구실 지침에 따라 확정합니다.</p>
+        <p><strong>기본 운영:</strong> 단계는 약 <strong>24시간 간격</strong>으로 진행합니다. 각 조건은 기본 <strong>duplicate(2 wells)</strong>로 준비합니다. 별도로 반복한 실험의 수는 구분해 기록합니다.</p>
+      </div>
+      <ol class="illustrated-steps cell-timeline">
+        <li><svg viewBox="0 0 110 62" aria-hidden="true"><ellipse class="outline" cx="55" cy="36" rx="34" ry="16"/><path class="line" d="M21 36v6c0 8 15 14 34 14s34-6 34-14v-6"/><g class="blue"><ellipse cx="43" cy="35" rx="5" ry="3"/><ellipse cx="57" cy="41" rx="5" ry="3"/><ellipse cx="67" cy="32" rx="5" ry="3"/></g></svg><strong>1일 · 세포 시딩</strong><p>24-well에 PDL 코팅 → 3회 세척 → 세포 접종. 배지 500 μL/well.</p></li>
+        <li><svg viewBox="0 0 110 62" aria-hidden="true"><use href="#intern-cell"/><circle class="orange" cx="40" cy="9" r="6"/><path class="line" d="M40 17v12m-4-4 4 4 4-4"/><circle class="orange" cx="40" cy="35" r="4"/></svg><strong>2일 · DNA 도입</strong><p>세포가 웰 바닥의 약 60–80%를 덮을 때 jetOPTIMUS 또는 PEI MAX로 transfection.</p></li>
+        <li><svg viewBox="0 0 110 62" aria-hidden="true"><use href="#intern-cell"/><use href="#intern-ray" x="34" y="1" width="23" height="23" class="blue"/><path class="violet" d="m66 3 5 3v6l-5 3-5-3V6Z"/></svg><strong>3일 · 리간드·빛</strong><p>리간드 등 화학 처리를 하고, 정해진 duty cycle에 맞춰 Blue 또는 Red 광자극.</p></li>
+        <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="outline" d="M20 12h26l-5 36h-16z"/><path class="green" d="M23 33h20l-2 15H25z"/><path class="line" d="M49 31h14m-5-5 5 5-5 5"/><rect class="surface" x="65" y="14" width="29" height="33" rx="3"/><path class="green-line" d="M70 36l5-7 4 3 7-11" stroke-width="2"/></svg><strong>4일 · SEAP 분석</strong><p>배양 상층액의 효소 활성을 읽습니다.</p></li>
+      </ol>
+      <div class="cell-setup-check">
+        <p class="note"><strong>1일차 배지와 접종량</strong> 세포 현탁액을 <strong>2×10⁵ cells/mL</strong>로 준비해 500 μL씩 분주하면 <strong>1×10⁵ cells/well</strong>입니다. 랩의 배지 배합은 DMEM에 FBS 최종 10%, ampicillin 첨가액 최종 부피의 5%(v/v)입니다.</p>
+        <p class="diagram-caption"><strong>2일차 · Transfection</strong> 세포가 웰 바닥의 약 60–80%를 덮으면 <strong>jetOPTIMUS 또는 PEI MAX reagent</strong>를 사용해 DNA를 도입합니다. <a href="https://www.polyplus-sartorius.com/wp-content/uploads/2018/11/Short-Protocol-jetOPTIMUS-DNA.pdf">jetOPTIMUS 공식 안내</a> · <a href="https://polysciences.com/products/polyethylenimine-max-mw-40000-high-potency-linear-pei">PEI MAX 제품 안내</a></p>
+        <p class="diagram-caption"><strong>2–3일차 기록</strong> 실험 전 Excel에 well ID, DNA 조합·양, 도입 시약, 화학 처리, 광조건과 duplicate 번호를 정리합니다. 배치 예시는 Dark A1/A2 · Blue A3/A4 · Red A5/A6입니다. 3일차에는 파장, 켜짐·꺼짐 시간과 총 조사 시간을 기록합니다.</p>
+      </div>
+      <figure class="primer-figure diagram-wide cell-readout">
+        <svg class="teaching-svg" viewBox="0 0 430 112" role="img" aria-label="처리군마다 배양액을 별도 회수해 같은 판독 기준으로 대조군과 비교">
+          <g class="fine"><rect x="23" y="19" width="83" height="61" rx="7"/><circle cx="46" cy="38" r="8"/><circle cx="80" cy="38" r="8"/><circle cx="46" cy="60" r="8"/><circle cx="80" cy="60" r="8"/><path d="M119 48h41l-6-6m6 6-6 6M179 28h32l-5 47h-22zM227 28h32l-5 47h-22zM274 48h32l-6-6m6 6-6 6M323 22v52h82"/></g>
+          <path class="track output-stroke" d="M185 62h20m28 0h20m85 7V59m16 10V53m16 16V57m16 12V33"/>
+          <g text-anchor="middle"><text x="66" y="104">조건별 세포</text><text x="218" y="104">배양 상층액</text><text x="365" y="104">신호 비교</text></g>
+        </svg>
+        <figcaption><strong>SEAP 신호의 출처</strong> 각 웰의 배양액을 해당 처리 조건과 연결해 기록합니다. 오른쪽 막대는 비교 방법을 보여주는 예시이며 실측 데이터는 아닙니다.</figcaption>
+      </figure>
+      <div class="cell-analysis">
+        <div>
+          <h3>빛 × 리간드 대조군 예시</h3>
+          <div class="table-frame">
+            <table>
+              <thead><tr><th scope="col">조건</th><th scope="col">리간드 없음</th><th scope="col">리간드 있음</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">암조건</th><td>기저 신호</td><td>화학 입력만</td></tr>
+                <tr><th scope="row">청색광</th><td>광학 입력만</td><td>두 입력 함께</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>그래프에서 확인할 점</h3>
+          <ul>
+            <li>Dark가 어떤 구조체와 처리 조합의 대조군인지 적고, 신호 단위와 독립 반복 수를 기록합니다.</li>
+            <li>두 입력 동시 처리군이 각 단일 입력군보다 높아지는지, 암조건에서 신호가 새는지 봅니다.</li>
+            <li>SEAP는 배양액에 축적된 리포터 활성입니다. 신호 변화에는 발현 시간, 세포 상태, 분비의 영향이 함께 반영될 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note"><strong>실험실 확인 항목</strong> 세포주와 시딩 기준, 웰 형식, 검증된 구조체와 플라스미드 배합, 트랜스펙션 시약, 리간드·vehicle 및 대조군, 광량·조사 일정, SEAP 기질·판독 설정과 데이터 처리 기준.</p>
+      <p class="source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10006827/figure/fig1/">공개 4일 일정 · optochemoWnt Fig. 1D</a></p>
+      <div class="print-start protocol-block fold-guide" id="seap-fold">
+        <h3 class="subheading">SEAP 막대그래프 · Blue/Dark 읽기</h3>
+        <p>Dark는 같은 구조체를 쓰고 빛 이외의 처리 조건을 동일하게 맞춘 암조건 대조군입니다. Blue와 Red는 각각 청색광과 적색광 조건의 막대입니다. 랩에서는 폴드를 <strong>Blue/Dark</strong>로 표시합니다.</p>
+        <p class="protocol-label">가상 예시 · 실측값이나 활성 파장 결론이 아닙니다.</p>
+        <div class="fold-panels">
+          <figure>
+            <h4>세 조건의 SEAP 신호</h4>
+            <svg class="teaching-svg fold-chart" viewBox="0 0 310 188" role="img" aria-label="예시 SEAP 신호는 Dark 100, Blue 400, Red 200 RLU">
+              <path class="fold-grid" d="M48 36h246M48 66h246M48 96h246M48 126h246"/>
+              <path class="fine" d="M48 26v130h246"/><g text-anchor="end"><text x="41" y="41">400</text><text x="41" y="71">300</text><text x="41" y="101">200</text><text x="41" y="131">100</text><text x="41" y="161">0</text></g>
+              <text x="49" y="17">RLU</text><rect class="fold-dark" x="76" y="126" width="42" height="30"/><rect class="fold-blue" x="150" y="36" width="42" height="120"/><rect class="fold-red" x="224" y="96" width="42" height="60"/>
+              <g text-anchor="middle"><text x="97" y="119">100</text><text x="171" y="29">400</text><text x="245" y="89">200</text><text x="97" y="178">Dark</text><text x="171" y="178">Blue</text><text x="245" y="178">Red</text></g>
+            </svg>
+            <figcaption>이 예에서 Dark는 100, Blue는 400, Red는 200 RLU입니다.</figcaption>
+          </figure>
+          <div class="fold-equation">
+            <h4>Blue/Dark 계산</h4>
+            <p class="fold-formula"><strong>Blue/Dark = 400 ÷ 100 = 4×</strong></p>
+            <p>청색광 조건에서 측정한 SEAP 신호가 암조건의 4배라는 뜻입니다. Red는 별도 막대로 표시해 세 조건을 함께 봅니다.</p>
+          </div>
+        </div>
+        <ul class="fold-reading">
+          <li><strong>막대 높이도 함께 봅니다.</strong> Dark가 매우 작으면 Blue/Dark가 크게 나올 수 있습니다. Dark가 0이면 비율은 계산할 수 없습니다.</li>
+          <li><strong>그래프에 남길 정보.</strong> 신호 단위, 독립 반복 수, 오차막대가 뜻하는 값을 표시합니다.</li>
+        </ul>
+        <p class="source">막대와 수치는 Blue/Dark 읽는 법을 보여주는 가상 예시입니다.</p>
+      </div>
+    </section>
+    <section id="practice" class="wrap chapter">
+      <div class="section-heading">
+        <p class="eyebrow">실습</p>
+        <h2>5주 클로닝·세포실험</h2>
+        <p>T4-A, T4-B, SDM, In-Fusion 단일 insert 및 다중 조립을 차례로 익힙니다. 아래 크기는 첨부한 SnapGene 설계 지도의 예상값입니다. 실제 제작 여부는 실험 결과와 서열로 확인합니다.</p>
+      </div>
+      <nav class="chapter-jumps screen-only" aria-label="실습 목차">
+        <a href="#practice-tracks">5주 일정</a><a href="#practice-week-1">1–2주 · T4 cloning</a><a href="#practice-week-3">3주 · SDM·세포실험</a><a href="#practice-week-4">4–5주 · In-Fusion</a>
+      </nav>
+      <div class="protocol-block practice-tracks" id="practice-tracks">
+        <h3 class="subheading">주차별 실습과 목표 산물</h3>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">주차</th><th scope="col">실습</th><th scope="col">목표 산물</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="#practice-week-1">1주</a></th><td>T4-A · HindIII와 AgeI로 벡터와 공여체 절단</td><td>NTOM20–EGFP–LNC1.0-iTango · 8,559 bp</td></tr>
+              <tr><th scope="row"><a href="#practice-week-2">2주</a></th><td>T4-B · LNC351에서 mCherry를 PCR로 확보</td><td>mCherry-iTango · 6,647 bp</td></tr>
+              <tr><th scope="row"><a href="#practice-week-3">3주</a></th><td>SDM · TEV 절단점 뒤 글리신 삽입 및 세포실험</td><td>ADRA2B-iTango 글리신 삽입형</td></tr>
+              <tr><th scope="row"><a href="#practice-week-4">4주</a></th><td>In-Fusion · ClaI로 연 벡터 + insert 1개</td><td>pCMV-CHRM4-iTango(P1′G) · 7,544 bp</td></tr>
+              <tr><th scope="row"><a href="#practice-week-5">5주</a></th><td>In-Fusion · PCR 벡터 + insert 2개</td><td>pCMV-LRP6c-VVD-VVD-LRP6c · 6,350 bp</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="practice-grid">
+        <article id="practice-week-1" class="mission">
+          <p class="eyebrow">1주차 · T4-A</p>
+          <h3>제한효소로 꺼낸 DNA 조각 조립</h3>
+          <figure class="mission-figure">
+            <div class="module-track"><span class="mod-hrh">HRH1-iTango 벡터</span><span class="mod-tango">LNC182 공여체</span></div>
+            <span class="mission-arrow" aria-hidden="true">↓</span>
+            <div class="module-track"><span class="mod-base">벡터 5,963 bp</span><span class="mod-tango">insert 2,596 bp</span></div>
+            <figcaption>두 DNA를 HindIII와 AgeI로 절단한 뒤 선형 벡터와 목표 insert를 조립합니다.</figcaption>
+          </figure>
+          <p><strong>목표 산물</strong> NTOM20–EGFP–LNC1.0-iTango(8,559 bp). 절단 밴드와 두 접합부를 확인합니다.</p>
+          <p class="mission-check"><a href="#cloning-mixes">T4 조립 반응액과 몰비 계산</a></p>
+        </article>
+        <article id="practice-week-2" class="mission">
+          <p class="eyebrow">2주차 · T4-B</p>
+          <h3>LNC351의 mCherry를 증폭해 조립</h3>
+          <figure class="mission-figure">
+            <div class="module-track"><span class="mod-cherry">LNC351의 mCherry</span><span class="mod-base">PCR 산물 723 bp</span></div>
+            <span class="mission-arrow" aria-hidden="true">↓</span>
+            <div class="module-track"><span class="mod-hrh">HRH1-iTango 기반 벡터</span><span class="mod-cherry">mCherry</span></div>
+            <figcaption>F 프라이머가 HindIII 자리를 붙이고, AgeI는 증폭 구간 안에 원래 있던 자리를 사용합니다.</figcaption>
+          </figure>
+          <p><strong>목표 산물</strong> HindIII·AgeI로 처리한 insert와 벡터를 조립해 mCherry-iTango(6,647 bp)를 설계합니다.</p>
+          <p class="mission-check"><a href="#primer-t4">T4 insert PCR 프라이머 설계</a></p>
+        </article>
+      </div>
+      <div class="print-start practice-followup">
+        <article id="practice-week-3" class="mission">
+          <p class="eyebrow">3주차 · SDM + 세포실험</p>
+          <h3>ADRA2B-iTango 원본과 글리신 삽입형 비교</h3>
+          <figure class="mission-figure">
+            <div class="module-track"><span class="mod-adra">원본 · 절단점 | S</span><span class="mission-inline-arrow" aria-hidden="true">→</span><span class="mod-variant">삽입형 · 절단점 | G–S</span></div>
+            <figcaption>절단점과 기존 세린(S) 사이에 글리신(G) 코돈 3 nt를 삽입합니다.</figcaption>
+          </figure>
+          <h4>세포실험의 DNA 구성</h4>
+          <ul class="bench-steps">
+            <li>비교할 플라스미드 · ADRA2B-iTango 원본 또는 글리신 삽입형</li>
+            <li>두 조건에 공통 · pCMV-NTOM20-LK-EGFP-LNC2.0-bArr2-TevCs와 TRE-SEAP</li>
+          </ul>
+          <p>원본과 글리신 삽입형을 각각 도입하고, 동일한 조건에서 <a href="#seap-fold">SEAP 신호</a>를 비교합니다.</p>
+          <p class="mission-check"><a href="#primer-sdm">SDM 프라이머 방향과 부분중첩</a> · <a href="#cells">세포실험 전체 과정</a></p>
+        </article>
+      </div>
+      <div class="print-start practice-grid practice-followup">
+        <article id="practice-week-4" class="mission">
+          <p class="eyebrow">4주차 · In-Fusion · insert 1개</p>
+          <h3>CHRM4를 P1′G iTango 벡터에 조립</h3>
+          <figure class="mission-figure">
+            <div class="module-track"><span class="mod-base">ClaI로 연 P1′G 벡터</span><span class="mod-tango">CHRM4 구간 1,477 bp</span></div>
+            <figcaption>벡터 양끝과 insert 사이에 각각 18 bp 상동 구간이 있습니다.</figcaption>
+          </figure>
+          <p><strong>출발 재료</strong> LNC01-iTango-Seq-XbaI(P1′G) 벡터와 CHRM4-Tango 공여체입니다. 벡터의 두 ClaI 위치를 잘라 교체할 구간을 제거합니다.</p>
+          <p><strong>목표 산물</strong> pCMV-CHRM4-iTango(P1′G), 7,544 bp.</p>
+          <p class="mission-check"><a href="#primer-one">단일 insert 오버랩 도식</a></p>
+        </article>
+        <article id="practice-week-5" class="mission">
+          <p class="eyebrow">5주차 · In-Fusion · 총 3조각</p>
+          <h3>두 VVD를 포함하는 LRP6c 회로 조립</h3>
+          <figure class="mission-figure">
+            <div class="module-track"><span class="mod-base">벡터</span><span class="mod-adra">LRP6c–VVD</span><span class="mod-tango">VVD–LRP6c</span></div>
+            <figcaption>벡터 1개 + insert 2개를 세 접합부에서 조립합니다. 지도에서 각 오버랩은 20 bp입니다.</figcaption>
+          </figure>
+          <p>pCMV-LRP6c-VVDx1-LRP6c(1.c6_old) 한 주형에서 세 조각을 PCR로 확보합니다.</p>
+          <ul class="bench-steps">
+            <li>선형 벡터 · 4,112 bp / 신장 123초</li>
+            <li>Insert 1 · 1,139 bp / 신장 35초</li>
+            <li>Insert 2 · 1,159 bp / 신장 35초</li>
+          </ul>
+          <p><strong>목표 산물</strong> pCMV-LRP6c-VVD-VVD-LRP6c, 6,350 bp. 산물 크기와 조립 경로는 SnapGene 지도를 기준으로 정리했습니다.</p>
+          <p class="mission-check"><a href="#primer-three">다중 insert 오버랩 설계</a> · <a href="#primer-inverse">Inverse PCR 벡터 준비</a></p>
+        </article>
+      </div>
+      <div class="print-start practice-review" id="practice-days">
+        <h3 class="subheading">클로닝 후 검증하고 세포실험으로 연결하기</h3>
+        <ol class="step-strip practice-days">
+          <li><svg viewBox="0 0 56 50" aria-hidden="true"><rect x="6" y="5" width="44" height="32" rx="4"/><path d="M21 45h14m-7-8v8"/><circle cx="28" cy="21" r="9"/><path d="M33 14l3 5 2-5"/></svg><div><strong>1일 · 설계와 조립</strong><p>SnapGene에서 조립을 시뮬레이션하고 클로닝을 진행합니다.</p></div></li>
+          <li><svg viewBox="0 0 56 50" aria-hidden="true"><path d="M6 12h8v23l-4 5-4-5zm12 0h8v23l-4 5-4-5zm12 0h8v23l-4 5-4-5zm12 0h8v23l-4 5-4-5zM6 28h8m4 0h8m4 0h8m4 0h8"/></svg><div><strong>2일 · 콜로니 4개와 Miniprep</strong><p>콜로니 4개를 각각 15 mL round tube의 ampicillin 포함 LB broth 2 mL에 넣습니다. 약 6시간 배양한 뒤 후보별로 1 mL를 Miniprep에 쓰고 Sanger 또는 적절한 방법으로 검증합니다. 남은 배양액은 후보별로 보관합니다.</p></div></li>
+          <li><svg viewBox="0 0 56 50" aria-hidden="true"><path d="M5 32l5-6 5 6 5-13 5 13 6-18 5 18m-2 5 5 5 12-14M40 8a8 8 0 0 0 10 11 9 9 0 0 1-10-11z"/></svg><div><strong>3일 · 서열 확인과 overnight 배양</strong><p>서열 결과가 도착하면 맞는 후보를 고릅니다. 남겨둔 배양액에 같은 ampicillin 포함 LB broth 1 mL를 추가해 키운 뒤 저녁에 Midiprep용 배양을 시작합니다.</p></div></li>
+          <li><svg viewBox="0 0 56 50" aria-hidden="true"><path d="M7 9h18v17l-9 13-9-13zm0 15h18m3 10h9m-3-3 3 3-3 3M40 19h10v20l-5 6-5-6zM40 34h10"/></svg><div><strong>4일 · Midiprep</strong><p>선택한 후보에서 세포실험용 플라스미드를 정제합니다.</p></div></li>
+          <li><svg viewBox="0 0 56 50" aria-hidden="true"><rect x="4" y="9" width="48" height="32" rx="4"/><circle cx="16" cy="19" r="4"/><circle cx="28" cy="19" r="4"/><circle cx="40" cy="19" r="4"/><circle cx="16" cy="31" r="4"/><circle cx="28" cy="31" r="4"/><circle cx="40" cy="31" r="4"/></svg><div><strong>정제 후 · 세포실험</strong><p>검증하고 정제한 플라스미드로 <a href="#cells">세포실험</a>을 진행합니다.</p></div></li>
+        </ol>
+        <p class="note"><strong>세균용 LB 배합</strong> 원배지 기준 ampicillin stock을 1:1,000으로 첨가합니다. LB 40 mL에는 40 μL, LB 200 mL에는 200 μL입니다.</p>
+        <p class="source">교육 운영 예시입니다. 서열 결과 도착과 검증 상태에 맞춰 다음 단계로 넘어갑니다.</p>
+      </div>
+      <div class="print-start practice-review" id="practice-prep">
+        <h3 class="subheading">Miniprep과 Midiprep · 얼마나 정제할까?</h3>
+        <div class="visual-grid prep-scale">
+          <article><h4>Miniprep · 후보 검증용</h4><p class="prep-volume">배양액 <b>1 mL</b> <span aria-hidden="true">→</span> 용출액 <b>15–30 μL</b></p><p>후보마다 2 mL씩 키운 뒤 그중 1 mL를 정제에 씁니다. 농도는 정제 후에 측정합니다. 예시로 20 μL에서 250 ng/μL가 측정되면 총 5 μg을 회수한 것입니다.</p></article>
+          <article><h4>Midiprep · 세포실험용</h4><p class="prep-volume">배양액 <b>200 mL</b> <span aria-hidden="true">→</span> 용출액 <b>100–200 μL</b></p><p>서열이 확인된 후보를 정제하고 세포실험에 쓸 DNA를 약 <strong>1,000 ng/μL</strong>로 맞춥니다. 용출된 DNA가 실제로 150 μL이고 농도가 1,000 ng/μL라면 총 150 μg입니다.</p></article>
+        </div>
+        <p class="note"><strong>농도와 수율</strong> 농도(ng/μL)는 용출액 1 μL에 들어 있는 DNA 양이고, 수율(μg)은 회수한 DNA의 총량입니다. 수율은 정제 직후 측정 농도 × 실제 회수 부피 ÷ 1,000으로 계산합니다. 위 수율은 계산 예시입니다.</p>
+        <h3 class="subheading">DNA를 잡는 두 가지 방식</h3>
+        <p>우리 랩은 Mini와 Midi 모두에서 spin column과 bead 방식을 사용합니다. 두 방식 모두 DNA를 붙잡아 불순물을 씻어 낸 뒤 깨끗한 용액으로 회수합니다.</p>
+        <div class="visual-grid prep-scale">
+          <article><h4>Spin column · 막에 DNA 고정</h4><p class="prep-volume">막에 결합 → 원심분리로 세척 → 새 튜브에 용출</p><p>컬럼 막에 플라스미드 DNA를 붙입니다. 세척액은 원심분리로 막을 통과시키고, 용출액으로 DNA를 떼어 새 튜브에 받습니다.</p></article>
+          <article><h4>Bead · 비드 표면에 DNA 고정</h4><p class="prep-volume">비드에 결합 → 자석으로 고정해 세척 → 용출액 회수</p><p>자성 비드 방식에서는 자석으로 DNA가 붙은 비드를 튜브 벽에 모아 세척합니다. 용출한 뒤에는 다시 자석으로 비드를 모으고 DNA가 들어 있는 위쪽 용액을 옮깁니다.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="duty" class="wrap chapter">
+      <div class="section-heading">
+        <h2>실험 듀티</h2>
+        <p>시약 소분, 배지 준비, 공용 장비 점검과 청소를 담당할 때 보는 연구실 당번 안내입니다. 업무 이름 옆 링크로 해당 절차를 열 수 있습니다.</p>
+      </div>
+      <h3 class="subheading">듀티별 프로토콜</h3>
+      <div class="duty-grid">
+        <article class="lesson duty-card">
+          <h4>SEAP 분석용 시약</h4>
+          <ul>
+            <li><strong>MgCl₂</strong><span>시트에 제조 절차 없음</span></li>
+            <li><strong>L-Homoarginine</strong><a href="#duty-homoarginine">제조·소분 절차 ↓</a></li>
+            <li><strong>Diethlyamide (시트 표기)</strong><span>정확한 시약명과 제조 절차 확인 필요</span></li>
+          </ul>
+        </article>
+        <article class="lesson duty-card">
+          <h4>항생제·배양용 배지</h4>
+          <ul>
+            <li><strong>Ampicillin</strong><a href="#duty-ampicillin">제조·소분 절차 ↓</a></li>
+            <li><strong>Miniprep용 LB broth</strong><a href="#duty-mini-lb">배지 준비 절차 ↓</a></li>
+            <li><strong>Midiprep용 LB broth</strong><a href="#duty-midi-lb">배지 준비 절차 ↓</a></li>
+            <li><strong>배양용 agar plate</strong><a href="#duty-agar">플레이트 준비 절차 ↓</a></li>
+          </ul>
+        </article>
+        <article class="lesson duty-card">
+          <h4>공용 용액·멸균</h4>
+          <ul>
+            <li><strong>3차 증류수</strong><span>부족하면 보충</span></li>
+            <li><strong>70% 에탄올</strong><span>제조 후 보충</span></li>
+            <li><strong>TAE buffer</strong><span>부족하면 보충</span></li>
+            <li><strong>Autoclave 대상</strong><span>1.7 mL 튜브 · 증류수(DW) · 1× PBS</span></li>
+          </ul>
+        </article>
+        <article class="lesson duty-card">
+          <h4>장비·청소</h4>
+          <ul>
+            <li><strong>CO₂ 인큐베이터 물</strong><span>수시 확인 후 3차 증류수 보충</span></li>
+            <li><strong>CO₂ 가스통</strong><span>소진 시 교체하고 예비 가스통 주문</span></li>
+            <li><strong>액체질소 탱크</strong><span>잔량이 15 cm 이하이면 주문</span></li>
+            <li><strong>CO₂ 인큐베이터 청소</strong><span>3개월마다</span></li>
+            <li><strong>클린벤치 폐기물 통</strong><span>절반 이상 차면 비우기</span></li>
+            <li><strong>워터배스 청소</strong><span>2개월마다 세척 후 1차 증류수 보충</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="print-start">
+        <h3 class="subheading">시약 소분과 배지 준비</h3>
+        <div class="duty-flow" id="duty-aliquot-flow">
+          <h4>시약 소분</h4>
+          <ol class="duty-steps">
+            <li><strong>튜브 라벨링.</strong> 1.5 mL 튜브를 준비하고 라벨을 붙입니다.</li>
+            <li><strong>시약 녹이기.</strong> 아래 배합표에 맞춰 멸균 증류수에 분말을 넣고 vortex로 섞습니다.</li>
+            <li><strong>소분하기.</strong> 라벨을 붙인 튜브에 1 mL씩 나누어 담습니다.</li>
+          </ol>
+        </div>
+        <div class="duty-grid duty-recipes">
+          <article id="duty-homoarginine" class="lesson duty-card">
+            <h4>L-Homoarginine · 112 mg/mL</h4>
+            <p>멸균 증류수 40 mL + 분말 4.48 g · <a href="#duty-aliquot-flow">소분 순서 ↑</a></p>
+          </article>
+          <article id="duty-ampicillin" class="lesson duty-card">
+            <h4>Ampicillin · 50 mg/mL</h4>
+            <p>멸균 증류수 40 mL + 분말 2 g · <a href="#duty-aliquot-flow">소분 순서 ↑</a></p>
+          </article>
+        </div>
+        <div class="duty-flow" id="duty-lb-finish">
+          <h4>LB broth 제조</h4>
+          <ol class="duty-steps">
+            <li><strong>배지 섞기.</strong> 아래 배치 기준에 맞춰 1차 증류수와 LB broth 분말을 섞습니다.</li>
+            <li><strong>스티커 붙이고 멸균하기.</strong> 용기 입구를 호일 두 겹으로 덮습니다. 호일에 멸균 확인 스티커를 붙이고 날짜를 적은 뒤 멸균합니다.</li>
+            <li><strong>스티커 색 확인하기.</strong> 멸균 후 스티커가 지정된 색으로 바뀌었는지 확인합니다.</li>
+            <li><strong>식혀서 보관하기.</strong> 배지가 충분히 식으면 지정된 장소에 보관합니다.</li>
+          </ol>
+        </div>
+        <div class="duty-grid duty-recipes">
+          <article id="duty-mini-lb" class="lesson duty-card">
+            <h4>Miniprep용 LB broth · 40 mL 단위</h4>
+            <p>800 mL 배치 · 1차 증류수 800 mL + LB broth 분말 16 g · <a href="#duty-lb-finish">제조 순서 ↑</a></p>
+          </article>
+          <article id="duty-midi-lb" class="lesson duty-card">
+            <h4>Midiprep용 LB broth · 200 mL 기준</h4>
+            <p>200 mL 배치 · 1차 증류수 200 mL + LB broth 분말 4 g · <a href="#duty-lb-finish">제조 순서 ↑</a></p>
+          </article>
+        </div>
+        <div class="duty-flow" id="duty-agar">
+          <h4>Ampicillin agar plate</h4>
+          <ol class="duty-steps">
+            <li><strong>배지 섞기.</strong> 1차 증류수 200 mL와 배지 분말 6 g을 섞습니다.</li>
+            <li><strong>멸균하기.</strong> 멸균 확인 스티커를 붙이고 멸균한 뒤 스티커의 색 변화를 확인합니다.</li>
+            <li><strong>식힌 뒤 항생제 넣기.</strong> 배지를 식힌 뒤 ampicillin 원액 200 μL를 넣고 섞습니다.</li>
+            <li><strong>붓고 굳히기.</strong> 배지를 플레이트에 부어 굳힙니다. 다음 날 amp+와 제조일을 표시해 뒤집어 보관합니다.</li>
+          </ol>
+        </div>
+        <p class="source duty-source">자료 출처 · 연구실 스프레드시트 「LDM-LAB, 정보」의 Duty 및 aliquot 탭.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>이동민 교수님 연구실 · 고려대학교 의과대학</p><a href="#main">본문 맨 위로 ↑</a></div>
+  </footer>
+</body>
+</html>

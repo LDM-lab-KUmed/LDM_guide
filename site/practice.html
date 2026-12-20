@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="고려대학교 의과대학 이동민 교수님 연구실의 5주 인턴 교육 교재. 합성생물학, 광유전학, 클로닝, 세포실험, 프라이머 설계와 실습을 다룹니다.">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>실습 | 이동민 교수님 연구실 연구주제와 실험개요</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="course.js" defer></script>
+</head>
+<body>
+  <svg class="diagram-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="intern-brick" viewBox="0 0 40 38">
+        <path d="M3 12 31 12 37 6 10 6Z M31 12 37 6 37 25 31 31Z M3 12H31V31H3Z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+        <ellipse cx="13" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+        <ellipse cx="24" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+      </symbol>
+      <symbol id="intern-cell" viewBox="0 0 110 62">
+        <path class="outline" d="M17 35C16 17 34 12 55 13C76 12 96 21 94 37C92 49 74 54 54 52C35 54 20 48 17 35Z"/>
+        <ellipse class="surface" cx="62" cy="35" rx="15" ry="10"/>
+      </symbol>
+      <symbol id="intern-ray" viewBox="0 0 30 30">
+        <path d="M17 2 6 17h8l-1 11 11-16h-8z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-symbol" viewBox="412 42 264 244" aria-hidden="true">
+          <defs>
+            <path id="hoi-rang-face" d="M447 113C434 98 436 82 451 76C467 68 481 74 489 89C515 79 542 76 567 79C576 61 589 51 603 56C618 61 623 77 616 96C642 121 660 158 662 187C664 223 644 252 610 265C585 274 548 276 513 273C470 273 444 262 432 237C417 209 420 158 447 113Z"/>
+            <clipPath id="hoi-rang-face-outline"><use href="#hoi-rang-face"/></clipPath>
+            <clipPath id="hoi-rang-face-detail">
+              <path d="M412 42H676V165H650Q636 178 623 208Q611 232 588 260L579 273H412Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hoi-rang-face-outline)">
+            <use href="#hoi-rang-face" fill="#ffc500"/>
+            <path d="M460 269C469 224 511 198 565 198C611 197 643 213 647 242L650 286H460Z" fill="#fffefb"/>
+            <image href="figures/hoi-rang.png" width="800" height="535" clip-path="url(#hoi-rang-face-detail)"/>
+            <path d="M660 178Q650 182 635 185M660 197Q650 201 641 202" fill="none" stroke="#211810" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <use href="#hoi-rang-face" fill="none" stroke="#211810" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+        <span>이동민 교수님 연구실<small>고려대학교 의과대학</small></span>
+      </a>
+      <nav aria-label="교육 메뉴">
+        <a href="index.html">개요</a>
+        <a href="theory.html">기초 이론</a>
+        <a href="research.html">주요 연구</a>
+        <a href="cloning.html">클로닝</a>
+        <a href="cells.html">세포실험</a>
+        <a href="primers.html">프라이머 설계</a>
+        <a href="practice.html" aria-current="page">실습</a>
+        <a href="duty.html">실험 듀티</a>
+      </nav>
+      <a class="button download" href="downloads/intern-course-ko.pdf" download>PDF 다운로드 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="practice" class="wrap chapter">
+      <div class="section-heading">
+        <p class="eyebrow">실습</p>
+        <h2>5주 클로닝·세포실험</h2>
+        <p>T4-A, T4-B, SDM, In-Fusion 단일 insert 및 다중 조립을 차례로 익힙니다. 아래 크기는 첨부한 SnapGene 설계 지도의 예상값입니다. 실제 제작 여부는 실험 결과와 서열로 확인합니다.</p>
+      </div>
+      <nav class="chapter-jumps screen-only" aria-label="실습 목차">
+        <a href="#practice-tracks">5주 일정</a><a href="#practice-week-1">1–2주 · T4 cloning</a><a href="#practice-week-3">3주 · SDM·세포실험</a><a href="#practice-week-4">4–5주 · In-Fusion</a>
+      </nav>
+      <div class="protocol-block practice-tracks" id="practice-tracks">
+        <h3 class="subheading">주차별 실습과 목표 산물</h3>
+        <div class="table-frame protocol-table">
+          <table>
+            <thead><tr><th scope="col">주차</th><th scope="col">실습</th><th scope="col">목표 산물</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="#practice-week-1">1주</a></th><td>T4-A · HindIII와 AgeI로 벡터와 공여체 절단</td><td>NTOM20–EGFP–LNC1.0-iTango · 8,559 bp</td></tr>
+              <tr><th scope="row"><a href="#practice-week-2">2주</a></th><td>T4-B · LNC351에서 mCherry를 PCR로 확보</td><td>mCherry-iTango · 6,647 bp</td></tr>
+              <tr><th scope="row"><a href="#practice-week-3">3주</a></th><td>SDM · TEV 절단점 뒤 글리신 삽입 및 세포실험</td><td>ADRA2B-iTango 글리신 삽입형</td></tr>
+              <tr><th scope="row"><a href="#practice-week-4">4주</a></th><td>In-Fusion · ClaI로 연 벡터 + insert 1개</td><td>pCMV-CHRM4-iTango(P1′G) · 7,544 bp</td></tr>
+              <tr><th scope="row"><a href="#practice-week-5">5주</a></th><td>In-Fusion · PCR 벡터 + insert 2개</td><td>pCMV-LRP6c-VVD-VVD-LRP6c · 6,350 bp</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="practice-grid">
+        <article id="practice-week-1" class="mission">
+          <p class="eyebrow">1주차 · T4-A</p>
+          <h3>제한효소로 꺼낸 DNA 조각 조립</h3>
+          <figure class="mission-figure">
+            <div class="module-track"><span class="mod-hrh">HRH1-iTango 벡터</span><span class="mod-tango">LNC182 공여체</span></div>
+            <span class="mission-arrow" aria-hidden="true">↓</span>
+            <div class="module-track"><span class="mod-base">벡터 5,963 bp</span><span class="mod-tango">insert 2,596 bp</span></div>
+            <figcaption>두 DNA를 HindIII와 AgeI로 절단한 뒤 선형 벡터와 목표 insert를 조립합니다.</figcaption>
+          </figure>
+          <p><strong>목표 산물</strong> NTOM20–EGFP–LNC1.0-iTango(8,559 bp). 절단 밴드와 두 접합부를 확인합니다.</p>
+          <p class="mission-check"><a href="cloning.html#cloning-mixes">T4 조립 반응액과 몰비 계산</a></p>
+        </article>
+        <article id="practice-week-2" class="mission">
+          <p class="eyebrow">2주차 · T4-B</p>
+          <h3>LNC351의 mCherry를 증폭해 조립</h3>
+          <figure class="mission-figure">
+            <div class="module-track"><span class="mod-cherry">LNC351의 mCherry</span><span class="mod-base">PCR 산물 723 bp</span></div>
+            <span class="mission-arrow" aria-hidden="true">↓</span>
+            <div class="module-track"><span class="mod-hrh">HRH1-iTango 기반 벡터</span><span class="mod-cherry">mCherry</span></div>
+            <figcaption>F 프라이머가 HindIII 자리를 붙이고, AgeI는 증폭 구간 안에 원래 있던 자리를 사용합니다.</figcaption>
+          </figure>
+          <p><strong>목표 산물</strong> HindIII·AgeI로 처리한 insert와 벡터를 조립해 mCherry-iTango(6,647 bp)를 설계합니다.</p>
+          <p class="mission-check"><a href="primers.html#primer-t4">T4 insert PCR 프라이머 설계</a></p>
+        </article>
+      </div>
+      <div class="print-start practice-followup">
+        <article id="practice-week-3" class="mission">
+          <p class="eyebrow">3주차 · SDM + 세포실험</p>
+          <h3>ADRA2B-iTango 원본과 글리신 삽입형 비교</h3>
+          <figure class="mission-figure">
+            <div class="module-track"><span class="mod-adra">원본 · 절단점 | S</span><span class="mission-inline-arrow" aria-hidden="true">→</span><span class="mod-variant">삽입형 · 절단점 | G–S</span></div>
+            <figcaption>절단점과 기존 세린(S) 사이에 글리신(G) 코돈 3 nt를 삽입합니다.</figcaption>
+          </figure>
+          <h4>세포실험의 DNA 구성</h4>
+          <ul class="bench-steps">
+            <li>비교할 플라스미드 · ADRA2B-iTango 원본 또는 글리신 삽입형</li>
+            <li>두 조건에 공통 · pCMV-NTOM20-LK-EGFP-LNC2.0-bArr2-TevCs와 TRE-SEAP</li>
+          </ul>
+          <p>원본과 글리신 삽입형을 각각 도입하고, 동일한 조건에서 <a href="cells.html#seap-fold">SEAP 신호</a>를 비교합니다.</p>
+          <p class="mission-check"><a href="primers.html#primer-sdm">SDM 프라이머 방향과 부분중첩</a> · <a href="cells.html">세포실험 전체 과정</a></p>
+        </article>
+      </div>
+      <div class="print-start practice-grid practice-followup">
+        <article id="practice-week-4" class="mission">
+          <p class="eyebrow">4주차 · In-Fusion · insert 1개</p>
+          <h3>CHRM4를 P1′G iTango 벡터에 조립</h3>
+          <figure class="mission-figure">
+            <div class="module-track"><span class="mod-base">ClaI로 연 P1′G 벡터</span><span class="mod-tango">CHRM4 구간 1,477 bp</span></div>
+            <figcaption>벡터 양끝과 insert 사이에 각각 18 bp 상동 구간이 있습니다.</figcaption>
+          </figure>
+          <p><strong>출발 재료</strong> LNC01-iTango-Seq-XbaI(P1′G) 벡터와 CHRM4-Tango 공여체입니다. 벡터의 두 ClaI 위치를 잘라 교체할 구간을 제거합니다.</p>
+          <p><strong>목표 산물</strong> pCMV-CHRM4-iTango(P1′G), 7,544 bp.</p>
+          <p class="mission-check"><a href="primers.html#primer-one">단일 insert 오버랩 도식</a></p>
+        </article>
+        <article id="practice-week-5" class="mission">
+          <p class="eyebrow">5주차 · In-Fusion · 총 3조각</p>
+          <h3>두 VVD를 포함하는 LRP6c 회로 조립</h3>
+          <figure class="mission-figure">
+            <div class="module-track"><span class="mod-base">벡터</span><span class="mod-adra">LRP6c–VVD</span><span class="mod-tango">VVD–LRP6c</span></div>
+            <figcaption>벡터 1개 + insert 2개를 세 접합부에서 조립합니다. 지도에서 각 오버랩은 20 bp입니다.</figcaption>
+          </figure>
+          <p>pCMV-LRP6c-VVDx1-LRP6c(1.c6_old) 한 주형에서 세 조각을 PCR로 확보합니다.</p>
+          <ul class="bench-steps">
+            <li>선형 벡터 · 4,112 bp / 신장 123초</li>
+            <li>Insert 1 · 1,139 bp / 신장 35초</li>
+            <li>Insert 2 · 1,159 bp / 신장 35초</li>
+          </ul>
+          <p><strong>목표 산물</strong> pCMV-LRP6c-VVD-VVD-LRP6c, 6,350 bp. 산물 크기와 조립 경로는 SnapGene 지도를 기준으로 정리했습니다.</p>
+          <p class="mission-check"><a href="primers.html#primer-three">다중 insert 오버랩 설계</a> · <a href="primers.html#primer-inverse">Inverse PCR 벡터 준비</a></p>
+        </article>
+      </div>
+      <div class="print-start practice-review" id="practice-days">
+        <h3 class="subheading">클로닝 후 검증하고 세포실험으로 연결하기</h3>
+        <ol class="step-strip practice-days">
+          <li><svg viewBox="0 0 56 50" aria-hidden="true"><rect x="6" y="5" width="44" height="32" rx="4"/><path d="M21 45h14m-7-8v8"/><circle cx="28" cy="21" r="9"/><path d="M33 14l3 5 2-5"/></svg><div><strong>1일 · 설계와 조립</strong><p>SnapGene에서 조립을 시뮬레이션하고 클로닝을 진행합니다.</p></div></li>
+          <li><svg viewBox="0 0 56 50" aria-hidden="true"><path d="M6 12h8v23l-4 5-4-5zm12 0h8v23l-4 5-4-5zm12 0h8v23l-4 5-4-5zm12 0h8v23l-4 5-4-5zM6 28h8m4 0h8m4 0h8m4 0h8"/></svg><div><strong>2일 · 콜로니 4개와 Miniprep</strong><p>콜로니 4개를 각각 15 mL round tube의 ampicillin 포함 LB broth 2 mL에 넣습니다. 약 6시간 배양한 뒤 후보별로 1 mL를 Miniprep에 쓰고 Sanger 또는 적절한 방법으로 검증합니다. 남은 배양액은 후보별로 보관합니다.</p></div></li>
+          <li><svg viewBox="0 0 56 50" aria-hidden="true"><path d="M5 32l5-6 5 6 5-13 5 13 6-18 5 18m-2 5 5 5 12-14M40 8a8 8 0 0 0 10 11 9 9 0 0 1-10-11z"/></svg><div><strong>3일 · 서열 확인과 overnight 배양</strong><p>서열 결과가 도착하면 맞는 후보를 고릅니다. 남겨둔 배양액에 같은 ampicillin 포함 LB broth 1 mL를 추가해 키운 뒤 저녁에 Midiprep용 배양을 시작합니다.</p></div></li>
+          <li><svg viewBox="0 0 56 50" aria-hidden="true"><path d="M7 9h18v17l-9 13-9-13zm0 15h18m3 10h9m-3-3 3 3-3 3M40 19h10v20l-5 6-5-6zM40 34h10"/></svg><div><strong>4일 · Midiprep</strong><p>선택한 후보에서 세포실험용 플라스미드를 정제합니다.</p></div></li>
+          <li><svg viewBox="0 0 56 50" aria-hidden="true"><rect x="4" y="9" width="48" height="32" rx="4"/><circle cx="16" cy="19" r="4"/><circle cx="28" cy="19" r="4"/><circle cx="40" cy="19" r="4"/><circle cx="16" cy="31" r="4"/><circle cx="28" cy="31" r="4"/><circle cx="40" cy="31" r="4"/></svg><div><strong>정제 후 · 세포실험</strong><p>검증하고 정제한 플라스미드로 <a href="cells.html">세포실험</a>을 진행합니다.</p></div></li>
+        </ol>
+        <p class="note"><strong>세균용 LB 배합</strong> 원배지 기준 ampicillin stock을 1:1,000으로 첨가합니다. LB 40 mL에는 40 μL, LB 200 mL에는 200 μL입니다.</p>
+        <p class="source">교육 운영 예시입니다. 서열 결과 도착과 검증 상태에 맞춰 다음 단계로 넘어갑니다.</p>
+      </div>
+      <div class="print-start practice-review" id="practice-prep">
+        <h3 class="subheading">Miniprep과 Midiprep · 얼마나 정제할까?</h3>
+        <div class="visual-grid prep-scale">
+          <article><h4>Miniprep · 후보 검증용</h4><p class="prep-volume">배양액 <b>1 mL</b> <span aria-hidden="true">→</span> 용출액 <b>15–30 μL</b></p><p>후보마다 2 mL씩 키운 뒤 그중 1 mL를 정제에 씁니다. 농도는 정제 후에 측정합니다. 예시로 20 μL에서 250 ng/μL가 측정되면 총 5 μg을 회수한 것입니다.</p></article>
+          <article><h4>Midiprep · 세포실험용</h4><p class="prep-volume">배양액 <b>200 mL</b> <span aria-hidden="true">→</span> 용출액 <b>100–200 μL</b></p><p>서열이 확인된 후보를 정제하고 세포실험에 쓸 DNA를 약 <strong>1,000 ng/μL</strong>로 맞춥니다. 용출된 DNA가 실제로 150 μL이고 농도가 1,000 ng/μL라면 총 150 μg입니다.</p></article>
+        </div>
+        <p class="note"><strong>농도와 수율</strong> 농도(ng/μL)는 용출액 1 μL에 들어 있는 DNA 양이고, 수율(μg)은 회수한 DNA의 총량입니다. 수율은 정제 직후 측정 농도 × 실제 회수 부피 ÷ 1,000으로 계산합니다. 위 수율은 계산 예시입니다.</p>
+        <h3 class="subheading">DNA를 잡는 두 가지 방식</h3>
+        <p>우리 랩은 Mini와 Midi 모두에서 spin column과 bead 방식을 사용합니다. 두 방식 모두 DNA를 붙잡아 불순물을 씻어 낸 뒤 깨끗한 용액으로 회수합니다.</p>
+        <div class="visual-grid prep-scale">
+          <article><h4>Spin column · 막에 DNA 고정</h4><p class="prep-volume">막에 결합 → 원심분리로 세척 → 새 튜브에 용출</p><p>컬럼 막에 플라스미드 DNA를 붙입니다. 세척액은 원심분리로 막을 통과시키고, 용출액으로 DNA를 떼어 새 튜브에 받습니다.</p></article>
+          <article><h4>Bead · 비드 표면에 DNA 고정</h4><p class="prep-volume">비드에 결합 → 자석으로 고정해 세척 → 용출액 회수</p><p>자성 비드 방식에서는 자석으로 DNA가 붙은 비드를 튜브 벽에 모아 세척합니다. 용출한 뒤에는 다시 자석으로 비드를 모으고 DNA가 들어 있는 위쪽 용액을 옮깁니다.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>이동민 교수님 연구실 · 고려대학교 의과대학</p><a href="#main">본문 맨 위로 ↑</a></div>
+  </footer>
+</body>
+</html>

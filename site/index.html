@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="고려대학교 의과대학 이동민 교수님 연구실의 5주 인턴 교육 교재. 합성생물학, 광유전학, 클로닝, 세포실험, 프라이머 설계와 실습을 다룹니다.">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>개요 | 이동민 교수님 연구실 연구주제와 실험개요</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="course.js" defer></script>
+</head>
+<body>
+  <svg class="diagram-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="intern-brick" viewBox="0 0 40 38">
+        <path d="M3 12 31 12 37 6 10 6Z M31 12 37 6 37 25 31 31Z M3 12H31V31H3Z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+        <ellipse cx="13" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+        <ellipse cx="24" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+      </symbol>
+      <symbol id="intern-cell" viewBox="0 0 110 62">
+        <path class="outline" d="M17 35C16 17 34 12 55 13C76 12 96 21 94 37C92 49 74 54 54 52C35 54 20 48 17 35Z"/>
+        <ellipse class="surface" cx="62" cy="35" rx="15" ry="10"/>
+      </symbol>
+      <symbol id="intern-ray" viewBox="0 0 30 30">
+        <path d="M17 2 6 17h8l-1 11 11-16h-8z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-symbol" viewBox="412 42 264 244" aria-hidden="true">
+          <defs>
+            <path id="hoi-rang-face" d="M447 113C434 98 436 82 451 76C467 68 481 74 489 89C515 79 542 76 567 79C576 61 589 51 603 56C618 61 623 77 616 96C642 121 660 158 662 187C664 223 644 252 610 265C585 274 548 276 513 273C470 273 444 262 432 237C417 209 420 158 447 113Z"/>
+            <clipPath id="hoi-rang-face-outline"><use href="#hoi-rang-face"/></clipPath>
+            <clipPath id="hoi-rang-face-detail">
+              <path d="M412 42H676V165H650Q636 178 623 208Q611 232 588 260L579 273H412Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hoi-rang-face-outline)">
+            <use href="#hoi-rang-face" fill="#ffc500"/>
+            <path d="M460 269C469 224 511 198 565 198C611 197 643 213 647 242L650 286H460Z" fill="#fffefb"/>
+            <image href="figures/hoi-rang.png" width="800" height="535" clip-path="url(#hoi-rang-face-detail)"/>
+            <path d="M660 178Q650 182 635 185M660 197Q650 201 641 202" fill="none" stroke="#211810" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <use href="#hoi-rang-face" fill="none" stroke="#211810" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+        <span>이동민 교수님 연구실<small>고려대학교 의과대학</small></span>
+      </a>
+      <nav aria-label="교육 메뉴">
+        <a href="index.html" aria-current="page">개요</a>
+        <a href="theory.html">기초 이론</a>
+        <a href="research.html">주요 연구</a>
+        <a href="cloning.html">클로닝</a>
+        <a href="cells.html">세포실험</a>
+        <a href="primers.html">프라이머 설계</a>
+        <a href="practice.html">실습</a>
+        <a href="duty.html">실험 듀티</a>
+      </nav>
+      <a class="button download" href="downloads/intern-course-ko.pdf" download>PDF 다운로드 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="home" class="wrap chapter">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">인턴 교육 · 5주 과정</p>
+          <h1><span>이동민 교수님 연구실</span> 연구주제와 실험개요</h1>
+          <p>이동민 교수님 연구실에서 진행하는 연구 주제와 실험에 대해 배웁니다.</p>
+          <a class="button primary" href="#curriculum">5주 일정 보기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="hero-art">
+          <svg viewBox="0 0 800 535" role="img" aria-label="고려대학교 의과대학 흰 가운을 입고 손을 흔드는 호의랑">
+            <defs><clipPath id="hoi-rang-hero"><rect x="209" y="0" width="410" height="535"/></clipPath></defs>
+            <g clip-path="url(#hoi-rang-hero)">
+              <image href="figures/hoi-rang.png" width="800" height="535" transform="translate(-243 -43) scale(1.12)"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+      <div id="curriculum" class="curriculum">
+        <div class="section-heading compact"><h2>5주 커리큘럼</h2><p>3주차에 세포실험 병행</p></div>
+        <ol class="week-list">
+          <li><span class="week-label">1주차</span><div><h3><a href="practice.html#practice-week-1">T4-A · NTOM20–EGFP–LNC1.0-iTango</a></h3><p>HRH1-iTango 벡터와 LNC182 공여체의 DNA를 HindIII와 AgeI로 잘라 조립합니다.</p></div></li>
+          <li><span class="week-label">2주차</span><div><h3><a href="practice.html#practice-week-2">T4-B · mCherry-iTango</a></h3><p>LNC351의 mCherry 구간을 PCR로 확보하고 HRH1-iTango 벡터에 조립합니다.</p></div></li>
+          <li><span class="week-label">3주차</span><div><h3><a href="practice.html#practice-week-3">SDM · TEV 절단점 뒤 글리신 삽입과 세포실험</a></h3><p>ADRA2B-iTango에서 기존 세린 앞에 글리신을 삽입하고, 같은 주에 원본과 삽입형의 SEAP를 비교합니다.</p></div></li>
+          <li><span class="week-label">4주차</span><div><h3><a href="practice.html#practice-week-4">In-Fusion · CHRM4-iTango(P1′G)</a></h3><p>ClaI로 연 벡터에 CHRM4-Tango에서 확보한 insert 한 개를 조립합니다.</p></div></li>
+          <li><span class="week-label">5주차</span><div><h3><a href="practice.html#practice-week-5">In-Fusion · LRP6c–VVD–VVD–LRP6c</a></h3><p>한 주형에서 벡터와 insert 두 개를 PCR로 확보해 총 세 조각을 조립합니다.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>이동민 교수님 연구실 · 고려대학교 의과대학</p><a href="#main">본문 맨 위로 ↑</a></div>
+  </footer>
+</body>
+</html>

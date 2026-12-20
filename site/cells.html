@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="고려대학교 의과대학 이동민 교수님 연구실의 5주 인턴 교육 교재. 합성생물학, 광유전학, 클로닝, 세포실험, 프라이머 설계와 실습을 다룹니다.">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>세포실험 | 이동민 교수님 연구실 연구주제와 실험개요</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="course.js" defer></script>
+</head>
+<body>
+  <svg class="diagram-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="intern-brick" viewBox="0 0 40 38">
+        <path d="M3 12 31 12 37 6 10 6Z M31 12 37 6 37 25 31 31Z M3 12H31V31H3Z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+        <ellipse cx="13" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+        <ellipse cx="24" cy="8" rx="4" ry="2.4" fill="var(--white)" stroke="inherit"/>
+      </symbol>
+      <symbol id="intern-cell" viewBox="0 0 110 62">
+        <path class="outline" d="M17 35C16 17 34 12 55 13C76 12 96 21 94 37C92 49 74 54 54 52C35 54 20 48 17 35Z"/>
+        <ellipse class="surface" cx="62" cy="35" rx="15" ry="10"/>
+      </symbol>
+      <symbol id="intern-ray" viewBox="0 0 30 30">
+        <path d="M17 2 6 17h8l-1 11 11-16h-8z" fill="inherit" stroke="inherit" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-symbol" viewBox="412 42 264 244" aria-hidden="true">
+          <defs>
+            <path id="hoi-rang-face" d="M447 113C434 98 436 82 451 76C467 68 481 74 489 89C515 79 542 76 567 79C576 61 589 51 603 56C618 61 623 77 616 96C642 121 660 158 662 187C664 223 644 252 610 265C585 274 548 276 513 273C470 273 444 262 432 237C417 209 420 158 447 113Z"/>
+            <clipPath id="hoi-rang-face-outline"><use href="#hoi-rang-face"/></clipPath>
+            <clipPath id="hoi-rang-face-detail">
+              <path d="M412 42H676V165H650Q636 178 623 208Q611 232 588 260L579 273H412Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hoi-rang-face-outline)">
+            <use href="#hoi-rang-face" fill="#ffc500"/>
+            <path d="M460 269C469 224 511 198 565 198C611 197 643 213 647 242L650 286H460Z" fill="#fffefb"/>
+            <image href="figures/hoi-rang.png" width="800" height="535" clip-path="url(#hoi-rang-face-detail)"/>
+            <path d="M660 178Q650 182 635 185M660 197Q650 201 641 202" fill="none" stroke="#211810" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <use href="#hoi-rang-face" fill="none" stroke="#211810" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+        <span>이동민 교수님 연구실<small>고려대학교 의과대학</small></span>
+      </a>
+      <nav aria-label="교육 메뉴">
+        <a href="index.html">개요</a>
+        <a href="theory.html">기초 이론</a>
+        <a href="research.html">주요 연구</a>
+        <a href="cloning.html">클로닝</a>
+        <a href="cells.html" aria-current="page">세포실험</a>
+        <a href="primers.html">프라이머 설계</a>
+        <a href="practice.html">실습</a>
+        <a href="duty.html">실험 듀티</a>
+      </nav>
+      <a class="button download" href="downloads/intern-course-ko.pdf" download>PDF 다운로드 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="cells" class="wrap chapter">
+      <div class="section-heading">
+        <p class="eyebrow">세포실험 전체 과정</p>
+        <h2>검증한 플라스미드로 신호 읽기</h2>
+        <p><a href="cloning.html">클로닝</a>으로 만든 DNA의 서열을 확인한 뒤 세포에서 회로가 작동하는지 봅니다. 인턴 과정의 <a href="practice.html#practice-week-3">3주차 세포실험</a>에서는 ADRA2B-iTango 원본과 TEV 절단점 뒤에 글리신을 넣은 삽입형을 비교합니다. 공개된 optochemoWnt Fig. 1D에서도 4일 흐름을 볼 수 있으며, 적용 조건은 대상 회로와 연구실 지침에 따라 확정합니다.</p>
+        <p><strong>기본 운영:</strong> 단계는 약 <strong>24시간 간격</strong>으로 진행합니다. 각 조건은 기본 <strong>duplicate(2 wells)</strong>로 준비합니다. 별도로 반복한 실험의 수는 구분해 기록합니다.</p>
+      </div>
+      <ol class="illustrated-steps cell-timeline">
+        <li><svg viewBox="0 0 110 62" aria-hidden="true"><ellipse class="outline" cx="55" cy="36" rx="34" ry="16"/><path class="line" d="M21 36v6c0 8 15 14 34 14s34-6 34-14v-6"/><g class="blue"><ellipse cx="43" cy="35" rx="5" ry="3"/><ellipse cx="57" cy="41" rx="5" ry="3"/><ellipse cx="67" cy="32" rx="5" ry="3"/></g></svg><strong>1일 · 세포 시딩</strong><p>24-well에 PDL 코팅 → 3회 세척 → 세포 접종. 배지 500 μL/well.</p></li>
+        <li><svg viewBox="0 0 110 62" aria-hidden="true"><use href="#intern-cell"/><circle class="orange" cx="40" cy="9" r="6"/><path class="line" d="M40 17v12m-4-4 4 4 4-4"/><circle class="orange" cx="40" cy="35" r="4"/></svg><strong>2일 · DNA 도입</strong><p>세포가 웰 바닥의 약 60–80%를 덮을 때 jetOPTIMUS 또는 PEI MAX로 transfection.</p></li>
+        <li><svg viewBox="0 0 110 62" aria-hidden="true"><use href="#intern-cell"/><use href="#intern-ray" x="34" y="1" width="23" height="23" class="blue"/><path class="violet" d="m66 3 5 3v6l-5 3-5-3V6Z"/></svg><strong>3일 · 리간드·빛</strong><p>리간드 등 화학 처리를 하고, 정해진 duty cycle에 맞춰 Blue 또는 Red 광자극.</p></li>
+        <li><svg viewBox="0 0 110 62" aria-hidden="true"><path class="outline" d="M20 12h26l-5 36h-16z"/><path class="green" d="M23 33h20l-2 15H25z"/><path class="line" d="M49 31h14m-5-5 5 5-5 5"/><rect class="surface" x="65" y="14" width="29" height="33" rx="3"/><path class="green-line" d="M70 36l5-7 4 3 7-11" stroke-width="2"/></svg><strong>4일 · SEAP 분석</strong><p>배양 상층액의 효소 활성을 읽습니다.</p></li>
+      </ol>
+      <div class="cell-setup-check">
+        <p class="note"><strong>1일차 배지와 접종량</strong> 세포 현탁액을 <strong>2×10⁵ cells/mL</strong>로 준비해 500 μL씩 분주하면 <strong>1×10⁵ cells/well</strong>입니다. 랩의 배지 배합은 DMEM에 FBS 최종 10%, ampicillin 첨가액 최종 부피의 5%(v/v)입니다.</p>
+        <p class="diagram-caption"><strong>2일차 · Transfection</strong> 세포가 웰 바닥의 약 60–80%를 덮으면 <strong>jetOPTIMUS 또는 PEI MAX reagent</strong>를 사용해 DNA를 도입합니다. <a href="https://www.polyplus-sartorius.com/wp-content/uploads/2018/11/Short-Protocol-jetOPTIMUS-DNA.pdf">jetOPTIMUS 공식 안내</a> · <a href="https://polysciences.com/products/polyethylenimine-max-mw-40000-high-potency-linear-pei">PEI MAX 제품 안내</a></p>
+        <p class="diagram-caption"><strong>2–3일차 기록</strong> 실험 전 Excel에 well ID, DNA 조합·양, 도입 시약, 화학 처리, 광조건과 duplicate 번호를 정리합니다. 배치 예시는 Dark A1/A2 · Blue A3/A4 · Red A5/A6입니다. 3일차에는 파장, 켜짐·꺼짐 시간과 총 조사 시간을 기록합니다.</p>
+      </div>
+      <figure class="primer-figure diagram-wide cell-readout">
+        <svg class="teaching-svg" viewBox="0 0 430 112" role="img" aria-label="처리군마다 배양액을 별도 회수해 같은 판독 기준으로 대조군과 비교">
+          <g class="fine"><rect x="23" y="19" width="83" height="61" rx="7"/><circle cx="46" cy="38" r="8"/><circle cx="80" cy="38" r="8"/><circle cx="46" cy="60" r="8"/><circle cx="80" cy="60" r="8"/><path d="M119 48h41l-6-6m6 6-6 6M179 28h32l-5 47h-22zM227 28h32l-5 47h-22zM274 48h32l-6-6m6 6-6 6M323 22v52h82"/></g>
+          <path class="track output-stroke" d="M185 62h20m28 0h20m85 7V59m16 10V53m16 16V57m16 12V33"/>
+          <g text-anchor="middle"><text x="66" y="104">조건별 세포</text><text x="218" y="104">배양 상층액</text><text x="365" y="104">신호 비교</text></g>
+        </svg>
+        <figcaption><strong>SEAP 신호의 출처</strong> 각 웰의 배양액을 해당 처리 조건과 연결해 기록합니다. 오른쪽 막대는 비교 방법을 보여주는 예시이며 실측 데이터는 아닙니다.</figcaption>
+      </figure>
+      <div class="cell-analysis">
+        <div>
+          <h3>빛 × 리간드 대조군 예시</h3>
+          <div class="table-frame">
+            <table>
+              <thead><tr><th scope="col">조건</th><th scope="col">리간드 없음</th><th scope="col">리간드 있음</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">암조건</th><td>기저 신호</td><td>화학 입력만</td></tr>
+                <tr><th scope="row">청색광</th><td>광학 입력만</td><td>두 입력 함께</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>그래프에서 확인할 점</h3>
+          <ul>
+            <li>Dark가 어떤 구조체와 처리 조합의 대조군인지 적고, 신호 단위와 독립 반복 수를 기록합니다.</li>
+            <li>두 입력 동시 처리군이 각 단일 입력군보다 높아지는지, 암조건에서 신호가 새는지 봅니다.</li>
+            <li>SEAP는 배양액에 축적된 리포터 활성입니다. 신호 변화에는 발현 시간, 세포 상태, 분비의 영향이 함께 반영될 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note"><strong>실험실 확인 항목</strong> 세포주와 시딩 기준, 웰 형식, 검증된 구조체와 플라스미드 배합, 트랜스펙션 시약, 리간드·vehicle 및 대조군, 광량·조사 일정, SEAP 기질·판독 설정과 데이터 처리 기준.</p>
+      <p class="source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10006827/figure/fig1/">공개 4일 일정 · optochemoWnt Fig. 1D</a></p>
+      <div class="print-start protocol-block fold-guide" id="seap-fold">
+        <h3 class="subheading">SEAP 막대그래프 · Blue/Dark 읽기</h3>
+        <p>Dark는 같은 구조체를 쓰고 빛 이외의 처리 조건을 동일하게 맞춘 암조건 대조군입니다. Blue와 Red는 각각 청색광과 적색광 조건의 막대입니다. 랩에서는 폴드를 <strong>Blue/Dark</strong>로 표시합니다.</p>
+        <p class="protocol-label">가상 예시 · 실측값이나 활성 파장 결론이 아닙니다.</p>
+        <div class="fold-panels">
+          <figure>
+            <h4>세 조건의 SEAP 신호</h4>
+            <svg class="teaching-svg fold-chart" viewBox="0 0 310 188" role="img" aria-label="예시 SEAP 신호는 Dark 100, Blue 400, Red 200 RLU">
+              <path class="fold-grid" d="M48 36h246M48 66h246M48 96h246M48 126h246"/>
+              <path class="fine" d="M48 26v130h246"/><g text-anchor="end"><text x="41" y="41">400</text><text x="41" y="71">300</text><text x="41" y="101">200</text><text x="41" y="131">100</text><text x="41" y="161">0</text></g>
+              <text x="49" y="17">RLU</text><rect class="fold-dark" x="76" y="126" width="42" height="30"/><rect class="fold-blue" x="150" y="36" width="42" height="120"/><rect class="fold-red" x="224" y="96" width="42" height="60"/>
+              <g text-anchor="middle"><text x="97" y="119">100</text><text x="171" y="29">400</text><text x="245" y="89">200</text><text x="97" y="178">Dark</text><text x="171" y="178">Blue</text><text x="245" y="178">Red</text></g>
+            </svg>
+            <figcaption>이 예에서 Dark는 100, Blue는 400, Red는 200 RLU입니다.</figcaption>
+          </figure>
+          <div class="fold-equation">
+            <h4>Blue/Dark 계산</h4>
+            <p class="fold-formula"><strong>Blue/Dark = 400 ÷ 100 = 4×</strong></p>
+            <p>청색광 조건에서 측정한 SEAP 신호가 암조건의 4배라는 뜻입니다. Red는 별도 막대로 표시해 세 조건을 함께 봅니다.</p>
+          </div>
+        </div>
+        <ul class="fold-reading">
+          <li><strong>막대 높이도 함께 봅니다.</strong> Dark가 매우 작으면 Blue/Dark가 크게 나올 수 있습니다. Dark가 0이면 비율은 계산할 수 없습니다.</li>
+          <li><strong>그래프에 남길 정보.</strong> 신호 단위, 독립 반복 수, 오차막대가 뜻하는 값을 표시합니다.</li>
+        </ul>
+        <p class="source">막대와 수치는 Blue/Dark 읽는 법을 보여주는 가상 예시입니다.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>이동민 교수님 연구실 · 고려대학교 의과대학</p><a href="#main">본문 맨 위로 ↑</a></div>
+  </footer>
+</body>
+</html>
